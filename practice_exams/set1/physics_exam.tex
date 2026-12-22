@@ -59,11 +59,12 @@
   \draw[thick] (-2.8,0) -- (-0.6,0) arc[start angle=270, end angle=180, radius=2.2] -- (-2.8,0);
   \node at (-2.38,0.32) {\scriptsize 台 ($M$)};
   \draw[->, thick] (-2.8,1.2) -- (-3.6,1.2) node[left] {$V$};
-  \draw[thick, fill=white] (-1.95,0.58) circle (0.18);
-  \node[right] at (-1.72,0.56) {\small $\mathrm{A}\ (m)$};
-  \draw[dashed] (-0.6,2.2) -- (-1.95,0.58);
+  % Ball A tangent to inner arc (center (-0.6,2.2), R=2.2, r_ball=0.18 => dist=2.02 at 230 deg)
+  \draw[dashed] (-0.6,2.2) -- (-1.90,0.65);
   \draw[dashed] (-0.6,2.2) -- (-0.6,0);
-  \draw (-0.6,1.5) arc[start angle=270, end angle=229, radius=0.7];
+  \draw[thick, fill=white] (-1.90,0.65) circle (0.18);
+  \node[right] at (-1.66,0.65) {\small $\mathrm{A}\ (m)$};
+  \draw (-0.6,1.5) arc[start angle=270, end angle=230, radius=0.7];
   \node at (-0.88,1.35) {$\theta$};
 \end{tikzpicture}
 \\[-2pt]{\small 図2}

@@ -18,16 +18,17 @@
 \begin{tikzpicture}[scale=0.95, >=Stealth]
   \draw[thick] (0,0) circle (1.8);
   \draw[dashed] (0,-1.8) -- (0,1.8);
-  \draw[dashed] (0,0) -- (1.45,-1.07);
+  % Ball P tangent to inner cylinder wall (R=1.8, r_ball=0.16 => dist=1.64 at -36 deg)
+  \draw[dashed] (0,0) -- (1.33,-0.96);
   \fill (0,0) circle (1.5pt) node[left] {$\mathrm{O}$};
   \fill (0,-1.8) circle (1.5pt) node[below] {$\mathrm{A}$};
   \fill (0,1.8) circle (1.5pt) node[above] {$\mathrm{B}$};
-  \draw[thick, fill=white] (1.45,-1.07) circle (0.16);
-  \node[right] at (1.65,-1.07) {$\mathrm{P}\ (m)$};
-  \draw (0,-0.65) arc[start angle=270, end angle=323, radius=0.65];
+  \draw[thick, fill=white] (1.33,-0.96) circle (0.16);
+  \node[right] at (1.88,-0.96) {$\mathrm{P}\ (m)$};
+  \draw (0,-0.65) arc[start angle=270, end angle=324, radius=0.65];
   \node at (0.28,-0.88) {$\theta$};
-  \node[above right] at (0.6,-0.55) {$R$};
-  \draw[->, thick] (0.1,-1.65) -- (0.85,-1.65) node[below] {$v_0$};
+  \node[above right] at (0.55,-0.50) {$R$};
+  \draw[->, thick] (0.0,-1.64) -- (0.75,-1.64) node[below] {$v_0$};
 \end{tikzpicture}
 \\[-2pt]{\small 図1}
 \end{center}
