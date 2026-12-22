@@ -17,12 +17,10 @@ sciencetokyo-exam-prep/
 │   ├── past_exams_summary.csv # 科目別の平均ページ数・平均大問数・平均問題数・傾向サマリー
 │   ├── past_exams_by_year.csv # 2018〜2026年度×4科目の詳細問題一覧（どんな問題か・小問数・ページ数）
 │   └── trend_analysis.md      # 過去問定量分析・公式「出題の意図」統合分析・出題枠マッピング
-└── practice_exams/        # 本番準拠 LaTeX 予想問題（LuaLaTeX + TikZ / B5判・完全モノクロ）
+└── practice_exams/        # 本番準拠 LaTeX 予想問題（全2セット・24 PDF / B5判・完全モノクロ）
     ├── isct_common.sty    # 公式表紙・中扉・下書き用紙・四角囲み大問番号・解答用紙枠・原稿用紙マクロ
-    ├── math_{exam,answer_sheet,solutions}.{tex,pdf}
-    ├── physics_{exam,answer_sheet,solutions}.{tex,pdf}
-    ├── chemistry_{exam,answer_sheet,solutions}.{tex,pdf}
-    └── english_{exam,answer_sheet,solutions}.{tex,pdf}
+    ├── set1/              # 第1回対策予想問題（数・物・化・英 × 問題/解答用紙/解説 = 12 PDF）
+    └── set2/              # 第2回対策予想問題（数・物・化・英 × 問題/解答用紙/解説 = 12 PDF）
 ```
 
 ### 英語の過去問PDFが収録されていない理由
@@ -31,14 +29,25 @@ sciencetokyo-exam-prep/
 
 ---
 
-## 対策予想問題一覧（B5判・完全モノクロ 3点セット × 4科目）
+## 対策予想問題一覧（B5判・完全モノクロ 2セット × 4科目 × 3冊 = 24 PDF）
 
-| 科目 | 試験時間 / 配点 | 問題冊子 | 解答用紙 | 解答・解説 |
-| :--- | :--- | :--- | :--- | :--- |
-| **数学** | 180分 / 300点 | `math_exam.pdf` (B5・12p) | `math_answer_sheet.pdf` (B5・5p) | `math_solutions.pdf` (2p) |
-| **物理** | 120分 / 150点 | `physics_exam.pdf` (B5・14p) | `physics_answer_sheet.pdf` (B5・3p) | `physics_solutions.pdf` (2p) |
-| **化学** | 120分 / 150点 | `chemistry_exam.pdf` (B5・33p) | `chemistry_answer_sheet.pdf` (B5・1p) | `chemistry_solutions.pdf` (2p) |
-| **英語** | 90分 / 150点 | `english_exam.pdf` (B5・10p) | `english_answer_sheet.pdf` (B5・2p) | `english_solutions.pdf` (2p) |
+9年分CSV集計（`analysis/past_exams_summary.csv`）の傾向に合わせ、**第1回（`set1/`）**と**第2回（`set2/`）**の2セットで全頻出分野（確率漸化式・空間求積・波動光学・荷電粒子・無機/理論/有機構造決定・超長文13設問）を網羅しています。
+
+### 第1回対策予想問題（`practice_exams/set1/`）
+| 科目 | 試験時間 / 配点 | 問題冊子 | 解答用紙 | 解答・解説 | 主な出題テーマ |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **数学** | 180分 / 300点 | `set1/math_exam.pdf` (12p) | `set1/math_answer_sheet.pdf` (5p) | `set1/math_solutions.pdf` (2p) | 整数論証 / 球面と四面体 / 対数螺旋 / 一次分数変換 / 定積分極限 |
+| **物理** | 120分 / 150点 | `set1/physics_exam.pdf` (14p) | `set1/physics_answer_sheet.pdf` (3p) | `set1/physics_solutions.pdf` (2p) | 動く円弧台・衝突・ばね / 斜めレール2導体棒 / 2室断熱シリンダー・気柱共鳴（計26小問） |
+| **化学** | 120分 / 150点 | `set1/chemistry_exam.pdf` (33p) | `set1/chemistry_answer_sheet.pdf` (1p) | `set1/chemistry_solutions.pdf` (2p) | 鉛蓄電池・溶解度積・NaCl格子 / 反応速度・$K_p$・蒸気圧 / オゾン分解・アゾ染料・安息香酸イソプロピル |
+| **英語** | 90分 / 150点 | `set1/english_exam.pdf` (10p) | `set1/english_answer_sheet.pdf` (2p) | `set1/english_solutions.pdf` (2p) | 建築音響学の科学 / 海洋プラスチックとPET分解酵素（計13設問） |
+
+### 第2回対策予想問題（`practice_exams/set2/`）
+| 科目 | 試験時間 / 配点 | 問題冊子 | 解答用紙 | 解答・解説 | 主な出題テーマ |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **数学** | 180分 / 300点 | `set2/math_exam.pdf` (12p) | `set2/math_answer_sheet.pdf` (5p) | `set2/math_solutions.pdf` (2p) | 確率漸化式 / ペル数と互除法 / $\frac{\log x}{x}$ 回転体 / ねじれ線分双曲面体 / 1の5乗根 |
+| **物理** | 120分 / 150点 | `set2/physics_exam.pdf` (14p) | `set2/physics_answer_sheet.pdf` (3p) | `set2/physics_solutions.pdf` (2p) | 円筒内面円運動・滑車単振動 / 荷電粒子サイクロイド・質量分析 / ニュートンリング・ドップラー（計25小問） |
+| **化学** | 120分 / 150点 | `set2/chemistry_exam.pdf` (33p) | `set2/chemistry_answer_sheet.pdf` (1p) | `set2/chemistry_solutions.pdf` (2p) | ヨウ素滴定・2段階滴定・BCC格子 / 結合エネルギー・ヘンリー則・凝固点降下 / クメン法・サリチル酸メチル |
+| **英語** | 90分 / 150点 | `set2/english_exam.pdf` (10p) | `set2/english_answer_sheet.pdf` (2p) | `set2/english_solutions.pdf` (2p) | 受動的放射冷却材料と都市熱対策 / 機械翻訳と科学の言語多様性（計13設問） |
 
 ---
 
@@ -89,8 +98,8 @@ sciencetokyo-exam-prep/
 ## 再ビルド方法
 
 ```bash
-cd practice_exams
+cd practice_exams/set1   # または practice_exams/set2
 for f in *_exam.tex *_answer_sheet.tex *_solutions.tex; do
-  lualatex -interaction=nonstopmode "$f"
+  TEXINPUTS=..: lualatex -interaction=nonstopmode "$f"
 done
 ```

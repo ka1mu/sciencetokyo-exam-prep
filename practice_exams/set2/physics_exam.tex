@@ -1,0 +1,234 @@
+\documentclass[9.5pt]{article}
+\usepackage{isct_common}
+
+\begin{document}
+
+\isctcover{物\hspace{3.5em}理}{120\quad 分}{12}{3}{%
+  \item 本冊子は第2回対策予想問題である。
+  \item 各解答用紙の中で導出過程欄のある設問については，答に加えて導出過程を必ず記入すること。必要があれば，図を用いてもよい。
+}
+
+% =====================================================
+% 第1問（力学：3ページ＋下書き1p、小問9問 (a)-(i)）
+% =====================================================
+\probbox{1}{50点}
+図1のように，鉛直面内に固定された半径 $R$ の滑らかな円筒面の内側に，質量 $m$ の小球 $\mathrm{P}$ を置く。円筒の中心を $\mathrm{O}$，最下点を $\mathrm{A}$，最上点を $\mathrm{B}$ とし，線分 $\mathrm{OA}$ から反時計回りに測った角度を $\theta$（$0 \le \theta \le \pi$）とする。重力加速度の大きさを $g$ とし，空気抵抗および摩擦は無視できる。以下の問に答えよ。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  \draw[thick] (0,0) circle (1.8);
+  \draw[dashed] (0,-1.8) -- (0,1.8);
+  \draw[dashed] (0,0) -- (1.45,-1.07);
+  \fill (0,0) circle (1.5pt) node[left] {$\mathrm{O}$};
+  \fill (0,-1.8) circle (1.5pt) node[below] {$\mathrm{A}$};
+  \fill (0,1.8) circle (1.5pt) node[above] {$\mathrm{B}$};
+  \draw[thick, fill=white] (1.45,-1.07) circle (0.16);
+  \node[right] at (1.65,-1.07) {$\mathrm{P}\ (m)$};
+  \draw (0,-0.65) arc[start angle=270, end angle=323, radius=0.65];
+  \node at (0.28,-0.88) {$\theta$};
+  \node[above right] at (0.6,-0.55) {$R$};
+  \draw[->, thick] (0.1,-1.65) -- (0.85,-1.65) node[below] {$v_0$};
+\end{tikzpicture}
+\\[-2pt]{\small 図1}
+\end{center}
+
+\textbf{〔A〕} 最下点 $\mathrm{A}$ にある小球 $\mathrm{P}$ に水平右向きの初速度 $v_0$ を与えた。
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=6pt]
+  \item 角度 $\theta$ の位置を通過するときの小球 $\mathrm{P}$ の速さ $v$，および円筒面から受ける垂直抗力の大きさ $N$ を $m,\ g,\ R,\ v_0,\ \theta$ を用いて表せ。
+  \item 小球 $\mathrm{P}$ が円筒面から離れずに最上点 $\mathrm{B}$ を通過するための $v_0$ の最小値 $v_{\min}$ を求めよ。
+  \item $v_0 = \sqrt{\dfrac{7}{2}gR}$ のとき，小球 $\mathrm{P}$ が円筒面から離れる位置の角度 $\theta_0$ について $\cos\theta_0$ を求めよ。また，離れた直後の速さ $v_1$ を求めよ。
+\end{enumerate}
+
+\newpage
+\textbf{〔B〕} 〔A〕の (c) で円筒面から離れた小球 $\mathrm{P}$ は，その後重力のみを受けて放物運動を行う。
+\begin{enumerate}[label=(\alph*), start=4, leftmargin=2.2em, itemsep=7pt]
+  \item 放物運動中に小球 $\mathrm{P}$ が到達する最高点の，最下点 $\mathrm{A}$ からの高さ $H$ を $R$ を用いて表せ。
+  \item 小球 $\mathrm{P}$ が円筒面から離れてから最高点に達するまでの時間 $t_1$ を $R,\ g$ を用いて表せ。
+\end{enumerate}
+
+\vspace{8pt}
+\textbf{〔C〕} 次に図2のように，天井に固定された滑らかな定滑車（質量・半径は無視できる）に軽い伸びない糸をかけ，一端に質量 $m$ の物体 $\mathrm{X}$ を，他端に質量 $M$（$M > m$）の物体 $\mathrm{Y}$ をつるした。さらに物体 $\mathrm{Y}$ の下面はばね定数 $k$ の軽いばねで床に固定されている。はじめ物体 $\mathrm{X},\ \mathrm{Y}$ は静止して釣り合っていた。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9, >=Stealth]
+  \fill[pattern=north east lines] (-2.2,3.5) rectangle (2.2,3.75);
+  \draw[thick] (-2.2,3.5) -- (2.2,3.5);
+  \draw[thick] (0,3.5) -- (0,2.75);
+  \draw[thick, fill=white] (0,2.75) circle (0.65);
+  \fill (0,2.75) circle (1.4pt);
+  \draw[thick] (-0.65,2.75) -- (-0.65,1.65);
+  \draw[thick] (0.65,2.75) -- (0.65,1.85);
+  % X and Y (clearly separated)
+  \draw[thick, fill=white] (-1.15,1.05) rectangle (-0.15,1.65);
+  \node at (-0.65,1.35) {\small $\mathrm{X}\ (m)$};
+  \draw[thick, fill=gray!20] (0.15,1.20) rectangle (1.15,1.85);
+  \node at (0.65,1.52) {\small $\mathrm{Y}\ (M)$};
+  % Spring to floor
+  \draw[decorate, decoration={zigzag, segment length=5pt, amplitude=3pt}] (0.65,1.20) -- (0.65,0.0);
+  \node[right] at (0.85,0.60) {\small ばね ($k$)};
+  \draw[thick] (-2.0,0) -- (2.0,0);
+  \fill[pattern=north east lines] (-2.0,-0.22) rectangle (2.0,0);
+\end{tikzpicture}
+\\[-2pt]{\small 図2}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), start=6, leftmargin=2.2em, itemsep=6pt]
+  \item 釣り合い状態におけるばねの縮み $x_0$ と糸の張力 $T_0$ を $m,\ M,\ g,\ k$ を用いて表せ。
+  \item 釣り合い位置から物体 $\mathrm{Y}$ を鉛直下向きに距離 $A$ だけ押し下げて静かに放したところ，糸がたるまずに単振動した。この単振動の角振動数 $\omega$ を求めよ。
+\end{enumerate}
+
+\newpage
+\begin{enumerate}[label=(\alph*), start=8, leftmargin=2.2em, itemsep=8pt]
+  \item (g) の単振動において，糸がたるまない（張力 $T \ge 0$）ための振幅 $A$ の上限 $A_{\max}$ を $m,\ M,\ g,\ k$ を用いて表せ。
+  \item 釣り合い状態にあるとき，物体 $\mathrm{X}$ と $\mathrm{Y}$ を結ぶ糸を突然ハサミで切った。その後，物体 $\mathrm{Y}$ が最も低い位置に到達したときのばねの縮み $x_{\max}$ を求めよ。
+\end{enumerate}
+
+\isctdraftpage
+
+% =====================================================
+% 第2問（電磁気：3ページ＋下書き1p、小問8問 (a)-(h)）
+% =====================================================
+\probbox{2}{50点}
+図1のように，真空中の $xyz$ 空間において，領域 $x > 0$ に $z$ 軸の正の向きに一様な磁束密度 $B$ の磁場がかけられている。一方，領域 $-d \le x \le 0$ には $x$ 軸の正の向きに一様な電場 $E_0$ がかけられており，面 $x = -d$ にある点 $\mathrm{S}(-d, 0, 0)$ から質量 $m$，電気量 $q$（$q > 0$）の荷電粒子を初速度 $0$ で静かに放した。重力は無視できる。以下の問に答えよ。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  \draw[->] (-2.8,0) -- (4.2,0) node[right] {$x$};
+  \draw[->] (0,-2.0) -- (0,2.2) node[above] {$y$};
+  \draw[thick, dashed] (-2.0,-1.8) -- (-2.0,2.0);
+  \node[below left] at (-2.0,0) {$-d$};
+  \node[below right] at (0,0) {$\mathrm{O}$};
+  % E0 arrows
+  \foreach \y in {-1.2, 0.8, 1.5} {
+    \draw[->, thick] (-1.8,\y) -- (-0.2,\y);
+  }
+  \node[above] at (-1.0,1.55) {$E_0$};
+  % B symbols (out of page: circle with dot)
+  \foreach \x in {0.9, 2.1, 3.3} {
+    \foreach \y in {-1.2, 0.0, 1.2} {
+      \draw (\x,\y) circle (0.12);
+      \fill (\x,\y) circle (0.04);
+    }
+  }
+  \node[above] at (2.8,1.5) {$B$（紙面表向き）};
+  % Particle trajectory
+  \fill (-2.0,0) circle (2pt) node[left] {$\mathrm{S}$};
+  \draw[thick] (-2.0,0) -- (0,0) arc[start angle=90, end angle=-90, radius=0.95];
+  \draw[->, thick] (0.95,-0.95) -- (0.95,-1.05);
+\end{tikzpicture}
+\\[-2pt]{\small 図1}
+\end{center}
+
+\textbf{〔A〕} 粒子は電場で加速されて原点 $\mathrm{O}$ を通過し，領域 $x > 0$ の一様磁場中へ垂直に進入した。
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=6pt]
+  \item 原点 $\mathrm{O}$ を通過するときの粒子の速さ $v_0$ を $q,\ m,\ E_0,\ d$ を用いて表せ。
+  \item 領域 $x > 0$ における円軌道の半径 $r_0$，および再び $y$ 軸（$x = 0$）に戻る点の座標 $(0, y_1, 0)$ と磁場中の滞在時間 $T_1$ を求めよ。
+  \item 同じ点 $\mathrm{S}$ から，質量 $2m$，電気量 $q$ の同位体粒子を初速度 $0$ で放したとき，再び $y$ 軸に戻る点の $y$ 座標 $y_2$ は $y_1$ の何倍になるか求めよ。
+\end{enumerate}
+
+\newpage
+\textbf{〔B〕} 次に図2のように，領域 $x > 0$ の一様磁場 $B$（$z$ 軸正向き）に加えて，$y$ 軸の正の向きに一様な電場 $E$ を同時にかけた（領域 $x \le 0$ の電場は取り除いた）。さらに $x = L$ の位置に $y$ 軸と平行な検出板を設置し，原点 $\mathrm{O}$ から荷電粒子（質量 $m$，電気量 $q > 0$）を $x$ 軸の正の向きに初速度 $v$ で入射させた。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  \draw[->] (-0.8,0) -- (5.2,0) node[right] {$x$};
+  \draw[->] (0,-1.6) -- (0,2.0) node[above] {$y$};
+  \draw[very thick] (4.3,-1.5) -- (4.3,1.8);
+  \fill[pattern=north east lines] (4.3,-1.5) rectangle (4.55,1.8);
+  \node[above] at (4.3,1.85) {\small 検出板 ($x=L$)};
+  \draw[->, thick] (0,0) -- (1.1,0) node[below] {$v$};
+  \foreach \x in {1.1, 2.0} {
+    \draw[->, thick] (\x,-1.2) -- (\x,-0.4);
+    \draw (\x,1.1) circle (0.12);
+    \fill (\x,1.1) circle (0.04);
+  }
+  \node[right] at (2.15,-0.8) {\small $E$（$+y$ 向き）};
+  \node[right] at (2.15,1.1) {\small $B$（$+z$ 向き）};
+\end{tikzpicture}
+\\[-2pt]{\small 図2}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), start=4, leftmargin=2.2em, itemsep=7pt]
+  \item 粒子が $x$ 軸に沿って直進し，検出板の点 $(L, 0, 0)$ に到達するための初速度 $v = v_s$ を $E,\ B$ を用いて表せ。
+  \item 今度は原点 $\mathrm{O}$ に静止している粒子（初速度 $0$）を静かに放した。この運動を，$x$ 軸の正の向きに一定速度 $u = \dfrac{E}{B}$ で動く座標系から観測すると，粒子は等速円運動を行うことを示し，その円運動の半径 $R_c$ と角振動数 $\omega_c$ を求めよ。
+\end{enumerate}
+
+\newpage
+\begin{enumerate}[label=(\alph*), start=6, leftmargin=2.2em, itemsep=7pt]
+  \item (e) の運動において，静止座標系から見た粒子の $y$ 座標の最大値 $y_{\max}$，およびそのときの粒子の速さ $v_{\max}$ を $m,\ q,\ E,\ B$ を用いて表せ。
+  \item (e) の粒子が検出板（$x = L$）に到達せず，$y$ 軸（$x = 0$）より右側で周期的に跳ね返る運動を繰り返すためには，$x = L$ ではなく $y = D$ の位置に水平な導体板を置いた場合，粒子が導体板に衝突しないための $D$ の条件を求めよ。
+  \item (d) の速度 $v_s$ で入射する粒子群に対し，$x = L$ のスリット $(L, 0, 0)$ を通過させた後，領域 $x > L$ には電場をかけず磁場 $B$ のみをかけた。質量 $m_1,\ m_2$（$m_2 > m_1$），同じ電気量 $q$ の2種類のイオンが $x = L$ に戻ってきたときの到達点どうしの間隔 $\Delta y$ を求めよ。
+\end{enumerate}
+
+\isctdraftpage
+
+% =====================================================
+% 第3問（波動・光学：3ページ＋下書き1p、小問8問 (a)-(h)）
+% =====================================================
+\probbox{3}{50点}
+図1のように，平らなガラス板 $\mathrm{G}_1$ の上に曲率半径 $R$ の平凸レンズ $\mathrm{G}_2$ を乗せ，上方から波長 $\lambda$ の単色光を鉛直下向きに入射させて反射光の干渉縞（ニュートンリング）を観察する。レンズの接点 $\mathrm{O}$ からの水平距離を $r$ とし，$r \ll R$ の範囲で空気層の厚さ $d$ は近似式 $d \approx \dfrac{r^2}{2R}$ で与えられる。空気の屈折率を $1$，ガラスの屈折率を $n_g$（$n_g > 1$）とする。以下の問に答えよ。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Lower glass plate G1
+  \draw[thick, fill=gray!15] (-3.2,-0.45) rectangle (3.2,0);
+  \node[right] at (3.25,-0.22) {$\mathrm{G}_1$};
+  % Plano-convex lens G2 touching G1 at O=(0,0)
+  \draw[thick] (-2.6,1.05) -- (2.6,1.05);
+  \draw[thick] (-2.6,1.05) .. controls (-1.15,-0.35) and (1.15,-0.35) .. (2.6,1.05);
+  \node[right] at (2.7,0.92) {$\mathrm{G}_2$（曲率半径 $R$）};
+  % Incident light
+  \foreach \x in {-1.2, 0.0, 1.2} {
+    \draw[->, thick] (\x, 2.0) -- (\x, 1.25);
+  }
+  \node[above] at (0,2.0) {単色光（波長 $\lambda$）};
+  % O, r, d
+  \fill (0,0) circle (1.5pt) node[below] {$\mathrm{O}$};
+  \draw[<->] (0,-0.75) -- (1.8,-0.75) node[midway, below] {$r$};
+  \draw[dashed] (1.8,0) -- (1.8,-0.8);
+  \draw[<->] (1.8,0) -- (1.8,0.52) node[midway, right] {$d$};
+\end{tikzpicture}
+\\[-2pt]{\small 図1}
+\end{center}
+
+\textbf{〔A〕} はじめ，レンズとガラス板の間は空気（屈折率 $1$）で満たされていた。
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=6pt]
+  \item レンズ下面での反射光とガラス板 $\mathrm{G}_1$ 上面での反射光の干渉を考え，接点 $\mathrm{O}$ から数えて $m$ 番目（$m = 1, 2, 3, \dots$）の明環の半径 $r_m$ を $m,\ R,\ \lambda$ を用いて表せ。
+  \item レンズ $\mathrm{G}_2$ を鉛直上向きにゆっくりと距離 $\Delta h$ だけ持ち上げたところ，中心 $\mathrm{O}$ の明暗がちょうど $N$ 回（$N$ は自然数）だけ暗い状態から次の暗い状態へと切り替わった。$\Delta h$ を $N,\ \lambda$ を用いて表せ。
+  \item レンズを元の位置（接点 $\mathrm{O}$ で接触）に戻した後，隙間に屈折率 $n$（$1 < n < n_g$）の透明な液体を満たした。このとき $m$ 番目の明環の半径 $r_m'$ は $r_m$ の何倍になるか。また，屈折率 $n_2 > n_g$ の液体を満たした場合，中心 $\mathrm{O}$ は明点・暗点のどちらになるか理由とともに答えよ。
+\end{enumerate}
+
+\newpage
+\textbf{〔B〕} 次に図2のように，静止した観測者 $\mathrm{O}$ が原点にあり，その右側 $x = L_0$ の位置に振動数 $f_0$ の音を出す音源 $\mathrm{S}$，さらに右側 $x = 2L_0$ の位置に垂直な大きな反射板 $\mathrm{W}$ が置かれている。音速を $V$ とし，風はないものとする。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  \draw[->] (-1.2,0) -- (6.2,0) node[right] {$x$};
+  \fill (0,0) circle (2pt) node[below] {観測者 $\mathrm{O}$};
+  \draw[thick, fill=white] (2.4,0.2) circle (0.2);
+  \node[above] at (2.4,0.45) {音源 $\mathrm{S}\ (f_0)$};
+  \draw[->, thick] (2.65,0.2) -- (3.4,0.2) node[above] {$v_s$};
+  % Reflecting wall W
+  \draw[very thick] (5.2,-0.4) -- (5.2,1.1);
+  \fill[pattern=north east lines] (5.2,-0.4) rectangle (5.45,1.1);
+  \node[above] at (5.2,1.15) {反射板 $\mathrm{W}$};
+  \draw[->, thick] (5.15,0.6) -- (4.35,0.6) node[above] {$v_w$};
+\end{tikzpicture}
+\\[-2pt]{\small 図2}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), start=4, leftmargin=2.2em, itemsep=7pt]
+  \item 反射板 $\mathrm{W}$ を静止させたまま（$v_w = 0$），音源 $\mathrm{S}$ を $x$ 軸の正の向き（反射板に近づく向き）に速さ $v_s$（$v_s < V$）で等速運動させた。観測者 $\mathrm{O}$ が聞く直接音の振動数 $f_1$ と，反射板で反射されて届く反射音の振動数 $f_2$ を求めよ。
+  \item (d) のとき，観測者 $\mathrm{O}$ が聞く1秒あたりのうなりの回数 $f_{\text{beat}}$ を求めよ。
+\end{enumerate}
+
+\newpage
+\textbf{〔C〕} さらに，音源 $\mathrm{S}$ を静止させたまま（$v_s = 0$），反射板 $\mathrm{W}$ を $x$ 軸の負の向き（音源に近づく向き）に一定の速さ $v_w$（$v_w < V$）で動かした。
+\begin{enumerate}[label=(\alph*), start=6, leftmargin=2.2em, itemsep=8pt]
+  \item 反射板 $\mathrm{W}$ で反射されて観測者 $\mathrm{O}$ に届く音波の振動数 $f_3$ を $f_0,\ V,\ v_w$ を用いて表せ。
+  \item (f) の反射音が音源 $\mathrm{S}$ と観測者 $\mathrm{O}$ の間を通過する際，直接音と重なり合って生じるうなりの振動数 $\Delta f$ を求めよ。また，$v_w \ll V$ のときの近似式を $f_0,\ V,\ v_w$ を用いて表せ。
+  \item 今度は音源 $\mathrm{S}$ が右向きに速さ $v_s$，反射板 $\mathrm{W}$ が左向きに速さ $v_w$ で同時に動いたとする。観測者 $\mathrm{O}$ が聞く直接音と反射音の振動数が一致しない（うなりが生じる）ことを確認した上で，反射音の振動数 $f_4$ を $f_0,\ V,\ v_s,\ v_w$ を用いて表せ。
+\end{enumerate}
+
+\isctdraftpagelast
+\end{document}

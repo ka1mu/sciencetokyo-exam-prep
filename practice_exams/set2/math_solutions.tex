@@ -1,0 +1,64 @@
+\documentclass[9.5pt]{article}
+\usepackage{isct_common}
+
+\begin{document}
+\begin{center}
+  {\large\bfseries 東京科学大学（理工学系）第2回対策予想問題　解答・解説}\\[3pt]
+  {\normalsize 数\hspace{2em}学（300点満点）}
+\end{center}
+\vspace{3pt}\hrule\vspace{8pt}
+
+\probbox{1}{60点}
+\noindent\textbf{(1)} $p_{n+1} = \dfrac{1}{3}(1 - p_n)$（$p_0 = 1$）。$p_{n+1} - \dfrac{1}{4} = -\dfrac{1}{3}\left(p_n - \dfrac{1}{4}\right)$ より，
+\[
+  \mathbf{p_n = \frac{1}{4} + \frac{3}{4}\left(-\frac{1}{3}\right)^n}
+\]
+\noindent\textbf{(2)} $\mathrm{D}$ を経由せず $n$ 秒後に $\mathrm{A}$ にいる確率を $q_n$，$\mathrm{B}$ または $\mathrm{C}$ にいる確率を $r_n$ とおくと，$q_{n+1} = \dfrac{1}{3}r_n$，$r_{n+1} = \dfrac{2}{3}q_n + \dfrac{1}{3}r_n$（$q_0 = 1,\ r_0 = 0$）。$r_n$ を消去すると $q_{n+2} - \dfrac{1}{3}q_{n+1} - \dfrac{2}{9}q_n = 0$。特性方程式 $t^2 - \frac{1}{3}t - \frac{2}{9} = (t - \frac{2}{3})(t + \frac{1}{3}) = 0$ と $q_0 = 1,\ q_1 = 0$ より，
+\[
+  \mathbf{q_n = \frac{1}{3}\left(\frac{2}{3}\right)^n + \frac{2}{3}\left(-\frac{1}{3}\right)^n}
+\]
+\noindent\textbf{(3)} $\left(\dfrac{3}{2}\right)^n q_n = \dfrac{1}{3} + \dfrac{2}{3}\left(-\dfrac{1}{2}\right)^n \longrightarrow \mathbf{\dfrac{1}{3}}$（$n \to \infty$）。
+
+\vspace{6pt}
+\probbox{2}{60点}
+\noindent\textbf{(1)} ユークリッドの互除法より $\gcd(a_{n+2}, a_{n+1}) = \gcd(2a_{n+1}+a_n, a_{n+1}) = \gcd(a_{n+1}, a_n)$。繰り返し用いて $\gcd(a_{n+1}, a_n) = \gcd(a_2, a_1) = \gcd(2, 1) = 1$（互いに素）。
+
+\noindent\textbf{(2)} 数学的帰納法で示す。$n=1$：$a_3 a_1 - a_2^2 = 5\cdot 1 - 4 = 1 = (-1)^0$（成立）。$n=k$ で成立を仮定すると，
+\[
+  a_{k+3}a_{k+1} - a_{k+2}^2 = (2a_{k+2}+a_{k+1})a_{k+1} - a_{k+2}(2a_{k+1}+a_k) = a_{k+1}^2 - a_{k+2}a_k = -(-1)^{k-1} = (-1)^k
+\]
+となり $n=k+1$ でも成立。
+
+\noindent\textbf{(3)} $a_n \pmod 3$ を順に求めると $1, 2, 2, 0, 2, 1, 1, 0, 1, 2, \dots$ と周期 $8$ で循環し，$0$ となるのは $n \equiv 0, 4 \pmod 8$，すなわち \textbf{$n$ が $4$ の倍数であること}。
+
+\vspace{6pt}
+\probbox{3}{60点}
+\noindent\textbf{(1)} $f'(x) = \dfrac{1 - \log x}{x^2}$ より，$0 < x < e$ で単調増加，$x > e$ で単調減少，$x = e$ で極大かつ最大値 $\dfrac{1}{e}$。$e < \pi$ より $f(e) > f(\pi) \iff \dfrac{1}{e} > \dfrac{\log\pi}{\pi} \iff \pi > e\log\pi \iff e^\pi > \pi^e$。
+
+\noindent\textbf{(2)} 接線 $y = \dfrac{1-\log t}{t^2}(x - t) + \dfrac{\log t}{t}$ が原点を通るとき $0 = -\dfrac{1-\log t}{t} + \dfrac{\log t}{t} \iff 2\log t = 1 \implies \mathbf{t = \sqrt{e}}$。
+
+\noindent\textbf{(3)} $x$ 軸との交点は $x = 1$。$u = \log x$ と置換すると，
+\[
+  V = \pi\int_1^e \frac{(\log x)^2}{x^2}\,dx = \pi\int_0^1 u^2 e^{-u}\,du = \pi\Big[-(u^2+2u+2)e^{-u}\Big]_0^1 = \mathbf{\pi\left(2 - \frac{5}{e}\right)}
+\]
+
+\vspace{6pt}
+\probbox{4}{60点}
+\noindent\textbf{(1)} $\mathbf{\mathrm{P}(1, t, t)}$，$\mathbf{r(t)^2 = 1 + t^2}$。
+
+\noindent\textbf{(2)} $V = \pi\displaystyle\int_{-1}^{1} (1 + t^2)\,dt = \mathbf{\dfrac{8}{3}\pi}$。
+
+\noindent\textbf{(3)} 平面 $z = t$ での断面の半径の2乗は $K$ が $1+t^2$，球が $2-t^2$。$1+t^2 \le 2-t^2 \iff |t| \le \dfrac{1}{\sqrt{2}}$ より，
+\[
+  W = 2\pi\left(\int_0^{\frac{1}{\sqrt{2}}} (1+t^2)\,dt + \int_{\frac{1}{\sqrt{2}}}^{1} (2-t^2)\,dt\right) = \mathbf{\frac{2(5 - \sqrt{2})}{3}\pi}
+\]
+
+\vspace{6pt}
+\probbox{5}{60点}
+\noindent\textbf{(1)} $\zeta^5 - 1 = (\zeta - 1)(1+\zeta+\zeta^2+\zeta^3+\zeta^4) = 0$ かつ $\zeta \neq 1$ より成立。$t^2 + t - 1 = (\zeta^2 + 2 + \zeta^3) + (\zeta + \zeta^4) - 1 = 0$。$t = 2\cos\frac{2\pi}{5} > 0$ より $\mathbf{t = \dfrac{-1+\sqrt{5}}{2}}$。
+
+\noindent\textbf{(2)} $\dfrac{|\zeta^2 - 1|}{|\zeta - 1|} = |\zeta + 1| = \sqrt{(\zeta+1)(\zeta^4+1)} = \sqrt{2 + t} = \sqrt{\dfrac{3+\sqrt{5}}{2}} = \dfrac{1+\sqrt{5}}{2}$。
+
+\noindent\textbf{(3)} $x^4+x^3+x^2+x+1 = (x-\zeta)(x-\zeta^2)(x-\zeta^3)(x-\zeta^4)$ に $x=1$ を代入して左辺 $= 5$。$|1 - \zeta^k| = 2\sin\dfrac{k\pi}{5}$ より $16\sin^2\dfrac{\pi}{5}\sin^2\dfrac{2\pi}{5} = 5 \implies \mathbf{\sin\dfrac{\pi}{5}\sin\dfrac{2\pi}{5} = \dfrac{\sqrt{5}}{4}}$。
+
+\end{document}

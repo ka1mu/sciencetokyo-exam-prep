@@ -1,0 +1,23 @@
+\documentclass[9.5pt]{article}
+\usepackage{isct_common}
+\pagestyle{empty}
+
+\newcommand{\mathanspage}[2]{%
+  \anssheetheader{数\quad 学（第2回）}{第#1問　#2}
+  \noindent\fbox{\parbox[c][1.15em][c]{1.15em}{\centering\bfseries #1}}\quad 解答欄
+  \par\vspace{5pt}
+  \noindent\fbox{\parbox[t][174mm][t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\mbox{}}}
+  \anssheetfooter{数学・第2回 #1/5}
+}
+
+\begin{document}
+\mathanspage{1}{1枚目 / 全5枚}
+\newpage
+\mathanspage{2}{2枚目 / 全5枚}
+\newpage
+\mathanspage{3}{3枚目 / 全5枚}
+\newpage
+\mathanspage{4}{4枚目 / 全5枚}
+\newpage
+\mathanspage{5}{5枚目 / 全5枚}
+\end{document}

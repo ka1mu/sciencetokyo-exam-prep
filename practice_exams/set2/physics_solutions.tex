@@ -1,0 +1,50 @@
+\documentclass[9.5pt]{article}
+\usepackage{isct_common}
+
+\begin{document}
+\begin{center}
+  {\large\bfseries 東京科学大学（理工学系）第2回対策予想問題　解答・解説}\\[3pt]
+  {\normalsize 物\hspace{2em}理（150点満点）}
+\end{center}
+\vspace{3pt}\hrule\vspace{8pt}
+
+\probbox{1}{50点}
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=3pt]
+  \item 力学的エネルギー保存 $\frac{1}{2}mv^2 + mgR(1-\cos\theta) = \frac{1}{2}mv_0^2$ より $\mathbf{v = \sqrt{v_0^2 - 2gR(1-\cos\theta)}}$。向心方向の運動方程式 $N - mg\cos\theta = m\frac{v^2}{R}$ より $\mathbf{N = \dfrac{mv_0^2}{R} - mg(2 - 3\cos\theta)}$。
+  \item $\theta = \pi$ で $N \ge 0$ より $\frac{mv_0^2}{R} - 5mg \ge 0 \implies \mathbf{v_{\min} = \sqrt{5gR}}$。
+  \item $v_0^2 = \frac{7}{2}gR$ を $N = 0$ に代入して $\frac{7}{2} - 2 + 3\cos\theta_0 = 0 \implies \mathbf{\cos\theta_0 = -\dfrac{1}{2}}$（$\theta_0 = \frac{2\pi}{3}$）。$\mathbf{v_1 = \sqrt{\dfrac{1}{2}gR}}$。
+  \item 離脱時の高さは $\frac{3}{2}R$，鉛直上向き速度成分 $v_{1y} = v_1\sin\theta_0 = \frac{\sqrt{6}}{4}\sqrt{gR}$。最高点の高さは $\mathbf{H = \dfrac{3}{2}R + \dfrac{v_{1y}^2}{2g} = \dfrac{27}{16}R}$。
+  \item $\mathbf{t_1 = \dfrac{v_{1y}}{g} = \dfrac{\sqrt{6}}{4}\sqrt{\dfrac{R}{g}}}$。
+  \item $\mathrm{X}$ の釣り合い $T_0 = mg$，$\mathrm{Y}$ の釣り合い $T_0 + kx_0 = Mg$ より $\mathbf{x_0 = \dfrac{(M-m)g}{k}}$，$\mathbf{T_0 = mg}$。
+  \item 釣り合い位置からの変位 $y$（下向き正）について $(M+m)a = -ky$ より $\mathbf{\omega = \sqrt{\dfrac{k}{M+m}}}$。
+  \item 最高点で加速度の大きさが最大 $a_{\max} = A\omega^2$。$\mathrm{X}$ について $T = m(g - a) \ge 0 \iff A\omega^2 \le g \implies \mathbf{A_{\max} = \dfrac{(M+m)g}{k}}$。
+  \item 切断後の新しい釣り合い位置は $x_{\text{eq}} = \frac{Mg}{k}$，初期位置 $x_0 = \frac{(M-m)g}{k}$ より振幅 $\frac{mg}{k}$。最下点の縮みは $\mathbf{x_{\max} = \dfrac{(M+m)g}{k}}$。
+\end{enumerate}
+
+\vspace{6pt}
+\probbox{2}{50点}
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=3pt]
+  \item エネルギー保存 $\frac{1}{2}mv_0^2 = qE_0 d$ より $\mathbf{v_0 = \sqrt{\dfrac{2qE_0 d}{m}}}$。
+  \item $m\frac{v_0^2}{r_0} = qv_0 B$ より $\mathbf{r_0 = \dfrac{mv_0}{qB} = \dfrac{1}{B}\sqrt{\dfrac{2mE_0 d}{q}}}$。ローレンツ力は $-y$ 向きなので半円を描いて $\mathbf{(0,\ -2r_0,\ 0)}$ に戻り，滞在時間は $\mathbf{T_1 = \dfrac{\pi m}{qB}}$。
+  \item $r_0 \propto \sqrt{m}$ より質量 $2m$ では \textbf{$\sqrt{2}$ 倍}。
+  \item ローレンツ力と静電気力の釣り合い $qv_s B = qE$ より $\mathbf{v_s = \dfrac{E}{B}}$。
+  \item $x$ 軸正向きに速度 $u = \frac{E}{B}$ で動く座標系では，相対速度 $\vec{v}' = \vec{v} - (u,0,0)$ に対し合力が $q\vec{E} + q(\vec{v}' + \vec{u})\times\vec{B} = q\vec{v}'\times\vec{B}$ となり磁場のみの等速円運動を行う。初期相対速度 $(-u, 0, 0)$ より $\mathbf{R_c = \dfrac{mu}{qB} = \dfrac{mE}{qB^2}}$，$\mathbf{\omega_c = \dfrac{qB}{m}}$。
+  \item サイクロイドの最高点では $\mathbf{y_{\max} = 2R_c = \dfrac{2mE}{qB^2}}$，$\mathbf{v_{\max} = 2u = \dfrac{2E}{B}}$。
+  \item 最高点が導体板に届かない条件：$\mathbf{D > \dfrac{2mE}{qB^2}}$。
+  \item 半円軌道の直径の差より $\mathbf{\Delta y = \dfrac{2(m_2 - m_1)v_s}{qB} = \dfrac{2(m_2 - m_1)E}{qB^2}}$。
+\end{enumerate}
+
+\vspace{6pt}
+\probbox{3}{50点}
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=3pt]
+  \item ガラス板 $\mathrm{G}_1$ 上面での反射のみ固定端反射（位相 $\pi$ ずれ）。強め合う条件 $2d = \left(m - \frac{1}{2}\right)\lambda$ に $d \approx \frac{r_m^2}{2R}$ を代入して $\mathbf{r_m = \sqrt{\left(m - \dfrac{1}{2}\right)R\lambda}}$。
+  \item 光路差の変化 $2\Delta h = N\lambda$ より $\mathbf{\Delta h = \dfrac{N\lambda}{2}}$。
+  \item 液中の波長は $\frac{\lambda}{n}$ より半径は \textbf{$\dfrac{1}{\sqrt{n}}$ 倍}。$n_2 > n_g$ のときはレンズ下面の反射のみ固定端反射となり位相ずれが1回（$\pi$）のままなので中心 $\mathrm{O}$ は\textbf{暗点}。
+  \item $\mathbf{f_1 = \dfrac{V}{V + v_s}f_0}$，$\mathbf{f_2 = \dfrac{V}{V - v_s}f_0}$。
+  \item $\mathbf{f_{\text{beat}} = f_2 - f_1 = \dfrac{2V v_s}{V^2 - v_s^2}f_0}$。
+  \item 反射板が受ける振動数 $f_w = \frac{V+v_w}{V}f_0$ を動く音源として再放射するため，$\mathbf{f_3 = \dfrac{V + v_w}{V - v_w}f_0}$。
+  \item $\mathbf{\Delta f = f_3 - f_0 = \dfrac{2v_w}{V - v_w}f_0}$。$v_w \ll V$ のとき $\mathbf{\Delta f \approx \dfrac{2v_w}{V}f_0}$。
+  \item 反射板が受ける振動数は $\frac{V+v_w}{V-v_s}f_0$，さらに動く反射板から観測者へ届くので $\mathbf{f_4 = \dfrac{V+v_w}{V-v_w}\cdot\dfrac{V+v_w}{V-v_s}\text{…}}$ を正確に計算すると：反射板が受ける振動数 $f' = \frac{V + v_w}{V - v_s}f_0$，反射板が左向き $v_w$ で動く音源となるため $\mathbf{f_4 = \dfrac{V}{V - v_w}f' = \dfrac{V(V + v_w)}{(V - v_s)(V - v_w)}f_0}$。
+\end{enumerate}
+
+\end{document}

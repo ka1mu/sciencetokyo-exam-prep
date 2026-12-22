@@ -1,0 +1,115 @@
+\documentclass[9.5pt]{article}
+\usepackage{isct_common}
+
+\begin{document}
+
+\isctcover{数\hspace{3.5em}学}{180\quad 分}{10}{5}{%
+  \item 本冊子は第2回対策予想問題である。
+}
+
+% ===== 第1問 (p.1) =====
+\probbox{1}{60点}
+正四面体 $\mathrm{ABCD}$ の頂点上を動く点 $\mathrm{P}$ を考える。点 $\mathrm{P}$ は時刻 $0$ に頂点 $\mathrm{A}$ にあり，$1$ 秒ごとに現在いる頂点以外の $3$ つの頂点のいずれかへそれぞれ等確率 $\dfrac{1}{3}$ で移動する。自然数 $n$ に対して，以下の問いに答えよ。
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=12pt]
+  \item $n$ 秒後に点 $\mathrm{P}$ が頂点 $\mathrm{A}$ にある確率 $p_n$ を求めよ。
+  \item 時刻 $0$ から $n$ 秒後までに一度も頂点 $\mathrm{D}$ を経由せず，かつ $n$ 秒後に頂点 $\mathrm{A}$ にある確率 $q_n$ を求めよ。
+  \item 極限値 $\displaystyle\lim_{n\to\infty} \left(\frac{3}{2}\right)^n q_n$ を求めよ。
+\end{enumerate}
+
+\isctdraftpage
+
+% ===== 第2問 (p.3) =====
+\probbox{2}{60点}
+数列 $\{a_n\}$ を
+\[
+  a_1 = 1,\qquad a_2 = 2,\qquad a_{n+2} = 2a_{n+1} + a_n \qquad (n = 1, 2, 3, \dots)
+\]
+により定める。以下の問いに答えよ。
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=12pt]
+  \item 任意の自然数 $n$ に対して，$a_n$ と $a_{n+1}$ は互いに素であることを証明せよ。
+  \item 任意の自然数 $n$ に対して，等式 $a_{n+2}a_n - a_{n+1}^2 = (-1)^{n-1}$ が成り立つことを証明せよ。
+  \item $a_n$ が $3$ の倍数となるための自然数 $n$ の必要十分条件を求めよ。
+\end{enumerate}
+
+\isctdraftpage
+
+% ===== 第3問 (p.5) =====
+\probbox{3}{60点}
+$x > 0$ で定義された関数 $f(x) = \dfrac{\log x}{x}$ を考える。ただし対数は自然対数とし，$e$ は自然対数の底とする。
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=12pt]
+  \item 関数 $f(x)$ の増減および極値を調べ，不等式 $e^{\pi} > \pi^{e}$ が成り立つことを証明せよ。
+  \item 曲線 $y = f(x)$ 上の点 $(t, f(t))$ における接線が原点 $\mathrm{O}(0,0)$ を通るとき，$t$ の値を求めよ。
+  \item 曲線 $y = f(x)$，$x$ 軸，および直線 $x = e$ で囲まれた図形を $x$ 軸のまわりに $1$ 回転してできる立体の体積 $V$ を求めよ。
+\end{enumerate}
+
+\isctdraftpage
+
+% ===== 第4問 (p.7) =====
+\probbox{4}{60点}
+座標空間内に2点 $\mathrm{A}(1, -1, -1)$，$\mathrm{B}(1, 1, 1)$ をとる。線分 $\mathrm{AB}$ を $z$ 軸のまわりに $1$ 回転してできる曲面を $S$ とし，$S$ と2平面 $z = -1,\ z = 1$ で囲まれた立体を $K$ とする。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  \draw[->] (0,-1.8) -- (0,2.2) node[above] {$z$};
+  \draw[->] (-2.2,0) -- (2.4,0) node[right] {$y$};
+  \draw[->] (0,0) -- (-1.3,-0.9) node[below left] {$x$};
+  % Top and bottom circles of hyperboloid
+  \draw[thick] (0,1.4) ellipse (1.45 and 0.42);
+  \draw[thick] (-1.45,-1.4) arc[start angle=180, end angle=360, x radius=1.45, y radius=0.42];
+  \draw[dashed] (1.45,-1.4) arc[start angle=0, end angle=180, x radius=1.45, y radius=0.42];
+  % Hyperboloid waist curves
+  \draw[thick] (-1.45,1.4) .. controls (-0.95,0.4) and (-0.95,-0.4) .. (-1.45,-1.4);
+  \draw[thick] (1.45,1.4) .. controls (0.95,0.4) and (0.95,-0.4) .. (1.45,-1.4);
+  % Segment AB
+  \coordinate (A) at (-1.15,-1.65);
+  \coordinate (B) at (1.15,1.15);
+  \draw[very thick] (A) -- (B);
+  \fill (A) circle (1.8pt) node[below left] {$\mathrm{A}$};
+  \fill (B) circle (1.8pt) node[above right] {$\mathrm{B}$};
+  \node[right] at (1.55,1.4) {\small $z=1$};
+  \node[right] at (1.55,-1.4) {\small $z=-1$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=10pt]
+  \item $-1 \le t \le 1$ に対し，線分 $\mathrm{AB}$ 上の $z$ 座標が $t$ である点 $\mathrm{P}$ の座標，および点 $\mathrm{P}$ と $z$ 軸との距離の $2$ 乗 $r(t)^2$ を $t$ を用いて表せ。
+  \item 立体 $K$ の体積 $V$ を求めよ。
+  \item 立体 $K$ と球 $x^2 + y^2 + z^2 \le 2$ の共通部分の体積 $W$ を求めよ。
+\end{enumerate}
+
+\isctdraftpage
+
+% ===== 第5問 (p.9) =====
+\probbox{5}{60点}
+複素数平面において，$\zeta = \cos\dfrac{2\pi}{5} + i\sin\dfrac{2\pi}{5}$ とおき，5点 $\mathrm{P}_k(\zeta^k)$（$k = 0, 1, 2, 3, 4$）を頂点とする正五角形を考える。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  \draw[->] (-1.9,0) -- (2.1,0) node[right] {\small 実軸};
+  \draw[->] (0,-1.8) -- (0,1.9) node[above] {\small 虚軸};
+  \draw[dashed] (0,0) circle (1.45);
+  \foreach \k in {0,1,2,3,4} {
+    \coordinate (P\k) at ({1.45*cos(72*\k)}, {1.45*sin(72*\k)});
+    \fill (P\k) circle (1.8pt);
+  }
+  \draw[thick] (P0) -- (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+  \draw[thick, dashed] (P0) -- (P2);
+  \node[below right] at (P0) {\small $\mathrm{P}_0(1)$};
+  \node[above right] at (P1) {\small $\mathrm{P}_1(\zeta)$};
+  \node[above left] at (P2) {\small $\mathrm{P}_2(\zeta^2)$};
+  \node[below left] at (P3) {\small $\mathrm{P}_3(\zeta^3)$};
+  \node[below right] at (P4) {\small $\mathrm{P}_4(\zeta^4)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=10pt]
+  \item $1 + \zeta + \zeta^2 + \zeta^3 + \zeta^4 = 0$ を示し，$t = \zeta + \zeta^4$ の値を求めよ。
+  \item 対角線 $\mathrm{P}_0\mathrm{P}_2$ の長さと辺 $\mathrm{P}_0\mathrm{P}_1$ の長さの比 $\dfrac{\mathrm{P}_0\mathrm{P}_2}{\mathrm{P}_0\mathrm{P}_1}$ が $\dfrac{1+\sqrt{5}}{2}$ に等しいことを示せ。
+  \item $(1-\zeta)(1-\zeta^2)(1-\zeta^3)(1-\zeta^4) = 5$ が成り立つことを示し，$\sin\dfrac{\pi}{5}\sin\dfrac{2\pi}{5}$ の値を求めよ。
+\end{enumerate}
+
+\isctdraftpagelast
+\end{document}
