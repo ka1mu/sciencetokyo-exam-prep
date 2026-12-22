@@ -57,10 +57,10 @@
   \draw[thick] (-4.5,0) -- (4.5,0);
   \fill[pattern=north east lines] (-4.5,-0.25) rectangle (4.5,0);
   \draw[thick] (-2.8,0) -- (-0.6,0) arc[start angle=270, end angle=180, radius=2.2] -- (-2.8,0);
-  \node at (-2.1,0.65) {台 ($M$)};
+  \node at (-2.38,0.32) {\scriptsize 台 ($M$)};
   \draw[->, thick] (-2.8,1.2) -- (-3.6,1.2) node[left] {$V$};
-  \draw[thick, fill=white] (-1.95,0.58) circle (0.2);
-  \node[above right] at (-1.85,0.72) {$\mathrm{A}\ (m)$};
+  \draw[thick, fill=white] (-1.95,0.58) circle (0.18);
+  \node[right] at (-1.72,0.56) {\small $\mathrm{A}\ (m)$};
   \draw[dashed] (-0.6,2.2) -- (-1.95,0.58);
   \draw[dashed] (-0.6,2.2) -- (-0.6,0);
   \draw (-0.6,1.5) arc[start angle=270, end angle=229, radius=0.7];
@@ -83,7 +83,7 @@
   \draw[thick] (-4.5,0) -- (5.5,0);
   \fill[pattern=north east lines] (-4.5,-0.25) rectangle (5.5,0);
   \draw[thick] (-3.5,0) -- (-1.6,0) arc[start angle=270, end angle=180, radius=1.9] -- (-3.5,0);
-  \node at (-2.9,0.55) {台 ($3m$)};
+  \node at (-3.1,0.28) {\scriptsize 台 ($3m$)};
   \draw[->, thick] (-3.5,1.0) -- (-4.2,1.0) node[left] {$V_2$};
   \draw[thick, fill=white] (0.0,0.22) circle (0.22);
   \node[above] at (0.0,0.48) {$\mathrm{A}\ (m)$};
@@ -124,16 +124,29 @@
   % Inclined rails
   \draw[thick] (-2.2,2.6) -- (3.4,0.2);
   \draw[thick] (-1.0,3.2) -- (4.6,0.8);
-  % Upper circuit box
-  \draw[thick] (-2.2,2.6) -- (-3.4,3.1) -- (-2.2,3.7) -- (-1.0,3.2);
-  % R0 branch
-  \draw[thick] (-2.9,3.35) -- (-2.4,3.6);
-  \draw[thick, fill=white] (-2.85,3.22) rectangle (-2.35,3.48);
-  \node[above left] at (-2.7,3.45) {$R_0$};
-  \node[left] at (-3.4,3.1) {$\mathrm{S}_1$};
-  % C branch
-  \draw[thick] (-1.9,2.82) -- (-1.4,3.05);
-  \node[below right] at (-1.85,2.85) {$C,\ \mathrm{S}_2$};
+  % Upper parallel circuit: Branch 1 (S1 + R0) on outer loop, Branch 2 (S2 + C) on inner loop
+  \draw[thick] (-2.2,2.6) -- (-3.6,3.2) -- (-2.4,3.8) -- (-1.0,3.2);
+  % Switch S1 on left edge of outer loop
+  \draw[fill=white, draw=white] (-3.1,2.85) rectangle (-2.6,3.15);
+  \draw[thick] (-2.2,2.6) -- (-2.65,2.79);
+  \draw[thick] (-3.15,3.01) -- (-3.6,3.2);
+  \draw[thick] (-2.65,2.79) -- (-3.05,3.18);
+  \fill (-2.65,2.79) circle (1.3pt);
+  \fill (-3.15,3.01) circle (1.3pt);
+  \node[below left] at (-2.9,2.82) {\small $\mathrm{S}_1$};
+  % Resistor R0 on top edge of outer loop
+  \draw[thick, fill=white] (-3.25,3.38) -- (-2.75,3.63) -- (-2.65,3.43) -- (-3.15,3.18) -- cycle;
+  \node[above left] at (-3.05,3.55) {\small $R_0$};
+  % Branch 2 (inner): S2 + Capacitor C directly between (-2.2,2.6) and (-1.0,3.2)
+  \draw[thick] (-2.2,2.6) -- (-1.95,2.725);
+  \draw[thick] (-1.95,2.725) -- (-1.75,2.98);
+  \fill (-1.95,2.725) circle (1.3pt);
+  \fill (-1.70,2.85) circle (1.3pt);
+  \draw[thick] (-1.70,2.85) -- (-1.52,2.94);
+  \draw[very thick] (-1.62,3.12) -- (-1.42,2.76);
+  \draw[very thick] (-1.44,3.21) -- (-1.24,2.85);
+  \draw[thick] (-1.34,3.03) -- (-1.0,3.2);
+  \node[below right] at (-1.85,2.75) {\small $\mathrm{S}_2,\ C$};
   % Rod P
   \draw[very thick] (0.6,1.4) -- (1.8,2.0);
   \node[above right] at (1.8,2.0) {導体棒 $\mathrm{P}\ (m,\ R)$};
@@ -197,7 +210,9 @@
   \node[above left] at (0.0,2.15) {$\mathrm{P}\ (v_{\mathrm{P}})$};
   \draw[very thick] (1.6,0.80) -- (2.8,1.40);
   \node[above right] at (2.8,1.40) {$\mathrm{Q}\ (v_{\mathrm{Q}})$};
-  \draw[<->] (0.8,2.2) -- (2.6,1.45) node[midway, above right] {$d(t)$};
+  \draw[dashed] (0.6,2.32) -- (0.9,2.85);
+  \draw[dashed] (2.8,1.40) -- (3.1,1.93);
+  \draw[<->] (0.85,2.76) -- (3.05,1.84) node[midway, above right] {$d(t)$};
   \draw[->, thick] (-0.2,1.65) -- (0.6,1.32) node[below] {$v_0$};
 \end{tikzpicture}
 \\[-2pt]{\small 図3}

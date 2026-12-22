@@ -9,7 +9,7 @@
 \vspace{3pt}\hrule\vspace{8pt}
 
 \probbox{1}{60点}
-\noindent\textbf{(1)} $p \mid (n^2 + n + 1)$ より $n^2 + n + 1 \equiv 0 \pmod{p}$。$n$ が $p$ の倍数でないことは明らかであり，$n^3 - 1 = (n-1)(n^2+n+1) \equiv 0 \pmod{p}$。一方，もし $n \equiv 1 \pmod{p}$ なら $n^2+n+1 \equiv 3 \equiv 0 \pmod{p}$ となり $p \neq 3$ に反する。よって法 $p$ における $n$ の位数はちょうど $3$ であり，フェルマーの小定理 $n^{p-1} \equiv 1 \pmod{p}$ より $3 \mid (p-1)$，すなわち $p \equiv 1 \pmod{3}$。
+\noindent\textbf{(1)} $p \mid (n^2 + n + 1)$ より $n^2 + n + 1 \equiv 0 \pmod{p}$。$n$ は $p$ の倍数ではなく，$n^3 - 1 = (n-1)(n^2+n+1) \equiv 0 \pmod{p}$，すなわち $n^3 \equiv 1 \pmod{p}$。もし $n \equiv 1 \pmod{p}$ なら $n^2+n+1 \equiv 3 \equiv 0 \pmod{p}$ となり $p \neq 3$ に反するため $n \not\equiv 1 \pmod{p}$。また $n^2 \equiv -n-1 \not\equiv 1 \pmod{p}$（もし $n^2 \equiv 1$ なら $n^3 \equiv n \equiv 1$ で矛盾）。したがって $n^k \equiv 1 \pmod{p}$ を満たす最小の正の整数は $k = 3$ である。フェルマーの小定理より $n^{p-1} \equiv 1 \pmod{p}$ なので，$p - 1 = 3q + r\ (0 \le r < 3)$ とおくと $n^r \equiv 1 \pmod{p}$ となり $r = 0$，ゆえに $p \equiv 1 \pmod{3}$。
 
 \noindent\textbf{(2)} $n = 3k, 3k+1, 3k+2$ で $n^2 + n + 1 \pmod{9}$ を調べると，$n \equiv 1 \pmod{3}$ のときのみ $3$ の倍数となる。そこで $n = 3k + 1$ とおくと $f(n) = (3k+1)^2 + (3k+1) + 1 = 9k^2 + 9k + 3 \equiv 3 \pmod{9}$。よって $9$ の倍数とはならない。
 
