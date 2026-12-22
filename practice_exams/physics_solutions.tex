@@ -1,0 +1,80 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage{isct_common}
+
+\begin{document}
+\begin{center}
+  {\Large\bfseries 東京科学大学（理工学系）対策予想問題　解答・解説}\\[4pt]
+  {\large 物\hspace{2em}理（150点満点）}
+\end{center}
+\vspace{4pt}\hrule\vspace{10pt}
+
+\probbox{1}{50点}
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=6pt]
+  \item ばねの長さは $L = \sqrt{d^2 + x^2}$ であり，弾性力の大きさは $k(L - \ell)$。その $x$ 成分は
+  \[
+    \mathbf{F_x(x) = -k\left(1 - \frac{\ell}{\sqrt{d^2 + x^2}}\right)x}
+  \]
+  \item $|x| \ll d$ のとき $\dfrac{1}{\sqrt{d^2 + x^2}} \approx \dfrac{1}{d}$ なので，$F_x(x) \approx -k\left(1 - \dfrac{\ell}{d}\right)x$。$d > \ell$ より復元力となり単振動する。運動方程式 $m\ddot{x} = -\dfrac{k(d-\ell)}{d}x$ より，
+  \[
+    \mathbf{\omega_1 = \sqrt{\frac{k(d-\ell)}{md}}}
+  \]
+  \item 力学的エネルギー保存則より $\dfrac{1}{2}mv_0^2 + \dfrac{1}{2}k(d-\ell)^2 = \dfrac{1}{2}k\left(\sqrt{d^2 + x_{\max}^2} - \ell\right)^2$。よって
+  \[
+    \mathbf{x_{\max} = \sqrt{\left(\ell + \sqrt{(d-\ell)^2 + \frac{m}{k}v_0^2}\right)^2 - d^2}}
+  \]
+  \item 水平方向（$x$ 方向）に外力が働かないため運動量が保存する。$\mathbf{V_G = \dfrac{v_0}{2}}$。
+  \item 2物体の相対運動は換算質量 $\mu = \dfrac{m\cdot m}{m + m} = \dfrac{m}{2}$ の1体問題に帰着する。相対初速度は $v_0$ なので，重心系でのエネルギー保存則 $\dfrac{1}{2}\mu v_0^2 + \dfrac{1}{2}k(d-\ell)^2 = \dfrac{1}{2}k\left(\sqrt{d^2 + u_{\max}^2} - \ell\right)^2$ および微小振動の運動方程式 $\mu \ddot{u} = -\dfrac{k(d-\ell)}{d}u$ より，
+  \[
+    \mathbf{u_{\max} = \sqrt{\left(\ell + \sqrt{(d-\ell)^2 + \frac{m}{2k}v_0^2}\right)^2 - d^2}},\qquad \mathbf{\omega_2 = \sqrt{\frac{2k(d-\ell)}{md}}}
+  \]
+\end{enumerate}
+
+\vspace{10pt}
+\probbox{2}{50点}
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=6pt]
+  \item $\mathbf{V_0 = \dfrac{Q_0}{C_0}}$。エネルギー保存 $\dfrac{1}{2}LI_0^2 = \dfrac{Q_0^2}{2C_0}$ より $\mathbf{I_0 = \dfrac{Q_0}{\sqrt{LC_0}}}$。共振周期は $\mathbf{T_0 = 2\pi\sqrt{LC_0}}$。
+  \item $t = \dfrac{T_0}{4}$ では電荷はすべて放電され電流が最大となる。よって $\mathbf{Q = 0}$，$\mathbf{U_L = \dfrac{Q_0^2}{2C_0}}$。
+  \item 電流が $0$ の瞬間に素早く操作すると電荷 $Q_0$ は保存される。容量が $C_0 \to \frac{1}{2}C_0$ になるので，
+  \[
+    \mathbf{V_1 = 2V_0},\qquad \mathbf{U_1 = \frac{Q_0^2}{2(C_0/2)} = 2U_0}
+  \]
+  \item 容量 $\frac{1}{2}C_0$ での新周期は $T_1 = 2\pi\sqrt{L\cdot\frac{C_0}{2}} = \dfrac{T_0}{\sqrt{2}}$。その $1/4$ 周期後に電流最大となるので，
+  \[
+    \mathbf{\Delta t_1 = \frac{\pi}{2}\sqrt{\frac{LC_0}{2}} \left(= \frac{T_0}{4\sqrt{2}}\right)},\qquad \frac{1}{2}LI_1^2 = 2U_0 \implies \mathbf{I_1 = \frac{\sqrt{2}\,Q_0}{\sqrt{LC_0}} \left(= \sqrt{2}\,I_0\right)}
+  \]
+  \item 電荷が $0$ の瞬間に極板間隔を戻しても静電エネルギーは $0$ のまま変化しない（外力の仕事 $0$）。したがってその直後に再び電流が $0$ になったときの全エネルギーは $U_1 = 2U_0 = \dfrac{1}{2}C_0 V_2^2$ より $\mathbf{V_2 = \sqrt{2}\,V_0}$（\textbf{$\sqrt{2}$ 倍}）。1サイクルごとに回路の全エネルギーが $2$ 倍になる（パラメトリック励振）ため，$N$ サイクル後は
+  \[
+    \mathbf{U_N = 2^N U_0 = \frac{2^{N-1} Q_0^2}{C_0}}
+  \]
+\end{enumerate}
+
+\vspace{10pt}
+\probbox{3}{50点}
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=6pt]
+  \item 高さ $h_1 < h_0$ でばねは $h_0 - h_1$ だけ伸びてピストンを上向きに引く。力の釣り合い $P_1 S + k(h_0 - h_1) = P_0 S + Mg$ より，
+  \[
+    \mathbf{P_1 = P_0 + \frac{Mg - k(h_0 - h_1)}{S}}
+  \]
+  \item 任意の高さ $h$ における釣り合い圧力は $P(h) = P_0 + \dfrac{Mg - k(h_0 - h)}{S}$。ピストンが $h_1 \to h_2$ に上昇するとき気体がする仕事は
+  \[
+    \mathbf{W = \int_{h_1}^{h_2} P(h)S\,dh = (P_0 S + Mg)(h_2 - h_1) - \frac{1}{2}k(h_2 - h_1)(2h_0 - h_1 - h_2)}
+  \]
+  単原子分子理想気体の内部エネルギー変化は $\Delta U = \dfrac{3}{2}(P_2 S h_2 - P_1 S h_1)$（ここで $P_2 S = P_0 S + Mg - k(h_0 - h_2)$）。熱力学第一法則 $Q = \Delta U + W$ より，
+  \[
+    \mathbf{Q = \frac{5}{2}(P_0 S + Mg)(h_2 - h_1) - \frac{1}{2}k(h_2 - h_1)(5h_0 - 4h_1 - 4h_2) - \frac{3}{2}k(h_2 - h_1)(h_1 + h_2 - h_0)\text{ を整理して}}
+  \]
+  整理すると $\Delta U = \frac{3}{2}(P_0 S + Mg - kh_0)(h_2 - h_1) + \frac{3}{2}k(h_2^2 - h_1^2)$，$W = (P_0 S + Mg - kh_0)(h_2 - h_1) + \frac{1}{2}k(h_2^2 - h_1^2)$ となるため，
+  \[
+    \mathbf{Q = \frac{5}{2}(P_0 S + Mg - kh_0)(h_2 - h_1) + 2k(h_2^2 - h_1^2)}
+  \]
+  \item 釣り合い位置 $h_1$ から上向きを正として微小変位 $x$ をとる。断熱変化 $P(h_1 + x)^{5/3} = P_1 h_1^{5/3}$ より
+  \[
+    P = P_1\left(1 + \frac{x}{h_1}\right)^{-5/3} \approx P_1\left(1 - \frac{5x}{3h_1}\right)
+  \]
+  ピストンの運動方程式は $M\ddot{x} = (P - P_1)S - kx = -\left(k + \dfrac{5P_1 S}{3h_1}\right)x$。ゆえに単振動の角振動数は
+  \[
+    \mathbf{\Omega = \sqrt{\frac{k}{M} + \frac{5P_1 S}{3Mh_1}}}
+  \]
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,109 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage{isct_common}
+
+\begin{document}
+
+\isctcover{数\hspace{3.5em}学}{180\quad 分}{6}{5}{}
+
+% ===== 第1問 =====
+\probbox{1}{60点}
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=10pt]
+  \item $x$ は無理数であり，有理数 $a,\ b$ および素数 $p$ により $x = a + b\sqrt{p}$ と表されるとする。このとき，$x^2 + ux + v = 0$ を満たす有理数 $u,\ v$ を $a,\ b,\ p$ を用いて表せ。また，そのような有理数の組 $(u, v)$ はただ一つに限ることを示せ。
+  \item 正の整数 $n$ に対して $a_n = 2^n + 3^n$ とおく。$a_n$ が平方数となるような正の整数 $n$ は存在しないことを証明せよ。
+\end{enumerate}
+
+\newpage
+% ===== 第2問 =====
+\probbox{2}{60点}
+座標空間内に4点 $\mathrm{O}(0,0,0)$，$\mathrm{A}(2,0,0)$，$\mathrm{B}(0,2,0)$，$\mathrm{C}(0,0,2)$ をとる。下図のように，点 $\mathrm{P}$ は線分 $\mathrm{AB}$ 上を動き，点 $\mathrm{Q}$ は線分 $\mathrm{OC}$ 上を動くとする。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15, >=Stealth]
+  \draw[->] (0,0) -- (3.8,0) node[right] {$y$};
+  \draw[->] (0,0) -- (0,3.4) node[above] {$z$};
+  \draw[->] (0,0) -- (-2.1,-1.45) node[below left] {$x$};
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-1.5,-1.04);
+  \coordinate (B) at (2.8,0);
+  \coordinate (C) at (0,2.7);
+  \coordinate (P) at ($(A)!0.62!(B)$);
+  \coordinate (Q) at ($(O)!0.58!(C)$);
+  \draw[thick] (A) -- (B);
+  \draw[dashed] (A) -- (C) -- (B);
+  \draw[thick, blue!70!black] (O) -- (P) -- (Q) -- cycle;
+  \draw[thick, red!75!black] (A) -- (Q);
+  \fill (O) circle (1.6pt) node[below right] {$\mathrm{O}$};
+  \fill (A) circle (1.6pt) node[left] {$\mathrm{A}(2,0,0)$};
+  \fill (B) circle (1.6pt) node[below] {$\mathrm{B}(0,2,0)$};
+  \fill (C) circle (1.6pt) node[left] {$\mathrm{C}(0,0,2)$};
+  \fill[blue!70!black] (P) circle (2.2pt) node[below right] {$\mathrm{P}$};
+  \fill[blue!70!black] (Q) circle (2.2pt) node[left] {$\mathrm{Q}$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=10pt]
+  \item $\overrightarrow{\mathrm{OP}} = (1-s)\overrightarrow{\mathrm{OA}} + s\overrightarrow{\mathrm{OB}}$，$\overrightarrow{\mathrm{OQ}} = t\overrightarrow{\mathrm{OC}}$（$0 \le s \le 1,\ 0 \le t \le 1$）とおくとき，$\triangle \mathrm{OPQ}$ の面積 $S(s,t)$ を $s,\ t$ を用いて表せ。
+  \item $\mathrm{PQ} = 2$ を満たしながら2点 $\mathrm{P},\ \mathrm{Q}$ が動くとき，四面体 $\mathrm{OAPQ}$ の体積 $V$ の最大値およびそのときの $s,\ t$ の値を求めよ。
+\end{enumerate}
+
+\newpage
+% ===== 第3問 =====
+\probbox{3}{60点}
+実数 $t$ を媒介変数として，座標平面上の曲線 $C$ を
+\[
+  x(t) = t - \sin t,\qquad y(t) = 1 - \cos t \qquad (0 \le t \le 2\pi)
+\]
+で定める。曲線 $C$ 上の点 $\mathrm{P}(t)$ における接線を $\ell_t$ とする。
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=10pt]
+  \item $0 < t < 2\pi$ のとき，接線 $\ell_t$ の方程式を求めよ。
+  \item 原点 $\mathrm{O}$ から接線 $\ell_t$ に下ろした垂線の長さ $d(t)$ を求め，$0 < t < 2\pi$ における $d(t)$ の増減を調べよ。
+  \item 曲線 $C$ と $x$ 軸で囲まれた図形を $x$ 軸のまわりに1回転してできる立体の体積 $W$ を求めよ。
+\end{enumerate}
+
+\newpage
+% ===== 第4問 =====
+\probbox{4}{60点}
+複素数平面上で，原点 $\mathrm{O}$ を通り実軸の正の向きとなす角が $\theta$（$0 < \theta < \dfrac{\pi}{2}$）の直線を $\ell$ とする。複素数 $z$ の表す点を直線 $\ell$ に関して対称移動した点の表す複素数を $f(z)$ とする。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1, >=Stealth]
+  \draw[->] (-0.8,0) -- (3.8,0) node[right] {実軸};
+  \draw[->] (0,-0.6) -- (0,3.2) node[above] {虚軸};
+  \draw[thick, dashed] (-0.5,-0.5) -- (3.0,3.0) node[above right] {$\ell$};
+  \draw (0.85,0) arc[start angle=0, end angle=45, radius=0.85];
+  \node at (1.1,0.32) {$\theta$};
+  \coordinate (Z) at (2.7,1.0);
+  \coordinate (FZ) at (1.0,2.7);
+  \draw[dotted, thick] (Z) -- (FZ);
+  \fill (Z) circle (2pt) node[right] {$z$};
+  \fill (FZ) circle (2pt) node[above left] {$f(z)$};
+  \fill (0,0) circle (1.5pt) node[below left] {$\mathrm{O}$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=10pt]
+  \item $f(z)$ を $z,\ \overline{z},\ \theta$ を用いて表せ。
+  \item $\theta = \dfrac{\pi}{4}$ とし，複素数の数列 $\{z_n\}$ を
+  \[
+    z_1 = 1,\qquad z_{n+1} = \frac{1}{2}f(z_n) + 1 \qquad (n = 1, 2, 3, \dots)
+  \]
+  で定める。一般項 $z_n$ を求め，極限値 $\lim_{n\to\infty} z_n$ を求めよ。
+\end{enumerate}
+
+\newpage
+% ===== 第5問 =====
+\probbox{5}{60点}
+自然数 $n$ に対して，定積分
+\[
+  I_n = \int_{0}^{\pi} x^2 \cos^2(nx)\,dx
+\]
+を考える。
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=10pt]
+  \item $I_n$ を $n$ に依存しない定数 $A$ と，振動項 $J_n = \dfrac{1}{2}\displaystyle\int_{0}^{\pi} x^2 \cos(2nx)\,dx$ の和 $I_n = A + J_n$ の形に表し，$A$ の値を求めよ。
+  \item 部分積分を用いて $J_n$ を $n$ の式で表し，$\lim_{n\to\infty} I_n$ を求めよ。
+  \item 極限値 $\lim_{n\to\infty} n^2 (I_n - A)$ を求めよ。
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,67 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage{isct_common}
+\pagestyle{empty}
+
+\newcommand{\physansbox}[3]{%
+  \noindent
+  \begin{tabular}{|>{\centering\arraybackslash}p{14mm}|p{\dimexpr\textwidth-22mm-4\tabcolsep\relax}|}
+    \hline
+    \textbf{#1} & \rule{0pt}{#2} \\
+    \hline
+  \end{tabular}%
+  \vspace{#3}\par
+}
+
+\newcommand{\physderivebox}[2]{%
+  \noindent
+  \begin{tabular}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}
+    \hline
+    \textbf{#1} \\
+    \rule{0pt}{#2} \\
+    \hline
+  \end{tabular}%
+  \vspace{6pt}\par
+}
+
+\begin{document}
+
+% ===== 第1問 解答用紙 =====
+\anssheetheader{物\quad 理}{第1問　1枚目 / 全3枚}
+\noindent\fbox{\parbox[c][1.15em][c]{1.15em}{\centering\bfseries 1}}\quad \textbf{[A]・[B]}（答および導出過程）\par\vspace{6pt}
+
+\physansbox{(a) 答}{14mm}{5pt}
+\physansbox{(b) 答}{14mm}{5pt}
+\physderivebox{(b) 導出過程}{36mm}
+\physansbox{(c) 答}{14mm}{5pt}
+\physansbox{(d) 答}{14mm}{5pt}
+\physansbox{(e) 答}{18mm}{5pt}
+\physderivebox{(e) 導出過程}{42mm}
+\anssheetfooter{物理 1/3}
+
+\newpage
+% ===== 第2問 解答用紙 =====
+\anssheetheader{物\quad 理}{第2問　2枚目 / 全3枚}
+\noindent\fbox{\parbox[c][1.15em][c]{1.15em}{\centering\bfseries 2}}\quad \textbf{[A]・[B]}（答および導出過程）\par\vspace{6pt}
+
+\physansbox{(a) 答}{16mm}{5pt}
+\physansbox{(b) 答}{16mm}{5pt}
+\physansbox{(c) 答}{16mm}{5pt}
+\physansbox{(d) 答}{16mm}{5pt}
+\physderivebox{(d) 導出過程}{38mm}
+\physansbox{(e) 答}{16mm}{5pt}
+\physderivebox{(e) 導出過程}{42mm}
+\anssheetfooter{物理 2/3}
+
+\newpage
+% ===== 第3問 解答用紙 =====
+\anssheetheader{物\quad 理}{第3問　3枚目 / 全3枚}
+\noindent\fbox{\parbox[c][1.15em][c]{1.15em}{\centering\bfseries 3}}\quad \textbf{[A]・[B]}（答および導出過程）\par\vspace{6pt}
+
+\physansbox{(a) 答}{16mm}{6pt}
+\physansbox{(b) 答}{20mm}{6pt}
+\physderivebox{(b) 導出過程}{58mm}
+\physansbox{(c) 答}{18mm}{6pt}
+\physderivebox{(c) 導出過程}{58mm}
+\anssheetfooter{物理 3/3}
+
+\end{document}

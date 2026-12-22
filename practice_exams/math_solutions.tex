@@ -1,0 +1,97 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage{isct_common}
+
+\begin{document}
+\begin{center}
+  {\Large\bfseries 東京科学大学（理工学系）対策予想問題　解答・解説}\\[4pt]
+  {\large 数\hspace{2em}学（300点満点）}
+\end{center}
+\vspace{4pt}\hrule\vspace{10pt}
+
+\probbox{1}{60点}
+\noindent\textbf{(1)} $x - a = b\sqrt{p}$ の両辺を2乗すると $(x-a)^2 = b^2 p$，すなわち
+\[
+  x^2 - 2ax + (a^2 - b^2 p) = 0
+\]
+よって $u = -2a,\ v = a^2 - b^2 p$ は有理数であり題意を満たす。\\
+\textbf{［一意性］} 別の有理数の組 $(u', v')$ も $x^2 + u'x + v' = 0$ を満たすとすると，辺々引いて $(u - u')x + (v - v') = 0$。もし $u \neq u'$ ならば $x = -\dfrac{v - v'}{u - u'}$ となり $x$ が有理数となって無理数であることに反する。ゆえに $u = u'$，したがって $v = v'$ となりただ一つに限る。
+
+\vspace{6pt}
+\noindent\textbf{(2)} 正の整数 $n, m$ に対して $2^n + 3^n = m^2$ と仮定し，矛盾を導く。
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item \textbf{$n$ が奇数のとき}：法 $3$ で考えると $2^n + 3^n \equiv (-1)^n \equiv -1 \equiv 2 \pmod{3}$。一方，平方数は $m^2 \equiv 0, 1 \pmod{3}$ なので不適。
+  \item \textbf{$n$ が偶数のとき}：$n = 2k\ (k \ge 1)$ とおく。$m^2 - (3^k)^2 = 2^{2k}$ より $(m - 3^k)(m + 3^k) = 2^{2k}$。$m - 3^k < m + 3^k$ かつ積が $2$ のべき乗なので，整数 $r, s\ (0 \le r < s,\ r + s = 2k)$ を用いて $m - 3^k = 2^r,\ m + 3^k = 2^s$ と書ける。
+  辺々引くと $2 \cdot 3^k = 2^r(2^{s-r} - 1)$。左辺は $2$ でちょうど1回割り切れるため $r = 1$，$s = 2k - 1$。よって $3^k = 2^{2k-2} - 1 = (2^{k-1} - 1)(2^{k-1} + 1)$。
+  $2^{k-1} - 1$ と $2^{k-1} + 1$ の差は $2$ であり $3$ の倍数が連続して並ぶことはないので，小さい方が $1$，すなわち $2^{k-1} - 1 = 1 \Rightarrow k = 2$。しかし $k = 2$ のとき $a_4 = 16 + 81 = 97$ は平方数でない（矛盾）。
+\end{itemize}
+以上より，題意の正の整数 $n$ は存在しない。
+
+\vspace{10pt}
+\probbox{2}{60点}
+\noindent\textbf{(1)} $\mathrm{P}(2(1-s), 2s, 0),\ \mathrm{Q}(0, 0, 2t)$ である。$\overrightarrow{\mathrm{OP}} \perp \overrightarrow{\mathrm{OQ}}$ なので，
+\[
+  \mathrm{OP} = 2\sqrt{(1-s)^2 + s^2} = 2\sqrt{2s^2 - 2s + 1},\qquad \mathrm{OQ} = 2t
+\]
+より，$S(s,t) = \dfrac{1}{2}\,\mathrm{OP}\cdot\mathrm{OQ} = \mathbf{2t\sqrt{2s^2 - 2s + 1}}$。
+
+\vspace{6pt}
+\noindent\textbf{(2)} $\mathrm{PQ} = 2 \iff \mathrm{OP}^2 + \mathrm{OQ}^2 = 4 \iff 4(2s^2 - 2s + 1) + 4t^2 = 4 \iff t^2 = 2s(1-s)$。\\
+四面体 $\mathrm{OAPQ}$ は底面を $\triangle\mathrm{OAP}$（面積 $\frac{1}{2}\cdot 2 \cdot 2s = 2s$），高さを $\mathrm{OQ} = 2t$ と見れるので，
+\[
+  V = \frac{1}{3} \cdot 2s \cdot 2t = \frac{4}{3}st \implies V^2 = \frac{16}{9}s^2 t^2 = \frac{32}{9}s^3(1 - s)\qquad (0 \le s \le 1)
+\]
+$g(s) = s^3 - s^4$ とおくと $g'(s) = s^2(3 - 4s)$ より $s = \dfrac{3}{4}$ で最大値をとる。このとき $t = \sqrt{2\cdot\frac{3}{4}\cdot\frac{1}{4}} = \dfrac{\sqrt{6}}{4}$ であり，
+\[
+  V_{\max} = \frac{4}{3}\cdot\frac{3}{4}\cdot\frac{\sqrt{6}}{4} = \mathbf{\frac{\sqrt{6}}{4}} \qquad \left(\mathbf{s = \frac{3}{4},\ t = \frac{\sqrt{6}}{4}}\right)
+\]
+
+\vspace{10pt}
+\probbox{3}{60点}
+\noindent\textbf{(1)} $x'(t) = 1 - \cos t = 2\sin^2\frac{t}{2} > 0$，$y'(t) = \sin t = 2\sin\frac{t}{2}\cos\frac{t}{2}$ より傾きは $\dfrac{\cos\frac{t}{2}}{\sin\frac{t}{2}}$。\\
+よって $\ell_t$ は $\cos\frac{t}{2}\,(x - t + \sin t) - \sin\frac{t}{2}\,(y - 1 + \cos t) = 0$。$\sin t\cos\frac{t}{2} + (1-\cos t)\sin\frac{t}{2} = 2\sin\frac{t}{2}$ なので，
+\[
+  \mathbf{\left(\cos\frac{t}{2}\right) x - \left(\sin\frac{t}{2}\right) y + 2\sin\frac{t}{2} - t\cos\frac{t}{2} = 0}
+\]
+
+\noindent\textbf{(2)} 点と直線の距離の公式より $d(t) = \left|2\sin\frac{t}{2} - t\cos\frac{t}{2}\right|$。$h(t) = 2\sin\frac{t}{2} - t\cos\frac{t}{2}$ とおくと，$0 < t < 2\pi$ で $h'(t) = \dfrac{t}{2}\sin\frac{t}{2} > 0$ かつ $h(0) = 0$ なので $h(t) > 0$。ゆえに
+\[
+  \mathbf{d(t) = 2\sin\frac{t}{2} - t\cos\frac{t}{2}} \quad\text{（$0 < t < 2\pi$ で単調増加）}
+\]
+
+\noindent\textbf{(3)} 回転体の体積は
+\[
+  W = \pi\int_{0}^{2\pi} y^2 \frac{dx}{dt}\,dt = \pi\int_{0}^{2\pi} (1 - \cos t)^3\,dt = \pi\int_{0}^{2\pi}(1 - 3\cos t + 3\cos^2 t - \cos^3 t)\,dt = \mathbf{5\pi^2}
+\]
+
+\vspace{10pt}
+\probbox{4}{60点}
+\noindent\textbf{(1)} 直線 $\ell$ を $-\theta$ 回転して実軸に重ね，共役をとってから $+\theta$ 回転して戻すと $f(z) = e^{i\theta}\overline{e^{-i\theta}z} = \mathbf{e^{2i\theta}\overline{z}}$。
+
+\vspace{6pt}
+\noindent\textbf{(2)} $\theta = \dfrac{\pi}{4}$ のとき $f(z) = i\overline{z}$。$z_n = x_n + iy_n$（$x_n, y_n \in \mathbb{R}$）とおくと，$x_{n+1} = \dfrac{1}{2}y_n + 1,\ y_{n+1} = \dfrac{1}{2}x_n$（$x_1 = 1,\ y_1 = 0$）。\\
+不動点 $(\frac{4}{3}, \frac{2}{3})$ からの差 $u_n = x_n - \frac{4}{3},\ v_n = y_n - \frac{2}{3}$ は $u_{n+1} = \frac{1}{2}v_n,\ v_{n+1} = \frac{1}{2}u_n$ を満たす。和と差をとると
+\[
+  u_n + v_n = -\left(\frac{1}{2}\right)^{n-1},\qquad u_n - v_n = \frac{1}{3}\left(-\frac{1}{2}\right)^{n-1}
+\]
+したがって
+\[
+  \mathbf{z_n = \left(\frac{4}{3} - \frac{1}{2^n} + \frac{(-1)^{n-1}}{3\cdot 2^n}\right) + i\left(\frac{2}{3} - \frac{1}{2^n} - \frac{(-1)^{n-1}}{3\cdot 2^n}\right)},\qquad \mathbf{\lim_{n\to\infty} z_n = \frac{4}{3} + \frac{2}{3}i}
+\]
+
+\vspace{10pt}
+\probbox{5}{60点}
+\noindent\textbf{(1)} 半角公式 $\cos^2(nx) = \dfrac{1 + \cos(2nx)}{2}$ より，$I_n = \dfrac{1}{2}\displaystyle\int_0^\pi x^2\,dx + J_n$。ゆえに $\mathbf{A = \dfrac{\pi^3}{6}}$。
+
+\vspace{6pt}
+\noindent\textbf{(2)} 部分積分を2回用いると，$\sin(2n\pi) = 0,\ \cos(2n\pi) = 1$ より
+\[
+  J_n = \frac{1}{2}\left[\frac{x^2\sin(2nx)}{2n}\right]_0^\pi - \frac{1}{2n}\int_0^\pi x\sin(2nx)\,dx
+      = -\frac{1}{2n}\left(\left[-\frac{x\cos(2nx)}{2n}\right]_0^\pi + \left[\frac{\sin(2nx)}{4n^2}\right]_0^\pi\right)
+      = \mathbf{\frac{\pi}{4n^2}}
+\]
+よって $\lim_{n\to\infty} J_n = 0$ であり，$\mathbf{\lim_{n\to\infty} I_n = \dfrac{\pi^3}{6}}$。
+
+\vspace{6pt}
+\noindent\textbf{(3)} $n^2(I_n - A) = n^2 J_n = \dfrac{\pi}{4}$ より，$\mathbf{\lim_{n\to\infty} n^2(I_n - A) = \dfrac{\pi}{4}}$。
+
+\end{document}

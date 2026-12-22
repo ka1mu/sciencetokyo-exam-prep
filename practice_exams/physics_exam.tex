@@ -1,0 +1,147 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage{isct_common}
+
+\begin{document}
+
+\isctcover{物\hspace{3.5em}理}{120\quad 分}{4}{3}{%
+  \item 各解答用紙の中で導出過程欄のある設問については，答に加えて導出過程を必ず記入すること。必要があれば，図を用いてもよい。
+}
+
+% ===== 第1問 =====
+\probbox{1}{50点}
+図1のように，水平面内にまっすぐなレール1とレール2が間隔 $d\ (d > 0)$ で平行に置かれている。レールと平行に右向きに $x$ 軸をとり，レール上の位置を表すこととする。レールに沿って滑らかに動くことのできる質量 $m$ の物体 $\mathrm{P}$ と物体 $\mathrm{Q}$ がそれぞれレール1とレール2に置かれ，ばね定数 $k$，自然長 $\ell$ の軽いばねでつながれている。物体 $\mathrm{Q}$ はストッパーで固定することもできる。物体とストッパーの大きさは無視できる。以下の問に答えよ。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  % Rails
+  \draw[thick] (-3.2, 2.2) -- (3.8, 2.2);
+  \node[left] at (-3.2, 2.2) {レール1};
+  \draw[thick] (-3.2, 0.0) -- (3.8, 0.0);
+  \node[left] at (-3.2, 0.0) {レール2};
+  % Object P and Q
+  \node[draw, thick, fill=white, minimum width=6.5mm, minimum height=5.5mm] (P) at (1.6, 2.2) {};
+  \node[above] at (1.6, 2.55) {$\mathrm{P}\ (m)$};
+  \node[draw, thick, fill=white, minimum width=6.5mm, minimum height=5.5mm] (Q) at (0.0, 0.0) {};
+  \node[above left] at (-0.15, 0.3) {$\mathrm{Q}\ (m)$};
+  % Stoppers
+  \draw[fill=gray!50] (-0.52, -0.18) rectangle (-0.33, 0.18);
+  \draw[fill=gray!50] (0.33, -0.18) rectangle (0.52, 0.18);
+  \draw[<-] (-0.42, -0.22) -- (-1.0, -0.65) node[left] {\small ストッパー};
+  % Spring
+  \draw[decorate, decoration={zigzag, segment length=6pt, amplitude=3.2pt}] (Q.center) -- (P.center);
+  \node[left] at (0.7, 1.25) {$k,\ \ell$};
+  % Dimension d
+  \draw[<->] (3.3, 0.0) -- (3.3, 2.2) node[midway, right] {$d\ (d > \ell)$};
+  % x-axis
+  \draw[->] (-2.4, -0.95) -- (3.5, -0.95) node[right] {$x$};
+  \draw[dashed] (0, 0) -- (0, -0.95) node[below] {$\mathrm{O}$};
+  \draw[dashed] (1.6, 2.2) -- (1.6, -0.95) node[below] {$x_{\mathrm{P}}$};
+\end{tikzpicture}
+\\[-2pt]{\small 図1}
+\end{center}
+
+\textbf{[A]} まず，物体 $\mathrm{Q}$ の両側にストッパーを設置して $x_{\mathrm{Q}} = 0$ に固定し，自然長は $\ell < d$ とする。
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item 物体 $\mathrm{P}$ が座標 $x_{\mathrm{P}} = x$ にあるとき，ばねから受ける力の $x$ 成分 $F_x(x)$ を $k,\ d,\ \ell,\ x$ を用いて表せ。
+  \item $|x| \ll d$ の微小変位の範囲で近似 $\sqrt{d^2 + x^2} \approx d + \dfrac{x^2}{2d}$ を用い，物体 $\mathrm{P}$ が単振動することを確認して角振動数 $\omega_1$ を求めよ。
+  \item 物体 $\mathrm{P}$ を $x_{\mathrm{P}} = 0$ から右向きに初速度 $v_0$ で打ち出したとき，物体 $\mathrm{P}$ の到達する最大座標 $x_{\max}$ を求めよ。
+\end{enumerate}
+
+\textbf{[B]} 次にストッパーをすべて外し，時刻 $t = 0$ に $x_{\mathrm{P}} = 0,\ x_{\mathrm{Q}} = 0$ の位置で $\mathrm{Q}$ を静止させたまま，$\mathrm{P}$ にのみ右向きの初速度 $v_0$ を与えた。
+\begin{enumerate}[label=(\alph*), start=4, leftmargin=2.2em]
+  \item 2物体の重心の速度 $V_G$ を求めよ。
+  \item 相対座標 $u = x_{\mathrm{P}} - x_{\mathrm{Q}}$ の最大値 $u_{\max}$ と，$|u| \ll d$ における微小単振動の角振動数 $\omega_2$ を求めよ。
+\end{enumerate}
+
+\newpage
+% ===== 第2問 =====
+\probbox{2}{50点}
+図2のように，極板間隔を素早く変化させることができる可変平行板コンデンサー（初期電気容量 $C_0$）と自己インダクタンス $L$ の理想コイルをスイッチ $\mathrm{S}$ を介して接続した閉回路を考える。回路の電気抵抗および電磁波放射は無視できるものとする。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1, >=Stealth]
+  % Wires
+  \draw[thick] (0,0) -- (0,2.2) -- (1.4,2.2);
+  \draw[thick] (2.1,2.2) -- (4.8,2.2) -- (4.8,1.5);
+  \draw[thick] (4.8,0.7) -- (4.8,0) -- (0,0);
+  % Switch S
+  \draw[thick] (1.4,2.2) -- (2.05,2.55);
+  \fill (1.4,2.2) circle (1.6pt);
+  \fill (2.1,2.2) circle (1.6pt);
+  \node[above] at (1.75,2.55) {$\mathrm{S}$};
+  % Variable Capacitor on left
+  \draw[fill=white, draw=white] (-0.3, 0.92) rectangle (0.3, 1.28);
+  \draw[very thick] (-0.45, 1.28) -- (0.45, 1.28);
+  \draw[very thick] (-0.45, 0.92) -- (0.45, 0.92);
+  \draw[->] (-0.55, 0.72) -- (0.55, 1.48);
+  \node[left] at (-0.55, 1.1) {$C_0$};
+  \node[right] at (0.52, 1.32) {$+Q$};
+  \node[right] at (0.52, 0.88) {$-Q$};
+  % Inductor on right
+  \draw[thick, decorate, decoration={coil, aspect=0.45, segment length=4.5pt, amplitude=4.5pt}] (4.8, 1.5) -- (4.8, 0.7);
+  \node[right] at (5.05, 1.1) {$L$};
+  % Current arrow
+  \draw[->, thick] (2.8, 2.45) -- (3.8, 2.45) node[midway, above] {$I$};
+\end{tikzpicture}
+\\[-2pt]{\small 図2}
+\end{center}
+
+\textbf{[A]} 時刻 $t = 0$ でコンデンサーに電荷 $Q_0 > 0$ を蓄えた状態からスイッチ $\mathrm{S}$ を閉じた。
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item コンデンサーの電圧の最大値 $V_0$，電流の最大値 $I_0$，および共振の周期 $T_0$ を求めよ。
+  \item 時刻 $t = \dfrac{T_0}{4}$ におけるコンデンサーの電荷 $Q$ とコイルの磁気エネルギー $U_L$ を求めよ。
+\end{enumerate}
+
+\textbf{[B]} 時刻 $t = 0$ から振動を開始させ，\textbf{電流が $0$（電荷最大）となる瞬間}に素早く極板間隔を $2$ 倍に広げ（容量 $C_0 \to \frac{1}{2}C_0$），次に\textbf{電荷が $0$（電流最大）となる瞬間}に素早く極板間隔を元に戻す（容量 $\frac{1}{2}C_0 \to C_0$）という操作を1サイクルとする。
+\begin{enumerate}[label=(\alph*), start=3, leftmargin=2.2em]
+  \item 極板間隔を $2$ 倍に広げた直後の電圧 $V_1$ および静電エネルギー $U_1$ を $V_0,\ U_0$（$U_0 = \dfrac{Q_0^2}{2C_0}$）を用いて表せ。
+  \item その直後から次の「電流最大」の瞬間までに要する時間 $\Delta t_1$ と，そのときの電流の最大値 $I_1$ を求めよ。
+  \item この1サイクルの操作を終えて再び電流が $0$ となったとき，電圧の最大値 $V_2$ は $V_0$ の何倍になるか。また，この操作を $N$ サイクル繰り返した後の回路の全エネルギー $U_N$ を求めよ。
+\end{enumerate}
+
+\newpage
+% ===== 第3問 =====
+\probbox{3}{50点}
+図3のように，断面積 $S$ の断熱された鉛直円筒シリンダー内に，物質量 $n$ の単原子分子理想気体が封入されている。シリンダー上端は質量 $M$ の滑らかに動く断熱ピストンで閉じられており，ピストン上面はばね定数 $k$ の軽いばねで天井に固定されている。ばねが自然長のとき，ピストン下面の底面からの高さは $h_0$ である。大気圧を $P_0$，重力加速度を $g$，気体定数を $R$ とする。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  % Ceiling
+  \fill[pattern=north east lines] (-2.1, 4.0) rectangle (2.1, 4.25);
+  \draw[thick] (-2.1, 4.0) -- (2.1, 4.0);
+  % Cylinder walls
+  \draw[very thick] (-1.7, 3.3) -- (-1.7, 0.0) -- (1.7, 0.0) -- (1.7, 3.3);
+  % Piston
+  \draw[thick, fill=gray!30] (-1.68, 2.0) rectangle (1.68, 2.35);
+  \node at (0, 2.17) {\small ピストン ($M$)};
+  % Spring
+  \draw[decorate, decoration={zigzag, segment length=6pt, amplitude=3.5pt}] (0, 4.0) -- (0, 2.35);
+  \node[right] at (0.2, 3.25) {\small ばね ($k$)};
+  % Gas & Heater
+  \node at (0, 1.25) {\small 単原子分子理想気体};
+  \node at (0, 0.80) {\small ($n,\ P,\ T$)};
+  \draw[thick, decorate, decoration={zigzag, segment length=4pt, amplitude=2pt}] (-0.65, 0.25) -- (0.65, 0.25);
+  \node[below] at (0, -0.05) {\small ヒーター（断熱容器）};
+  % Dimensions
+  \draw[<->] (2.15, 0.0) -- (2.15, 2.0) node[midway, right] {$h_1$};
+  \draw[dashed] (1.7, 2.0) -- (2.3, 2.0);
+  \draw[dashed] (1.7, 2.75) -- (2.95, 2.75);
+  \draw[<->] (2.8, 0.0) -- (2.8, 2.75) node[midway, right] {$h_0$ (自然長)};
+  \node at (-2.4, 3.2) {$P_0$};
+  \draw[->] (-2.4, 2.95) -- (-2.4, 2.45);
+\end{tikzpicture}
+\\[-2pt]{\small 図3}
+\end{center}
+
+\textbf{[A]} 初めピストンは高さ $h_1\ (h_1 < h_0)$ で静止していた。
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
+  \item このときの気体の圧力 $P_1$ を $P_0,\ M,\ g,\ S,\ k,\ h_0,\ h_1$ を用いて表せ。
+  \item ヒーターから気体にゆっくりと熱量 $Q$ を与えたところ，ピストンが高さ $h_2\ (h_1 < h_2 < h_0)$ まで上昇して静止した。この過程で気体が外部にした仕事 $W$，および与えた熱量 $Q$ を $P_0,\ M,\ g,\ S,\ k,\ h_0,\ h_1,\ h_2$ を用いて表せ。
+\end{enumerate}
+
+\textbf{[B]} 高さ $h_1$ の釣り合い状態から，ヒーターを切った断熱状態のままピストンを微小変位 $\Delta h\ (|\Delta h| \ll h_1)$ だけ押し下げて静かに離した。
+\begin{enumerate}[label=(\alph*), start=3, leftmargin=2.2em]
+  \item ポアソンの法則 $P V^{5/3} = \text{一定}$ および近似 $(1 + \varepsilon)^\alpha \approx 1 + \alpha\varepsilon$ を用い，ピストンの微小単振動の角振動数 $\Omega$ を $M,\ k,\ P_1,\ S,\ h_1$ を用いて表せ。
+\end{enumerate}
+
+\end{document}
