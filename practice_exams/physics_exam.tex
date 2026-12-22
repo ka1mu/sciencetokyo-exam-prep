@@ -3,7 +3,7 @@
 
 \begin{document}
 
-\isctcover{物\hspace{3.5em}理}{120\quad 分}{18}{3}{%
+\isctcover{物\hspace{3.5em}理}{120\quad 分}{12}{3}{%
   \item 各解答用紙の中で導出過程欄のある設問については，答に加えて導出過程を必ず記入すること。必要があれば，図を用いてもよい。
 }
 
@@ -99,18 +99,13 @@
 \\[-2pt]{\small 図3}
 \end{center}
 
-\begin{enumerate}[label=(\alph*), start=6, leftmargin=2.2em, itemsep=8pt]
+\begin{enumerate}[label=(\alph*), start=6, leftmargin=2.2em, itemsep=6pt]
   \item 小球 $\mathrm{A}$ と $\mathrm{B}$ の1回目の衝突直後における，それぞれの速度 $v_{\mathrm{A}}',\ v_{\mathrm{B}}'$（右向きを正）を $v_0,\ e$ を用いて表せ。
   \item 衝突後，右向きに進んだ小球 $\mathrm{B}$ はばねに接触し，ばねを最大 $d_{\max}$ だけ縮めた後に跳ね返された。$d_{\max}$ および小球 $\mathrm{B}$ がばねに接触している時間 $\tau$ を $m,\ k,\ v_0,\ e$ を用いて表せ。
-\end{enumerate}
-
-\newpage
-\begin{enumerate}[label=(\alph*), start=8, leftmargin=2.2em, itemsep=10pt]
   \item ばねから離れた小球 $\mathrm{B}$ は左向きに進み，小球 $\mathrm{A}$ と再び衝突する。完全弾性衝突（$e = 1$）の場合，この2回目の衝突後に左向きに進む小球 $\mathrm{A}$ が，すでに左向きに等速運動している台に再び追いついて進入するかどうかを判定し，その理由を速度の比較によって示せ。
   \item 一般の反発係数 $e$（$0 \le e \le 1$）の場合において，2回目の衝突後に小球 $\mathrm{A}$ が台に再び追いつくための $e$ の条件を求めよ。
 \end{enumerate}
 
-\isctdraftpage
 \isctdraftpage
 
 % =====================================================
@@ -147,9 +142,9 @@
   \draw[very thick] (-1.44,3.21) -- (-1.24,2.85);
   \draw[thick] (-1.34,3.03) -- (-1.0,3.2);
   \node[below right] at (-1.85,2.75) {\small $\mathrm{S}_2,\ C$};
-  % Rod P
-  \draw[very thick] (0.6,1.4) -- (1.8,2.0);
-  \node[above right] at (1.8,2.0) {導体棒 $\mathrm{P}\ (m,\ R)$};
+  % Rod P (extends beyond both rails so it clearly sits on rails and is distinct from wires)
+  \draw[thick, fill=gray!25] (0.38,1.35) -- (2.02,2.17) -- (2.10,2.05) -- (0.46,1.23) -- cycle;
+  \node[above right] at (2.05,2.05) {導体棒 $\mathrm{P}\ (m,\ R)$};
   % Magnetic field B (vertical up)
   \foreach \x in {-0.2, 1.4, 3.0} {
     \draw[->, thick] (\x, 2.3) -- (\x, 3.3);
@@ -185,9 +180,9 @@
   \draw[very thick] (-1.75,2.65) -- (-1.45,2.15);
   \draw[very thick] (-1.35,2.85) -- (-1.05,2.35);
   \node[above left] at (-1.55,2.65) {$C$};
-  % Rod P
-  \draw[very thick] (0.6,1.1) -- (1.8,1.7);
-  \node[above right] at (1.8,1.7) {$\mathrm{P}\ (m,\ R=0)$};
+  % Rod P (extends beyond both rails)
+  \draw[thick, fill=gray!25] (0.38,1.05) -- (2.02,1.87) -- (2.10,1.75) -- (0.46,0.93) -- cycle;
+  \node[above right] at (2.05,1.75) {$\mathrm{P}\ (m,\ R=0)$};
   \draw[->, thick] (1.2,1.4) -- (2.1,1.02) node[below] {$a$};
 \end{tikzpicture}
 \\[-2pt]{\small 図2}
@@ -206,31 +201,30 @@
 \begin{tikzpicture}[scale=0.92, >=Stealth]
   \draw[thick] (-2.2,2.4) -- (4.0,-0.2);
   \draw[thick] (-1.0,3.0) -- (5.2,0.4);
-  \draw[very thick] (-0.6,1.72) -- (0.6,2.32);
-  \node[above left] at (0.0,2.15) {$\mathrm{P}\ (v_{\mathrm{P}})$};
-  \draw[very thick] (1.6,0.80) -- (2.8,1.40);
-  \node[above right] at (2.8,1.40) {$\mathrm{Q}\ (v_{\mathrm{Q}})$};
-  \draw[dashed] (0.6,2.32) -- (0.9,2.85);
-  \draw[dashed] (2.8,1.40) -- (3.1,1.93);
-  \draw[<->] (0.85,2.76) -- (3.05,1.84) node[midway, above right] {$d(t)$};
+  % Rod P and Q (extend beyond both rails)
+  \draw[thick, fill=gray!25] (-0.82,1.67) -- (0.82,2.49) -- (0.90,2.37) -- (-0.74,1.55) -- cycle;
+  \node[above left] at (-0.1,2.25) {$\mathrm{P}\ (v_{\mathrm{P}})$};
+  \draw[thick, fill=gray!25] (1.38,0.75) -- (3.02,1.57) -- (3.10,1.45) -- (1.46,0.63) -- cycle;
+  \node[above right] at (3.05,1.45) {$\mathrm{Q}\ (v_{\mathrm{Q}})$};
+  \draw[dashed] (0.86,2.43) -- (1.12,2.90);
+  \draw[dashed] (3.06,1.51) -- (3.32,1.98);
+  \draw[<->] (1.07,2.82) -- (3.27,1.90) node[midway, above right] {$d(t)$};
   \draw[->, thick] (-0.2,1.65) -- (0.6,1.32) node[below] {$v_0$};
 \end{tikzpicture}
 \\[-2pt]{\small 図3}
 \end{center}
 
-\begin{enumerate}[label=(\alph*), start=6, leftmargin=2.2em, itemsep=8pt]
+\begin{enumerate}[label=(\alph*), start=6, leftmargin=2.2em, itemsep=6pt]
   \item 2本の導体棒 $\mathrm{P},\ \mathrm{Q}$ の速さをそれぞれ $v_{\mathrm{P}},\ v_{\mathrm{Q}}$ とするとき，閉回路を流れる電流 $I$ を $B,\ \ell,\ \theta,\ R,\ v_{\mathrm{P}},\ v_{\mathrm{Q}}$ を用いて表せ。
   \item 2本の導体棒の重心の加速度 $a_G$ を求め，時刻 $t$ における重心速度 $v_G(t)$ を求めよ。
 \end{enumerate}
 
-\newpage
 \textbf{〔D〕} 〔C〕の運動において，十分に時間が経過した後の極限状態を考える。
-\begin{enumerate}[label=(\alph*), start=8, leftmargin=2.2em, itemsep=10pt]
+\begin{enumerate}[label=(\alph*), start=8, leftmargin=2.2em, itemsep=6pt]
   \item 相対速度 $u(t) = v_{\mathrm{P}}(t) - v_{\mathrm{Q}}(t)$ の満たす運動方程式を記し，十分に時間が経過した後の $u(\infty)$ を求めよ。また，それまでに2本の導体棒で発生した総ジュール熱 $Q_{\text{total}}$ を求めよ。
   \item 十分に時間が経過した後の2本の導体棒の間隔 $d_{\infty}$ を $d_0,\ m,\ R,\ B,\ \ell,\ \theta,\ v_0$ を用いて表せ。ただし，2本の導体棒が衝突しないための $d_0$ の条件もあわせて求めよ。
 \end{enumerate}
 
-\isctdraftpage
 \isctdraftpage
 
 % =====================================================
@@ -319,13 +313,8 @@
 \begin{enumerate}[label=(\alph*), start=6, leftmargin=2.2em, itemsep=8pt]
   \item 絶対温度 $T = T_0$ のとき，管口から1番目と2番目の共鳴点までの気柱の長さはそれぞれ $\ell_1,\ \ell_2$ であった。開口端補正 $\Delta \ell$ と気体中の音速 $c_0$ を $f,\ \ell_1,\ \ell_2$ を用いて表せ。
   \item 管内の気体の温度を $T_0$ から $T_0 + \Delta T$（$|\Delta T| \ll T_0$）にわずかに上昇させたところ，2番目の共鳴点までの気柱の長さは $\ell_2 + \Delta \ell_2$ に変化した。開口端補正 $\Delta \ell$ は温度によらず一定とするとき，$\Delta \ell_2$ を $\ell_1,\ \ell_2,\ T_0,\ \Delta T$ を用いて表せ。
-\end{enumerate}
-
-\newpage
-\begin{enumerate}[label=(\alph*), start=8, leftmargin=2.2em, itemsep=10pt]
   \item 〔A〕の最終状態（体積 $\frac{1}{8}V_0$，温度 $T_{\mathrm{B}}$）にある B 室の気体を用いて同じスピーカー（振動数 $f$）で共鳴実験を行った場合，隣り合う共鳴点の間隔 $\Delta L_{\mathrm{B}}$ は，初期状態（温度 $T_0$）における間隔 $\ell_2 - \ell_1$ の何倍になるか求めよ。
 \end{enumerate}
 
-\isctdraftpage
 \isctdraftpagelast
 \end{document}
