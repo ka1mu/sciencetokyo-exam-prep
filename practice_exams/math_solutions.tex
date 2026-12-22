@@ -1,97 +1,59 @@
-\documentclass[10.5pt,a4paper]{article}
+\documentclass[9.5pt]{article}
 \usepackage{isct_common}
 
 \begin{document}
 \begin{center}
-  {\Large\bfseries 東京科学大学（理工学系）対策予想問題　解答・解説}\\[4pt]
-  {\large 数\hspace{2em}学（300点満点）}
+  {\large\bfseries 東京科学大学（理工学系）対策予想問題　解答・解説}\\[3pt]
+  {\normalsize 数\hspace{2em}学（300点満点）}
 \end{center}
-\vspace{4pt}\hrule\vspace{10pt}
+\vspace{3pt}\hrule\vspace{8pt}
 
 \probbox{1}{60点}
-\noindent\textbf{(1)} $x - a = b\sqrt{p}$ の両辺を2乗すると $(x-a)^2 = b^2 p$，すなわち
-\[
-  x^2 - 2ax + (a^2 - b^2 p) = 0
-\]
-よって $u = -2a,\ v = a^2 - b^2 p$ は有理数であり題意を満たす。\\
-\textbf{［一意性］} 別の有理数の組 $(u', v')$ も $x^2 + u'x + v' = 0$ を満たすとすると，辺々引いて $(u - u')x + (v - v') = 0$。もし $u \neq u'$ ならば $x = -\dfrac{v - v'}{u - u'}$ となり $x$ が有理数となって無理数であることに反する。ゆえに $u = u'$，したがって $v = v'$ となりただ一つに限る。
+\noindent\textbf{(1)} $p \mid (n^2 + n + 1)$ より $n^2 + n + 1 \equiv 0 \pmod{p}$。$n$ が $p$ の倍数でないことは明らかであり，$n^3 - 1 = (n-1)(n^2+n+1) \equiv 0 \pmod{p}$。一方，もし $n \equiv 1 \pmod{p}$ なら $n^2+n+1 \equiv 3 \equiv 0 \pmod{p}$ となり $p \neq 3$ に反する。よって法 $p$ における $n$ の位数はちょうど $3$ であり，フェルマーの小定理 $n^{p-1} \equiv 1 \pmod{p}$ より $3 \mid (p-1)$，すなわち $p \equiv 1 \pmod{3}$。
 
-\vspace{6pt}
-\noindent\textbf{(2)} 正の整数 $n, m$ に対して $2^n + 3^n = m^2$ と仮定し，矛盾を導く。
-\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
-  \item \textbf{$n$ が奇数のとき}：法 $3$ で考えると $2^n + 3^n \equiv (-1)^n \equiv -1 \equiv 2 \pmod{3}$。一方，平方数は $m^2 \equiv 0, 1 \pmod{3}$ なので不適。
-  \item \textbf{$n$ が偶数のとき}：$n = 2k\ (k \ge 1)$ とおく。$m^2 - (3^k)^2 = 2^{2k}$ より $(m - 3^k)(m + 3^k) = 2^{2k}$。$m - 3^k < m + 3^k$ かつ積が $2$ のべき乗なので，整数 $r, s\ (0 \le r < s,\ r + s = 2k)$ を用いて $m - 3^k = 2^r,\ m + 3^k = 2^s$ と書ける。
-  辺々引くと $2 \cdot 3^k = 2^r(2^{s-r} - 1)$。左辺は $2$ でちょうど1回割り切れるため $r = 1$，$s = 2k - 1$。よって $3^k = 2^{2k-2} - 1 = (2^{k-1} - 1)(2^{k-1} + 1)$。
-  $2^{k-1} - 1$ と $2^{k-1} + 1$ の差は $2$ であり $3$ の倍数が連続して並ぶことはないので，小さい方が $1$，すなわち $2^{k-1} - 1 = 1 \Rightarrow k = 2$。しかし $k = 2$ のとき $a_4 = 16 + 81 = 97$ は平方数でない（矛盾）。
+\noindent\textbf{(2)} $n = 3k, 3k+1, 3k+2$ で $n^2 + n + 1 \pmod{9}$ を調べると，$n \equiv 1 \pmod{3}$ のときのみ $3$ の倍数となる。そこで $n = 3k + 1$ とおくと $f(n) = (3k+1)^2 + (3k+1) + 1 = 9k^2 + 9k + 3 \equiv 3 \pmod{9}$。よって $9$ の倍数とはならない。
+
+\noindent\textbf{(3)} $d = x - y$ とおくと $x^2 + xy + y^2 = d^2 + 3xy > 0$ より $d > 0$。与式は $d(d^2 + 3xy) = 3d^2 + 14 \iff d(d^2 - 3d + 3xy) = 14$。ゆえに $d \in \{1, 2, 7, 14\}$ かつ $xy = \dfrac{14 - d^3 + 3d^2}{3d}$ が整数。
+\begin{itemize}[leftmargin=1.8em, itemsep=1pt]
+  \item $d=1$：$xy = 16/3$（不適），$d=7$：$xy = -182/21$（不適）
+  \item $d=2$：$xy = 3$。$x-y=2,\ xy=3 \implies \mathbf{(x, y) = (3, 1),\ (-1, -3)}$。
+  \item $d=14$：$xy = -51$。$y^2 + 14y + 51 = 0$ は判別式 $196 - 204 < 0$ より実数解なし。
 \end{itemize}
-以上より，題意の正の整数 $n$ は存在しない。
 
-\vspace{10pt}
+\vspace{6pt}
 \probbox{2}{60点}
-\noindent\textbf{(1)} $\mathrm{P}(2(1-s), 2s, 0),\ \mathrm{Q}(0, 0, 2t)$ である。$\overrightarrow{\mathrm{OP}} \perp \overrightarrow{\mathrm{OQ}}$ なので，
-\[
-  \mathrm{OP} = 2\sqrt{(1-s)^2 + s^2} = 2\sqrt{2s^2 - 2s + 1},\qquad \mathrm{OQ} = 2t
-\]
-より，$S(s,t) = \dfrac{1}{2}\,\mathrm{OP}\cdot\mathrm{OQ} = \mathbf{2t\sqrt{2s^2 - 2s + 1}}$。
+\noindent\textbf{(1)} 底面 $\triangle\mathrm{OAB}$ の面積は $\frac{1}{2}$，高さは $z$ より $\mathbf{V = \dfrac{z}{6}}$。$z \le 1$ より最大値は $\mathbf{\dfrac{1}{6}}$（$\mathrm{P}(0,0,1)$）。
+
+\noindent\textbf{(2)} $x^2+y^2+z^2=1$ より $\mathrm{PA}^2 + \mathrm{PB}^2 = 4 - 2(x+y) = 3 \iff x + y = \dfrac{1}{2}$。原点から平面 $x+y=\frac{1}{2}$ までの距離は $\dfrac{1}{2\sqrt{2}}$ なので交円の半径は $r = \sqrt{1 - \frac{1}{8}} = \dfrac{\sqrt{14}}{4}$。$z > 0$ の部分は半円ゆえ長さは $\mathbf{\dfrac{\sqrt{14}}{4}\pi}$。
+
+\noindent\textbf{(3)} $z$ の最大値は交円の最上点 $x = y = \dfrac{1}{4}$ のとき $z = r = \dfrac{\sqrt{14}}{4}$。よって $\mathbf{V_{\max} = \dfrac{\sqrt{14}}{24}}$，$\mathbf{\mathrm{P}\left(\dfrac{1}{4},\ \dfrac{1}{4},\ \dfrac{\sqrt{14}}{4}\right)}$。
 
 \vspace{6pt}
-\noindent\textbf{(2)} $\mathrm{PQ} = 2 \iff \mathrm{OP}^2 + \mathrm{OQ}^2 = 4 \iff 4(2s^2 - 2s + 1) + 4t^2 = 4 \iff t^2 = 2s(1-s)$。\\
-四面体 $\mathrm{OAPQ}$ は底面を $\triangle\mathrm{OAP}$（面積 $\frac{1}{2}\cdot 2 \cdot 2s = 2s$），高さを $\mathrm{OQ} = 2t$ と見れるので，
-\[
-  V = \frac{1}{3} \cdot 2s \cdot 2t = \frac{4}{3}st \implies V^2 = \frac{16}{9}s^2 t^2 = \frac{32}{9}s^3(1 - s)\qquad (0 \le s \le 1)
-\]
-$g(s) = s^3 - s^4$ とおくと $g'(s) = s^2(3 - 4s)$ より $s = \dfrac{3}{4}$ で最大値をとる。このとき $t = \sqrt{2\cdot\frac{3}{4}\cdot\frac{1}{4}} = \dfrac{\sqrt{6}}{4}$ であり，
-\[
-  V_{\max} = \frac{4}{3}\cdot\frac{3}{4}\cdot\frac{\sqrt{6}}{4} = \mathbf{\frac{\sqrt{6}}{4}} \qquad \left(\mathbf{s = \frac{3}{4},\ t = \frac{\sqrt{6}}{4}}\right)
-\]
-
-\vspace{10pt}
 \probbox{3}{60点}
-\noindent\textbf{(1)} $x'(t) = 1 - \cos t = 2\sin^2\frac{t}{2} > 0$，$y'(t) = \sin t = 2\sin\frac{t}{2}\cos\frac{t}{2}$ より傾きは $\dfrac{\cos\frac{t}{2}}{\sin\frac{t}{2}}$。\\
-よって $\ell_t$ は $\cos\frac{t}{2}\,(x - t + \sin t) - \sin\frac{t}{2}\,(y - 1 + \cos t) = 0$。$\sin t\cos\frac{t}{2} + (1-\cos t)\sin\frac{t}{2} = 2\sin\frac{t}{2}$ なので，
-\[
-  \mathbf{\left(\cos\frac{t}{2}\right) x - \left(\sin\frac{t}{2}\right) y + 2\sin\frac{t}{2} - t\cos\frac{t}{2} = 0}
-\]
+\noindent\textbf{(1)} $\overrightarrow{\mathrm{OP}} = e^{-t}(\cos t, \sin t)$，$\vec{v}(t) = e^{-t}(-\cos t - \sin t, \cos t - \sin t)$。$|\overrightarrow{\mathrm{OP}}| = e^{-t}$，$|\vec{v}| = \sqrt{2}e^{-t}$，内積 $\overrightarrow{\mathrm{OP}}\cdot\vec{v} = -e^{-2t}$ より $\cos\alpha = -\dfrac{1}{\sqrt{2}}$。ゆえに $\mathbf{\alpha = \dfrac{3\pi}{4}}$（一定）。
 
-\noindent\textbf{(2)} 点と直線の距離の公式より $d(t) = \left|2\sin\frac{t}{2} - t\cos\frac{t}{2}\right|$。$h(t) = 2\sin\frac{t}{2} - t\cos\frac{t}{2}$ とおくと，$0 < t < 2\pi$ で $h'(t) = \dfrac{t}{2}\sin\frac{t}{2} > 0$ かつ $h(0) = 0$ なので $h(t) > 0$。ゆえに
-\[
-  \mathbf{d(t) = 2\sin\frac{t}{2} - t\cos\frac{t}{2}} \quad\text{（$0 < t < 2\pi$ で単調増加）}
-\]
+\noindent\textbf{(2)} $L(T) = \displaystyle\int_0^T \sqrt{2}e^{-t}\,dt = \mathbf{\sqrt{2}(1 - e^{-T})}$，$\mathbf{\lim_{T\to\infty} L(T) = \sqrt{2}}$。
 
-\noindent\textbf{(3)} 回転体の体積は
-\[
-  W = \pi\int_{0}^{2\pi} y^2 \frac{dx}{dt}\,dt = \pi\int_{0}^{2\pi} (1 - \cos t)^3\,dt = \pi\int_{0}^{2\pi}(1 - 3\cos t + 3\cos^2 t - \cos^3 t)\,dt = \mathbf{5\pi^2}
-\]
+\noindent\textbf{(3)} 極座標 $r(t) = e^{-t}$ より $S_k = \dfrac{1}{2}\displaystyle\int_{2(k-1)\pi}^{2k\pi} e^{-2t}\,dt = \mathbf{\dfrac{1}{4}e^{-4(k-1)\pi}(1 - e^{-4\pi})}$。無限和は $\mathbf{\displaystyle\sum_{k=1}^\infty S_k = \dfrac{1}{4}}$。
 
-\vspace{10pt}
+\vspace{6pt}
 \probbox{4}{60点}
-\noindent\textbf{(1)} 直線 $\ell$ を $-\theta$ 回転して実軸に重ね，共役をとってから $+\theta$ 回転して戻すと $f(z) = e^{i\theta}\overline{e^{-i\theta}z} = \mathbf{e^{2i\theta}\overline{z}}$。
+\noindent\textbf{(1)} $|w|^2 = \dfrac{|z-i|^2}{|z+i|^2} = \dfrac{x^2 + (y-1)^2}{x^2 + (y+1)^2}$（$z = x+iy$）。$z$ が実軸上（$y=0$）のとき $|w| = 1$（ただし $w \neq 1$ なので\textbf{点 $1$ を除く単位円周}）。また $|w| < 1 \iff (y-1)^2 < (y+1)^2 \iff y > 0$。
+
+\noindent\textbf{(2)} 逆変換 $z = i\dfrac{1+w}{1-w}$ を $|z - 2i| = 1$ に代入すると $\left|\dfrac{3w - 1}{1 - w}\right| = 1 \iff |3w - 1|^2 = |w - 1|^2 \iff 8|w|^2 - 4(w + \overline{w}) = 0 \iff \left|w - \dfrac{1}{2}\right| = \dfrac{1}{2}$。\textbf{中心 $\dfrac{1}{2}$，半径 $\dfrac{1}{2}$ の円}。
+
+\noindent\textbf{(3)} $w_{n+1} = \dfrac{(2iz_n - 1) - i(z_n + 2i)}{(2iz_n - 1) + i(z_n + 2i)} = \dfrac{i(z_n - i)}{3i(z_n + i)} = \dfrac{1}{3}w_n$。$w_1 = \dfrac{2i - i}{2i + i} = \dfrac{1}{3}$ より $\mathbf{w_n = \dfrac{1}{3^n}}$，$\mathbf{z_n = i\dfrac{3^n + 1}{3^n - 1}}$。
 
 \vspace{6pt}
-\noindent\textbf{(2)} $\theta = \dfrac{\pi}{4}$ のとき $f(z) = i\overline{z}$。$z_n = x_n + iy_n$（$x_n, y_n \in \mathbb{R}$）とおくと，$x_{n+1} = \dfrac{1}{2}y_n + 1,\ y_{n+1} = \dfrac{1}{2}x_n$（$x_1 = 1,\ y_1 = 0$）。\\
-不動点 $(\frac{4}{3}, \frac{2}{3})$ からの差 $u_n = x_n - \frac{4}{3},\ v_n = y_n - \frac{2}{3}$ は $u_{n+1} = \frac{1}{2}v_n,\ v_{n+1} = \frac{1}{2}u_n$ を満たす。和と差をとると
-\[
-  u_n + v_n = -\left(\frac{1}{2}\right)^{n-1},\qquad u_n - v_n = \frac{1}{3}\left(-\frac{1}{2}\right)^{n-1}
-\]
-したがって
-\[
-  \mathbf{z_n = \left(\frac{4}{3} - \frac{1}{2^n} + \frac{(-1)^{n-1}}{3\cdot 2^n}\right) + i\left(\frac{2}{3} - \frac{1}{2^n} - \frac{(-1)^{n-1}}{3\cdot 2^n}\right)},\qquad \mathbf{\lim_{n\to\infty} z_n = \frac{4}{3} + \frac{2}{3}i}
-\]
-
-\vspace{10pt}
 \probbox{5}{60点}
-\noindent\textbf{(1)} 半角公式 $\cos^2(nx) = \dfrac{1 + \cos(2nx)}{2}$ より，$I_n = \dfrac{1}{2}\displaystyle\int_0^\pi x^2\,dx + J_n$。ゆえに $\mathbf{A = \dfrac{\pi^3}{6}}$。
+\noindent\textbf{(1)} $u = \cos x$ と置換すると $I_n = \displaystyle\int_0^1 \dfrac{u^{2n}}{1+u}\,du$。$\mathbf{I_0 = \log 2}$，$\mathbf{I_1 = \log 2 - \dfrac{1}{2}}$。
 
-\vspace{6pt}
-\noindent\textbf{(2)} 部分積分を2回用いると，$\sin(2n\pi) = 0,\ \cos(2n\pi) = 1$ より
+\noindent\textbf{(2)} $I_{n-1} - I_n = \displaystyle\int_0^1 \dfrac{u^{2n-2}(1 - u^2)}{1+u}\,du = \displaystyle\int_0^1 u^{2n-2}(1 - u)\,du = \dfrac{1}{2n-1} - \dfrac{1}{2n}$。
+
+\noindent\textbf{(3)} $0 \le u \le 1$ で $\dfrac{1}{1+u} = \dfrac{1}{2} + \dfrac{1-u}{2(1+u)}$ より $0 \le \dfrac{1-u}{2(1+u)} \le \dfrac{1-u}{2}$。$u^{2n}$ を掛けて $[0,1]$ で積分すると
 \[
-  J_n = \frac{1}{2}\left[\frac{x^2\sin(2nx)}{2n}\right]_0^\pi - \frac{1}{2n}\int_0^\pi x\sin(2nx)\,dx
-      = -\frac{1}{2n}\left(\left[-\frac{x\cos(2nx)}{2n}\right]_0^\pi + \left[\frac{\sin(2nx)}{4n^2}\right]_0^\pi\right)
-      = \mathbf{\frac{\pi}{4n^2}}
+  \frac{1}{2(2n+1)} \le I_n \le \frac{1}{2(2n+1)} + \frac{1}{2}\left(\frac{1}{2n+1} - \frac{1}{2n+2}\right) = \frac{1}{2(2n+1)} + \frac{1}{2(2n+1)(2n+2)}
 \]
-よって $\lim_{n\to\infty} J_n = 0$ であり，$\mathbf{\lim_{n\to\infty} I_n = \dfrac{\pi^3}{6}}$。
-
-\vspace{6pt}
-\noindent\textbf{(3)} $n^2(I_n - A) = n^2 J_n = \dfrac{\pi}{4}$ より，$\mathbf{\lim_{n\to\infty} n^2(I_n - A) = \dfrac{\pi}{4}}$。
+はさみうちの原理より $\mathbf{\lim_{n\to\infty} n I_n = \dfrac{1}{4}}$。
 
 \end{document}

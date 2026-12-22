@@ -30,10 +30,10 @@ sciencetokyo-exam-prep/
 
 | 科目 | 試験時間 / 配点 | 問題冊子 | 解答用紙 | 解答・解説 |
 | :--- | :--- | :--- | :--- | :--- |
-| **数学** | 180分 / 300点 | `math_exam.pdf` (6p) | `math_answer_sheet.pdf` (5p) | `math_solutions.pdf` (2p) |
-| **物理** | 120分 / 150点 | `physics_exam.pdf` (4p) | `physics_answer_sheet.pdf` (3p) | `physics_solutions.pdf` (2p) |
-| **化学** | 120分 / 150点 | `chemistry_exam.pdf` (5p) | `chemistry_answer_sheet.pdf` (1p) | `chemistry_solutions.pdf` (2p) |
-| **英語** | 90分 / 150点 | `english_exam.pdf` (4p) | `english_answer_sheet.pdf` (2p) | `english_solutions.pdf` (2p) |
+| **数学** | 180分 / 300点 | `math_exam.pdf` (B5・12p) | `math_answer_sheet.pdf` (B5・5p) | `math_solutions.pdf` (2p) |
+| **物理** | 120分 / 150点 | `physics_exam.pdf` (B5・20p) | `physics_answer_sheet.pdf` (B5・3p) | `physics_solutions.pdf` (2p) |
+| **化学** | 120分 / 150点 | `chemistry_exam.pdf` (B5・33p) | `chemistry_answer_sheet.pdf` (B5・1p) | `chemistry_solutions.pdf` (2p) |
+| **英語** | 90分 / 150点 | `english_exam.pdf` (B5・10p) | `english_answer_sheet.pdf` (B5・2p) | `english_solutions.pdf` (2p) |
 
 ## 再ビルド方法
 

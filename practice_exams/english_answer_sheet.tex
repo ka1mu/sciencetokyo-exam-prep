@@ -1,4 +1,4 @@
-\documentclass[10.5pt,a4paper]{article}
+\documentclass[9.5pt]{article}
 \usepackage{isct_common}
 \pagestyle{empty}
 
@@ -7,12 +7,12 @@
   \noindent
   \begin{tikzpicture}
     \draw[line width=0.8pt] (0,0) rectangle (\textwidth, #3);
-    \pgfmathsetmacro{\step}{0.85}
+    \pgfmathsetmacro{\step}{0.76}
     \pgfmathsetmacro{\nlines}{int(floor(#3/\step)-1)}
     \foreach \i in {1,...,\nlines} {
-      \draw[line width=0.35pt, gray!70] (0.15, \i*\step) -- (\textwidth-0.15, \i*\step);
+      \draw[line width=0.35pt, gray!70] (0.12, \i*\step) -- (\textwidth-0.12, \i*\step);
     }
-  \end{tikzpicture}\par\vspace{6pt}
+  \end{tikzpicture}\par\vspace{5pt}
 }
 
 \begin{document}
@@ -22,22 +22,22 @@
 
 \noindent\textbf{I-1}（65字以内の日本語・句読点も1字）\par\vspace{3pt}
 \noindent\genkoyoshi{13}{5}
-\par\vspace{8pt}
+\par\vspace{6pt}
 
-\ruledbox{I-2}{（下線部 (1) の和訳）}{2.9}
-\ruledbox{I-3}{（下線部 (3) の英訳）}{2.6}
-\ruledbox{I-4}{（下線部 (2) の和訳）}{2.9}
+\ruledbox{I-2}{（下線部 (1) の和訳）}{2.5}
+\ruledbox{I-3}{（下線部 (2) の和訳）}{2.5}
+\ruledbox{I-4}{（下線部 (3) の英訳）}{2.3}
 
 \noindent
-\begin{tabular}{|c|p{22mm}|}
+\begin{tabular}{|c|p{18mm}|}
   \hline
-  \textbf{I-5} & \rule{0pt}{14pt} \\
+  \textbf{I-5} & \rule{0pt}{12pt} \\
   \hline
 \end{tabular}
-\qquad\qquad
-\begin{tabular}{|c|p{14mm}|p{14mm}|p{14mm}|}
+\qquad
+\begin{tabular}{|c|p{12mm}|p{12mm}|p{12mm}|}
   \hline
-  \textbf{I-6}（3つ） & \rule{0pt}{14pt} & & \\
+  \textbf{I-6}（3つ） & \rule{0pt}{12pt} & & \\
   \hline
 \end{tabular}
 
@@ -49,22 +49,22 @@
 
 \noindent\textbf{II-1}（35字以内の日本語・句読点も1字）\par\vspace{3pt}
 \noindent\genkoyoshi{12}{3}
-\par\vspace{10pt}
+\par\vspace{8pt}
 
-\ruledbox{II-2}{（下線部 (1) の和訳）}{3.1}
-\ruledbox{II-3}{（下線部 (2) の和訳）}{3.1}
-\ruledbox{II-4}{（下線部 (3) の英訳）}{2.8}
+\ruledbox{II-2}{（下線部 (1) の和訳）}{2.6}
+\ruledbox{II-3}{（下線部 (2) の和訳）}{2.6}
+\ruledbox{II-4}{（下線部 (3) の英訳）}{2.4}
 
 \noindent
-\begin{tabular}{|c|p{22mm}|}
+\begin{tabular}{|c|p{18mm}|}
   \hline
-  \textbf{II-5} & \rule{0pt}{14pt} \\
+  \textbf{II-5} & \rule{0pt}{12pt} \\
   \hline
 \end{tabular}
-\qquad\qquad
-\begin{tabular}{|c|p{16mm}|p{16mm}|}
+\qquad
+\begin{tabular}{|c|p{14mm}|p{14mm}|}
   \hline
-  \textbf{II-6}（2つ） & \rule{0pt}{14pt} & \\
+  \textbf{II-6}（2つ） & \rule{0pt}{12pt} & \\
   \hline
 \end{tabular}
 

@@ -1,80 +1,51 @@
-\documentclass[10.5pt,a4paper]{article}
+\documentclass[9.5pt]{article}
 \usepackage{isct_common}
 
 \begin{document}
 \begin{center}
-  {\Large\bfseries 東京科学大学（理工学系）対策予想問題　解答・解説}\\[4pt]
-  {\large 物\hspace{2em}理（150点満点）}
+  {\large\bfseries 東京科学大学（理工学系）対策予想問題　解答・解説}\\[3pt]
+  {\normalsize 物\hspace{2em}理（150点満点）}
 \end{center}
-\vspace{4pt}\hrule\vspace{10pt}
+\vspace{3pt}\hrule\vspace{8pt}
 
 \probbox{1}{50点}
-\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=6pt]
-  \item ばねの長さは $L = \sqrt{d^2 + x^2}$ であり，弾性力の大きさは $k(L - \ell)$。その $x$ 成分は
-  \[
-    \mathbf{F_x(x) = -k\left(1 - \frac{\ell}{\sqrt{d^2 + x^2}}\right)x}
-  \]
-  \item $|x| \ll d$ のとき $\dfrac{1}{\sqrt{d^2 + x^2}} \approx \dfrac{1}{d}$ なので，$F_x(x) \approx -k\left(1 - \dfrac{\ell}{d}\right)x$。$d > \ell$ より復元力となり単振動する。運動方程式 $m\ddot{x} = -\dfrac{k(d-\ell)}{d}x$ より，
-  \[
-    \mathbf{\omega_1 = \sqrt{\frac{k(d-\ell)}{md}}}
-  \]
-  \item 力学的エネルギー保存則より $\dfrac{1}{2}mv_0^2 + \dfrac{1}{2}k(d-\ell)^2 = \dfrac{1}{2}k\left(\sqrt{d^2 + x_{\max}^2} - \ell\right)^2$。よって
-  \[
-    \mathbf{x_{\max} = \sqrt{\left(\ell + \sqrt{(d-\ell)^2 + \frac{m}{k}v_0^2}\right)^2 - d^2}}
-  \]
-  \item 水平方向（$x$ 方向）に外力が働かないため運動量が保存する。$\mathbf{V_G = \dfrac{v_0}{2}}$。
-  \item 2物体の相対運動は換算質量 $\mu = \dfrac{m\cdot m}{m + m} = \dfrac{m}{2}$ の1体問題に帰着する。相対初速度は $v_0$ なので，重心系でのエネルギー保存則 $\dfrac{1}{2}\mu v_0^2 + \dfrac{1}{2}k(d-\ell)^2 = \dfrac{1}{2}k\left(\sqrt{d^2 + u_{\max}^2} - \ell\right)^2$ および微小振動の運動方程式 $\mu \ddot{u} = -\dfrac{k(d-\ell)}{d}u$ より，
-  \[
-    \mathbf{u_{\max} = \sqrt{\left(\ell + \sqrt{(d-\ell)^2 + \frac{m}{2k}v_0^2}\right)^2 - d^2}},\qquad \mathbf{\omega_2 = \sqrt{\frac{2k(d-\ell)}{md}}}
-  \]
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=3pt]
+  \item 力学的エネルギー保存 $\frac{1}{2}mv_0^2 \le mgR$ より $\mathbf{v_0 \le \sqrt{2gR}}$。
+  \item $h_1 = \dfrac{v_0^2}{2g} = \mathbf{\dfrac{R}{2}}$。下端通過時の円運動方程式 $N_1 - mg = m\dfrac{v_0^2}{R} = mg$ より $\mathbf{N_1 = 2mg}$。
+  \item 水平方向運動量保存 $m(-v_0) = (m+M)(-V_1)$ より $\mathbf{V_1 = \dfrac{m}{m+M}v_0}$。エネルギー保存 $\frac{1}{2}mv_0^2 = \frac{1}{2}(m+M)V_1^2 + mgh_2$ より $\mathbf{h_2 = \dfrac{Mv_0^2}{2(m+M)g}}$。
+  \item $h_2 \le R$ より $\mathbf{v_{\max} = \sqrt{\dfrac{2(m+M)gR}{M}}}$。
+  \item 運動量保存とエネルギー保存（完全弾性1次元衝突と同等）より，$\mathbf{V_2 = -\dfrac{2m}{m+M}v_0}$，$\mathbf{v_2 = \dfrac{M-m}{m+M}v_0}$。
+  \item $M = 3m$ のとき $V_2 = -\frac{1}{2}v_0,\ v_2 = +\frac{1}{2}v_0$。等質量小球 $\mathrm{A, B}$ の正面衝突より $\mathbf{v_{\mathrm{A}}' = \dfrac{1-e}{4}v_0}$，$\mathbf{v_{\mathrm{B}}' = \dfrac{1+e}{4}v_0}$。
+  \item エネルギー保存 $\frac{1}{2}kd_{\max}^2 = \frac{1}{2}m(v_{\mathrm{B}}')^2$ より $\mathbf{d_{\max} = \dfrac{1+e}{4}v_0\sqrt{\dfrac{m}{k}}}$。単振動の半周期ゆえ $\mathbf{\tau = \pi\sqrt{\dfrac{m}{k}}}$。
+  \item $e=1$ のとき $v_{\mathrm{A}}' = 0,\ v_{\mathrm{B}}' = \frac{1}{2}v_0$。ばねから跳ね返った $\mathrm{B}$ は $-\frac{1}{2}v_0$ で $\mathrm{A}$ と弾性衝突し，速度交換して $\mathrm{A}$ の速度は $v_{\mathrm{A}}'' = -\frac{1}{2}v_0$。これは台の速度 $V_2 = -\frac{1}{2}v_0$ と等しいため，\textbf{追いつかない}。
+  \item 2回目衝突前の速度は $v_{\mathrm{A}}' = \frac{1-e}{4}v_0,\ -v_{\mathrm{B}}' = -\frac{1+e}{4}v_0$。衝突後の $\mathrm{A}$ の速度は $v_{\mathrm{A}}'' = \frac{1-e}{2}v_{\mathrm{A}}' + \frac{1+e}{2}(-v_{\mathrm{B}}') = -\dfrac{e(1+e)}{4}v_0 - \dfrac{1-e}{4}\dots$ を整理すると $v_{\mathrm{A}}'' = \dfrac{(1-e)^2 - (1+e)^2}{8}v_0 = -\dfrac{e}{2}v_0$。$0 \le e \le 1$ では常に $|v_{\mathrm{A}}''| = \frac{e}{2}v_0 \le \frac{1}{2}v_0 = |V_2|$ となるため，\textbf{追いつく条件は存在しない（どの $e$ でも追いつかない）}。
 \end{enumerate}
 
-\vspace{10pt}
+\vspace{6pt}
 \probbox{2}{50点}
-\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=6pt]
-  \item $\mathbf{V_0 = \dfrac{Q_0}{C_0}}$。エネルギー保存 $\dfrac{1}{2}LI_0^2 = \dfrac{Q_0^2}{2C_0}$ より $\mathbf{I_0 = \dfrac{Q_0}{\sqrt{LC_0}}}$。共振周期は $\mathbf{T_0 = 2\pi\sqrt{LC_0}}$。
-  \item $t = \dfrac{T_0}{4}$ では電荷はすべて放電され電流が最大となる。よって $\mathbf{Q = 0}$，$\mathbf{U_L = \dfrac{Q_0^2}{2C_0}}$。
-  \item 電流が $0$ の瞬間に素早く操作すると電荷 $Q_0$ は保存される。容量が $C_0 \to \frac{1}{2}C_0$ になるので，
-  \[
-    \mathbf{V_1 = 2V_0},\qquad \mathbf{U_1 = \frac{Q_0^2}{2(C_0/2)} = 2U_0}
-  \]
-  \item 容量 $\frac{1}{2}C_0$ での新周期は $T_1 = 2\pi\sqrt{L\cdot\frac{C_0}{2}} = \dfrac{T_0}{\sqrt{2}}$。その $1/4$ 周期後に電流最大となるので，
-  \[
-    \mathbf{\Delta t_1 = \frac{\pi}{2}\sqrt{\frac{LC_0}{2}} \left(= \frac{T_0}{4\sqrt{2}}\right)},\qquad \frac{1}{2}LI_1^2 = 2U_0 \implies \mathbf{I_1 = \frac{\sqrt{2}\,Q_0}{\sqrt{LC_0}} \left(= \sqrt{2}\,I_0\right)}
-  \]
-  \item 電荷が $0$ の瞬間に極板間隔を戻しても静電エネルギーは $0$ のまま変化しない（外力の仕事 $0$）。したがってその直後に再び電流が $0$ になったときの全エネルギーは $U_1 = 2U_0 = \dfrac{1}{2}C_0 V_2^2$ より $\mathbf{V_2 = \sqrt{2}\,V_0}$（\textbf{$\sqrt{2}$ 倍}）。1サイクルごとに回路の全エネルギーが $2$ 倍になる（パラメトリック励振）ため，$N$ サイクル後は
-  \[
-    \mathbf{U_N = 2^N U_0 = \frac{2^{N-1} Q_0^2}{C_0}}
-  \]
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=3pt]
+  \item 磁束密度の斜面垂直成分は $B\cos\theta$。$\mathbf{E = B\ell v\cos\theta}$（向きは\textbf{手前向き}），$\mathbf{I = \dfrac{B\ell v\cos\theta}{R + R_0}}$。
+  \item 水平方向の電磁力 $I\ell B$ の斜面上向き成分は $F = I\ell B\cos\theta = \mathbf{\dfrac{B^2\ell^2\cos^2\theta}{R + R_0}v}$。釣り合い $mg\sin\theta = F$ より $\mathbf{v_\infty = \dfrac{mg(R+R_0)\sin\theta}{B^2\ell^2\cos^2\theta}}$。
+  \item $\mathbf{Q = C B\ell v\cos\theta}$。
+  \item $\mathbf{I = C B\ell a\cos\theta}$。運動方程式 $ma = mg\sin\theta - I\ell B\cos\theta = mg\sin\theta - C B^2\ell^2\cos^2\theta\, a$ より $\mathbf{a = \dfrac{mg\sin\theta}{m + C B^2\ell^2\cos^2\theta}}$。
+  \item $K = \frac{1}{2}mv^2$，$U_C = \frac{1}{2}C(B\ell v\cos\theta)^2$ より $\mathbf{\dfrac{U_C}{K} = \dfrac{C B^2\ell^2\cos^2\theta}{m}}$。
+  \item 2棒の誘導起電力の差が閉回路（全抵抗 $2R$）を駆動するため，$\mathbf{I = \dfrac{B\ell\cos\theta}{2R}(v_{\mathrm{P}} - v_{\mathrm{Q}})}$。
+  \item 2棒が受ける電磁力は互いに逆向きで打ち消し合うため，重心の運動方程式は $2m a_G = 2mg\sin\theta \implies \mathbf{a_G = g\sin\theta}$。初期重心速度 $\frac{v_0}{2}$ より $\mathbf{v_G(t) = \dfrac{v_0}{2} + g t\sin\theta}$。
+  \item 相対速度 $u = v_{\mathrm{P}} - v_{\mathrm{Q}}$ について $m\dot{u} = -2I\ell B\cos\theta = -\dfrac{B^2\ell^2\cos^2\theta}{R}u$。よって $\mathbf{u(\infty) = 0}$。重心系での初期相対運動エネルギーがすべてジュール熱になるため，$\mathbf{Q_{\text{total}} = \dfrac{1}{2}\cdot\dfrac{m}{2}v_0^2 = \dfrac{1}{4}mv_0^2}$。
+  \item 運動方程式 $m\dot{u} = -\dfrac{B^2\ell^2\cos^2\theta}{R}\left(-\dot{d}\right)$ を $t=0\to\infty$ で積分すると $m(0 - v_0) = \dfrac{B^2\ell^2\cos^2\theta}{R}(d_\infty - d_0)$。よって $\mathbf{d_\infty = d_0 - \dfrac{m R v_0}{B^2\ell^2\cos^2\theta}}$。衝突しない条件は $\mathbf{d_0 > \dfrac{m R v_0}{B^2\ell^2\cos^2\theta}}$。
 \end{enumerate}
 
-\vspace{10pt}
+\vspace{6pt}
 \probbox{3}{50点}
-\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=6pt]
-  \item 高さ $h_1 < h_0$ でばねは $h_0 - h_1$ だけ伸びてピストンを上向きに引く。力の釣り合い $P_1 S + k(h_0 - h_1) = P_0 S + Mg$ より，
-  \[
-    \mathbf{P_1 = P_0 + \frac{Mg - k(h_0 - h_1)}{S}}
-  \]
-  \item 任意の高さ $h$ における釣り合い圧力は $P(h) = P_0 + \dfrac{Mg - k(h_0 - h)}{S}$。ピストンが $h_1 \to h_2$ に上昇するとき気体がする仕事は
-  \[
-    \mathbf{W = \int_{h_1}^{h_2} P(h)S\,dh = (P_0 S + Mg)(h_2 - h_1) - \frac{1}{2}k(h_2 - h_1)(2h_0 - h_1 - h_2)}
-  \]
-  単原子分子理想気体の内部エネルギー変化は $\Delta U = \dfrac{3}{2}(P_2 S h_2 - P_1 S h_1)$（ここで $P_2 S = P_0 S + Mg - k(h_0 - h_2)$）。熱力学第一法則 $Q = \Delta U + W$ より，
-  \[
-    \mathbf{Q = \frac{5}{2}(P_0 S + Mg)(h_2 - h_1) - \frac{1}{2}k(h_2 - h_1)(5h_0 - 4h_1 - 4h_2) - \frac{3}{2}k(h_2 - h_1)(h_1 + h_2 - h_0)\text{ を整理して}}
-  \]
-  整理すると $\Delta U = \frac{3}{2}(P_0 S + Mg - kh_0)(h_2 - h_1) + \frac{3}{2}k(h_2^2 - h_1^2)$，$W = (P_0 S + Mg - kh_0)(h_2 - h_1) + \frac{1}{2}k(h_2^2 - h_1^2)$ となるため，
-  \[
-    \mathbf{Q = \frac{5}{2}(P_0 S + Mg - kh_0)(h_2 - h_1) + 2k(h_2^2 - h_1^2)}
-  \]
-  \item 釣り合い位置 $h_1$ から上向きを正として微小変位 $x$ をとる。断熱変化 $P(h_1 + x)^{5/3} = P_1 h_1^{5/3}$ より
-  \[
-    P = P_1\left(1 + \frac{x}{h_1}\right)^{-5/3} \approx P_1\left(1 - \frac{5x}{3h_1}\right)
-  \]
-  ピストンの運動方程式は $M\ddot{x} = (P - P_1)S - kx = -\left(k + \dfrac{5P_1 S}{3h_1}\right)x$。ゆえに単振動の角振動数は
-  \[
-    \mathbf{\Omega = \sqrt{\frac{k}{M} + \frac{5P_1 S}{3Mh_1}}}
-  \]
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=3pt]
+  \item B室は断熱圧縮（$V_0 \to \frac{1}{8}V_0$）。$P_{\mathrm{B}}(V_0/8)^{5/3} = P_0 V_0^{5/3}$ より $\mathbf{P_{\mathrm{B}} = 32 P_0}$。状態方程式より $\mathbf{T_{\mathrm{B}} = 4 T_0}$。
+  \item A室の体積は $2V_0 - \frac{1}{8}V_0 = \frac{15}{8}V_0$，圧力は $P_{\mathrm{A}} = P_{\mathrm{B}} = 32 P_0$。よって $\mathbf{T_{\mathrm{A}} = \dfrac{P_{\mathrm{A}} V_{\mathrm{A}}}{P_0 V_0}T_0 = 60 T_0}$。
+  \item 系全体（A+B）は断熱容器内なので外部への仕事 $0$。よって $Q_1 = \Delta U_{\mathrm{A}} + \Delta U_{\mathrm{B}} = \frac{3}{2}nR(60T_0 - T_0) + \frac{3}{2}nR(4T_0 - T_0) = \mathbf{93 n R T_0}$。
+  \item 断熱圧縮（体積比 $8$）より $T_{\mathrm{b}} = 8^{2/3} T_{\mathrm{a}} = \mathbf{4 T_{\mathrm{a}}}$，断熱膨張より $\mathbf{T_{\mathrm{d}} = \dfrac{1}{4}T_{\mathrm{c}}}$。
+  \item $\mathbf{Q_{\text{in}} = \dfrac{3}{2}nR(T_{\mathrm{c}} - 4T_{\mathrm{a}})}$，$\mathbf{Q_{\text{out}} = \dfrac{3}{2}nR\left(\dfrac{1}{4}T_{\mathrm{c}} - T_{\mathrm{a}}\right)}$。よって熱効率は $\mathbf{e = 1 - \dfrac{Q_{\text{out}}}{Q_{\text{in}}} = \dfrac{3}{4}}$。
+  \item $\ell_1 + \Delta\ell = \frac{\lambda}{4},\ \ell_2 + \Delta\ell = \frac{3\lambda}{4}$ より $\lambda = 2(\ell_2 - \ell_1)$。よって $\mathbf{\Delta\ell = \dfrac{\ell_2 - 3\ell_1}{2}}$，$\mathbf{c_0 = 2f(\ell_2 - \ell_1)}$。
+  \item $\ell_2 + \Delta\ell = \frac{3c}{4f} \propto \sqrt{T}$ より $\dfrac{\Delta\ell_2}{\ell_2 + \Delta\ell} \approx \dfrac{\Delta T}{2T_0}$。$\ell_2 + \Delta\ell = \frac{3}{2}(\ell_2 - \ell_1)$ を代入して $\mathbf{\Delta\ell_2 = \dfrac{3(\ell_2 - \ell_1)}{4T_0}\Delta T}$。
+  \item 間隔は $\frac{\lambda}{2} \propto c \propto \sqrt{T}$。$T_{\mathrm{B}} = 4 T_0$ より音速が $2$ 倍となるため，\textbf{2倍}。
 \end{enumerate}
 
 \end{document}

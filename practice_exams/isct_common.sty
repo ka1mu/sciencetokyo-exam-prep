@@ -1,8 +1,9 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{isct_common}[2026/12/22 Science Tokyo Official Exam Format]
+\ProvidesPackage{isct_common}[2026/12/22 Science Tokyo Official B5 Monochrome Exam Format]
 
 \RequirePackage{luatexja}
-\RequirePackage[margin=22mm, top=22mm, bottom=22mm]{geometry}
+% 公式試験冊子と完全同一のB5判 (182mm x 257mm)
+\RequirePackage[paperwidth=182mm, paperheight=257mm, top=20mm, bottom=20mm, left=19mm, right=19mm]{geometry}
 \RequirePackage{amsmath,amssymb,amsthm}
 \RequirePackage{enumitem}
 \RequirePackage{fancyhdr}
@@ -11,40 +12,40 @@
 \RequirePackage{array}
 \RequirePackage{tabularx}
 
-\linespread{1.38}
+\linespread{1.34}
 \setlength{\parindent}{1em}
-\setlength{\parskip}{4pt}
+\setlength{\parskip}{3pt}
 
-% 公式フッター「— 1 —」
+% 公式フッター「— 1 —」（完全モノクロ）
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \fancyfoot[C]{---\;\thepage\;---}
 
-% 公式の四角囲み大問番号 [1] (60点)
+% 公式の四角囲み大問番号 [1]（60点）
 \newcommand{\probbox}[2]{%
-  \noindent\fbox{\parbox[c][1.15em][c]{1.15em}{\centering\bfseries #1}}\quad（#2）\par\vspace{8pt}%
+  \noindent\fbox{\parbox[c][1.15em][c]{1.15em}{\centering\bfseries #1}}\quad（#2）\par\vspace{6pt}%
 }
 
-% 公式表紙マクロ
+% 公式表紙マクロ（p.1）＋ 開始案内ページ（p.2）
 % #1: 科目タイトル（例：数\hspace{3em}学）
 % #2: 試験時間（例：180\quad 分）
-% #3: 問題冊子ページ数
+% #3: 問題冊子ページ数（表紙除く本文ページ数 or 総ページ数表記）
 % #4: 解答用紙ページ数
 % #5: 科目特有の追加注意（空可）
 \newcommand{\isctcover}[5]{%
   \thispagestyle{empty}
   \begin{flushright}
-    （令和9年度前期日程・対策予想問題）
+    \small （令和9年度前期日程・対策予想問題）
   \end{flushright}
-  \vspace{22mm}
+  \vspace{16mm}
   \begin{center}
-    {\fontsize{26}{30}\selectfont #1}\\[18mm]
-    {\Large #2}
+    {\fontsize{24}{28}\selectfont #1}\\[14mm]
+    {\large #2}
   \end{center}
-  \vspace{28mm}
+  \vspace{20mm}
   \noindent\textbf{注\hspace{1em}意\hspace{1em}事\hspace{1em}項}
-  \begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=5pt, topsep=6pt]
+  \begin{enumerate}[label=\arabic*., leftmargin=2.1em, itemsep=4pt, topsep=5pt]
     \item 試験開始の合図までこの冊子を開かないこと。
     \item 問題冊子は #3 ページ，解答用紙は #4 ページである。
     \item 各解答用紙の上の枠内には，\textbf{受験番号}を記入し，下の枠内には，受験番号の\textbf{下2桁}の数字を忘れずに記入すること。
@@ -53,60 +54,86 @@
     \item 問題冊子および解答用紙は切りはなさないこと。
     \item 解答用紙に記入する受験番号の数字の字体は，下記の例にならい，明瞭に記入すること。
   \end{enumerate}
-  \vspace{6mm}
+  \vspace{4mm}
   \begin{center}
-    \renewcommand{\arraystretch}{1.55}
-    \begin{tabular}{|*{10}{>{\centering\arraybackslash}p{9.2mm}|}}
+    \renewcommand{\arraystretch}{1.45}
+    \begin{tabular}{|*{10}{>{\centering\arraybackslash}p{7.8mm}|}}
       \hline
-      {\Large\textsf{0}} & {\Large\textsf{1}} & {\Large\textsf{2}} & {\Large\textsf{3}} & {\Large\textsf{4}} &
-      {\Large\textsf{5}} & {\Large\textsf{6}} & {\Large\textsf{7}} & {\Large\textsf{8}} & {\Large\textsf{9}} \\
+      {\large\textsf{0}} & {\large\textsf{1}} & {\large\textsf{2}} & {\large\textsf{3}} & {\large\textsf{4}} &
+      {\large\textsf{5}} & {\large\textsf{6}} & {\large\textsf{7}} & {\large\textsf{8}} & {\large\textsf{9}} \\
       \hline
     \end{tabular}
+  \end{center}
+  \newpage
+  % p.2: 公式中扉（試験問題は，つぎのページより始まります。）
+  \thispagestyle{empty}
+  \vspace*{14mm}
+  \begin{center}
+    試験問題は，つぎのページより始まります。
   \end{center}
   \newpage
   \setcounter{page}{1}
 }
 
-% 解答用紙ヘッダー（受験番号枠）
+% 公式（下書き用紙）ページ（モノクロ・ページ番号あり）
+\newcommand{\isctdraftpage}{%
+  \newpage
+  \vspace*{6mm}
+  \begin{center}
+    （下\quad 書\quad き\quad 用\quad 紙）
+  \end{center}
+  \newpage
+}
+
+% 最終ページ用の下書き用紙（末尾に余分な改ページを入れない）
+\newcommand{\isctdraftpagelast}{%
+  \newpage
+  \vspace*{6mm}
+  \begin{center}
+    （下\quad 書\quad き\quad 用\quad 紙）
+  \end{center}
+}
+
+% 解答用紙ヘッダー（受験番号枠・モノクロ）
 \newcommand{\anssheetheader}[3]{%
   \noindent
-  \begin{minipage}[t]{0.55\linewidth}
-    {\large\bfseries #1　解答用紙}\quad（#2）
+  \begin{minipage}[t]{0.54\linewidth}
+    {\normalsize\bfseries #1　解答用紙}\;{\small（#2）}
   \end{minipage}\hfill
-  \begin{minipage}[t]{0.42\linewidth}
+  \begin{minipage}[t]{0.44\linewidth}
     \raggedleft
-    \renewcommand{\arraystretch}{1.35}
-    \begin{tabular}{|c|*{6}{p{5.5mm}|}}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|*{6}{p{4.6mm}|}}
       \hline
-      \small 受験番号 & & & & & & \\
+      \scriptsize 受験番号 & & & & & & \\
       \hline
     \end{tabular}
   \end{minipage}
-  \par\vspace{4pt}\hrule\vspace{8pt}
+  \par\vspace{3pt}\hrule\vspace{6pt}
 }
 
-% 解答用紙フッター（下2桁枠）
+% 解答用紙フッター（下2桁枠・モノクロ）
 \newcommand{\anssheetfooter}[1]{%
   \vfill
   \noindent
-  \begin{minipage}[b]{0.58\linewidth}
-    \small 東京科学大学（理工学系）対策予想問題 解答用紙（#1）
+  \begin{minipage}[b]{0.60\linewidth}
+    \footnotesize 東京科学大学（理工学系）対策予想問題 解答用紙（#1）
   \end{minipage}\hfill
   \begin{minipage}[b]{0.38\linewidth}
     \raggedleft
-    \renewcommand{\arraystretch}{1.35}
-    \begin{tabular}{|c|p{7mm}|p{7mm}|}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|p{6mm}|p{6mm}|}
       \hline
-      \small 受験番号下2桁 & & \\
+      \scriptsize 受験番号下2桁 & & \\
       \hline
     \end{tabular}
   \end{minipage}
 }
 
-% 原稿用紙マス目マクロ（#1列 × #2行）
+% 原稿用紙マス目マクロ（#1列 × #2行、完全モノクロ）
 \newcommand{\genkoyoshi}[2]{%
-  \begin{tikzpicture}[x=7.2mm, y=7.2mm]
+  \begin{tikzpicture}[x=6.4mm, y=6.4mm]
     \draw[line width=0.45pt] (0,0) grid[step=1] (#1, #2);
-    \draw[line width=0.9pt] (0,0) rectangle (#1, #2);
+    \draw[line width=0.85pt] (0,0) rectangle (#1, #2);
   \end{tikzpicture}%
 }

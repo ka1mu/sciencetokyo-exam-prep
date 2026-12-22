@@ -1,147 +1,316 @@
-\documentclass[10.5pt,a4paper]{article}
+\documentclass[9.5pt]{article}
 \usepackage{isct_common}
 
 \begin{document}
 
-\isctcover{物\hspace{3.5em}理}{120\quad 分}{4}{3}{%
+\isctcover{物\hspace{3.5em}理}{120\quad 分}{18}{3}{%
   \item 各解答用紙の中で導出過程欄のある設問については，答に加えて導出過程を必ず記入すること。必要があれば，図を用いてもよい。
 }
 
-% ===== 第1問 =====
+% =====================================================
+% 第1問（4ページ構成：p.1〜4 + 下書き2p）
+% =====================================================
 \probbox{1}{50点}
-図1のように，水平面内にまっすぐなレール1とレール2が間隔 $d\ (d > 0)$ で平行に置かれている。レールと平行に右向きに $x$ 軸をとり，レール上の位置を表すこととする。レールに沿って滑らかに動くことのできる質量 $m$ の物体 $\mathrm{P}$ と物体 $\mathrm{Q}$ がそれぞれレール1とレール2に置かれ，ばね定数 $k$，自然長 $\ell$ の軽いばねでつながれている。物体 $\mathrm{Q}$ はストッパーで固定することもできる。物体とストッパーの大きさは無視できる。以下の問に答えよ。
+図1のように，滑らかな水平面上に，半径 $R$ の滑らかな4分の1円弧状の曲面をもつ質量 $M$ の台が置かれている。円弧の下端は水平面に滑らかに接しており，上端の接線は鉛直方向である。水平面上に右向きに $x$ 軸をとる。台の右側には，質量 $m$ の小球 $\mathrm{A}$ と小球 $\mathrm{B}$ が置かれており，さらに右方の固定壁にはばね定数 $k$ の軽いばねが水平に取り付けられている。重力加速度の大きさを $g$ とし，空気抵抗およびすべての摩擦は無視できる。また，小球の大きさは $R$ に比べて十分小さいものとする。以下の問に答えよ。
 
 \begin{center}
-\begin{tikzpicture}[scale=1.05, >=Stealth]
-  % Rails
-  \draw[thick] (-3.2, 2.2) -- (3.8, 2.2);
-  \node[left] at (-3.2, 2.2) {レール1};
-  \draw[thick] (-3.2, 0.0) -- (3.8, 0.0);
-  \node[left] at (-3.2, 0.0) {レール2};
-  % Object P and Q
-  \node[draw, thick, fill=white, minimum width=6.5mm, minimum height=5.5mm] (P) at (1.6, 2.2) {};
-  \node[above] at (1.6, 2.55) {$\mathrm{P}\ (m)$};
-  \node[draw, thick, fill=white, minimum width=6.5mm, minimum height=5.5mm] (Q) at (0.0, 0.0) {};
-  \node[above left] at (-0.15, 0.3) {$\mathrm{Q}\ (m)$};
-  % Stoppers
-  \draw[fill=gray!50] (-0.52, -0.18) rectangle (-0.33, 0.18);
-  \draw[fill=gray!50] (0.33, -0.18) rectangle (0.52, 0.18);
-  \draw[<-] (-0.42, -0.22) -- (-1.0, -0.65) node[left] {\small ストッパー};
-  % Spring
-  \draw[decorate, decoration={zigzag, segment length=6pt, amplitude=3.2pt}] (Q.center) -- (P.center);
-  \node[left] at (0.7, 1.25) {$k,\ \ell$};
-  % Dimension d
-  \draw[<->] (3.3, 0.0) -- (3.3, 2.2) node[midway, right] {$d\ (d > \ell)$};
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  % Ground
+  \draw[thick] (-4.5,0) -- (5.5,0);
+  \fill[pattern=north east lines] (-4.5,-0.25) rectangle (5.5,0);
+  % Curved ramp M
+  \draw[thick] (-3.2,0) -- (-1.0,0) arc[start angle=270, end angle=180, radius=2.2] -- (-3.2,0);
+  \node at (-2.75,0.42) {\small 台 ($M$)};
+  \draw[dashed] (-1.0,2.2) -- (-3.2,2.2);
+  \draw[dashed] (-1.0,2.2) -- (-1.0,0);
+  \draw[<->] (-1.0,2.2) -- (-2.55,0.65);
+  \node[above left] at (-1.75,1.5) {$R$};
+  % Balls A and B
+  \draw[thick, fill=white] (0.5,0.22) circle (0.22);
+  \node[above] at (0.5,0.48) {$\mathrm{A}\ (m)$};
+  \draw[->, thick] (0.2,0.22) -- (-0.45,0.22) node[above] {$v_0$};
+  \draw[thick, fill=gray!30] (2.2,0.22) circle (0.22);
+  \node[above] at (2.2,0.48) {$\mathrm{B}\ (m)$};
+  % Fixed wall and spring
+  \draw[thick] (5.2,0) -- (5.2,1.8);
+  \fill[pattern=north east lines] (5.2,0) rectangle (5.5,1.8);
+  \draw[decorate, decoration={zigzag, segment length=5pt, amplitude=3pt}] (5.2,0.25) -- (3.7,0.25);
+  \draw[thick] (3.7,0.02) -- (3.7,0.48);
+  \node[above] at (4.45,0.45) {ばね ($k$)};
   % x-axis
-  \draw[->] (-2.4, -0.95) -- (3.5, -0.95) node[right] {$x$};
-  \draw[dashed] (0, 0) -- (0, -0.95) node[below] {$\mathrm{O}$};
-  \draw[dashed] (1.6, 2.2) -- (1.6, -0.95) node[below] {$x_{\mathrm{P}}$};
+  \draw[->] (-4.0,-0.65) -- (5.0,-0.65) node[right] {$x$};
 \end{tikzpicture}
 \\[-2pt]{\small 図1}
 \end{center}
 
-\textbf{[A]} まず，物体 $\mathrm{Q}$ の両側にストッパーを設置して $x_{\mathrm{Q}} = 0$ に固定し，自然長は $\ell < d$ とする。
-\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
-  \item 物体 $\mathrm{P}$ が座標 $x_{\mathrm{P}} = x$ にあるとき，ばねから受ける力の $x$ 成分 $F_x(x)$ を $k,\ d,\ \ell,\ x$ を用いて表せ。
-  \item $|x| \ll d$ の微小変位の範囲で近似 $\sqrt{d^2 + x^2} \approx d + \dfrac{x^2}{2d}$ を用い，物体 $\mathrm{P}$ が単振動することを確認して角振動数 $\omega_1$ を求めよ。
-  \item 物体 $\mathrm{P}$ を $x_{\mathrm{P}} = 0$ から右向きに初速度 $v_0$ で打ち出したとき，物体 $\mathrm{P}$ の到達する最大座標 $x_{\max}$ を求めよ。
-\end{enumerate}
-
-\textbf{[B]} 次にストッパーをすべて外し，時刻 $t = 0$ に $x_{\mathrm{P}} = 0,\ x_{\mathrm{Q}} = 0$ の位置で $\mathrm{Q}$ を静止させたまま，$\mathrm{P}$ にのみ右向きの初速度 $v_0$ を与えた。
-\begin{enumerate}[label=(\alph*), start=4, leftmargin=2.2em]
-  \item 2物体の重心の速度 $V_G$ を求めよ。
-  \item 相対座標 $u = x_{\mathrm{P}} - x_{\mathrm{Q}}$ の最大値 $u_{\max}$ と，$|u| \ll d$ における微小単振動の角振動数 $\omega_2$ を求めよ。
+\textbf{〔A〕} まず，台を水平面に固定し，小球 $\mathrm{B}$ を取り除いた状態を考える。時刻 $t = 0$ に小球 $\mathrm{A}$ を水平面上から左向きに速さ $v_0$ で打ち出し，台の曲面に進入させた。
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=6pt]
+  \item 小球 $\mathrm{A}$ が円弧の上端（高さ $R$）を越えずに最高点に達するための $v_0$ の条件を求めよ。
+  \item $v_0 = \sqrt{gR}$ のとき，小球 $\mathrm{A}$ が到達する最高点の高さ $h_1$ と，曲面下端を通過する直前に小球 $\mathrm{A}$ が台から受ける垂直抗力の大きさ $N_1$ を求めよ。
 \end{enumerate}
 
 \newpage
-% ===== 第2問 =====
-\probbox{2}{50点}
-図2のように，極板間隔を素早く変化させることができる可変平行板コンデンサー（初期電気容量 $C_0$）と自己インダクタンス $L$ の理想コイルをスイッチ $\mathrm{S}$ を介して接続した閉回路を考える。回路の電気抵抗および電磁波放射は無視できるものとする。
+\textbf{〔B〕} 次に，台の固定を外して水平面上を滑らかに動けるようにし，図2のように静止している台に向かって，小球 $\mathrm{A}$ を左向きに速さ $v_0$ で進入させた。小球 $\mathrm{A}$ は曲面を途中まで上った後，再び下って台から離れた。
 
 \begin{center}
-\begin{tikzpicture}[scale=1.1, >=Stealth]
-  % Wires
-  \draw[thick] (0,0) -- (0,2.2) -- (1.4,2.2);
-  \draw[thick] (2.1,2.2) -- (4.8,2.2) -- (4.8,1.5);
-  \draw[thick] (4.8,0.7) -- (4.8,0) -- (0,0);
-  % Switch S
-  \draw[thick] (1.4,2.2) -- (2.05,2.55);
-  \fill (1.4,2.2) circle (1.6pt);
-  \fill (2.1,2.2) circle (1.6pt);
-  \node[above] at (1.75,2.55) {$\mathrm{S}$};
-  % Variable Capacitor on left
-  \draw[fill=white, draw=white] (-0.3, 0.92) rectangle (0.3, 1.28);
-  \draw[very thick] (-0.45, 1.28) -- (0.45, 1.28);
-  \draw[very thick] (-0.45, 0.92) -- (0.45, 0.92);
-  \draw[->] (-0.55, 0.72) -- (0.55, 1.48);
-  \node[left] at (-0.55, 1.1) {$C_0$};
-  \node[right] at (0.52, 1.32) {$+Q$};
-  \node[right] at (0.52, 0.88) {$-Q$};
-  % Inductor on right
-  \draw[thick, decorate, decoration={coil, aspect=0.45, segment length=4.5pt, amplitude=4.5pt}] (4.8, 1.5) -- (4.8, 0.7);
-  \node[right] at (5.05, 1.1) {$L$};
-  % Current arrow
-  \draw[->, thick] (2.8, 2.45) -- (3.8, 2.45) node[midway, above] {$I$};
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  \draw[thick] (-4.5,0) -- (4.5,0);
+  \fill[pattern=north east lines] (-4.5,-0.25) rectangle (4.5,0);
+  \draw[thick] (-2.8,0) -- (-0.6,0) arc[start angle=270, end angle=180, radius=2.2] -- (-2.8,0);
+  \node at (-2.1,0.65) {台 ($M$)};
+  \draw[->, thick] (-2.8,1.2) -- (-3.6,1.2) node[left] {$V$};
+  \draw[thick, fill=white] (-1.95,0.58) circle (0.2);
+  \node[above right] at (-1.85,0.72) {$\mathrm{A}\ (m)$};
+  \draw[dashed] (-0.6,2.2) -- (-1.95,0.58);
+  \draw[dashed] (-0.6,2.2) -- (-0.6,0);
+  \draw (-0.6,1.5) arc[start angle=270, end angle=229, radius=0.7];
+  \node at (-0.88,1.35) {$\theta$};
 \end{tikzpicture}
 \\[-2pt]{\small 図2}
 \end{center}
 
-\textbf{[A]} 時刻 $t = 0$ でコンデンサーに電荷 $Q_0 > 0$ を蓄えた状態からスイッチ $\mathrm{S}$ を閉じた。
-\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
-  \item コンデンサーの電圧の最大値 $V_0$，電流の最大値 $I_0$，および共振の周期 $T_0$ を求めよ。
-  \item 時刻 $t = \dfrac{T_0}{4}$ におけるコンデンサーの電荷 $Q$ とコイルの磁気エネルギー $U_L$ を求めよ。
-\end{enumerate}
-
-\textbf{[B]} 時刻 $t = 0$ から振動を開始させ，\textbf{電流が $0$（電荷最大）となる瞬間}に素早く極板間隔を $2$ 倍に広げ（容量 $C_0 \to \frac{1}{2}C_0$），次に\textbf{電荷が $0$（電流最大）となる瞬間}に素早く極板間隔を元に戻す（容量 $\frac{1}{2}C_0 \to C_0$）という操作を1サイクルとする。
-\begin{enumerate}[label=(\alph*), start=3, leftmargin=2.2em]
-  \item 極板間隔を $2$ 倍に広げた直後の電圧 $V_1$ および静電エネルギー $U_1$ を $V_0,\ U_0$（$U_0 = \dfrac{Q_0^2}{2C_0}$）を用いて表せ。
-  \item その直後から次の「電流最大」の瞬間までに要する時間 $\Delta t_1$ と，そのときの電流の最大値 $I_1$ を求めよ。
-  \item この1サイクルの操作を終えて再び電流が $0$ となったとき，電圧の最大値 $V_2$ は $V_0$ の何倍になるか。また，この操作を $N$ サイクル繰り返した後の回路の全エネルギー $U_N$ を求めよ。
+\begin{enumerate}[label=(\alph*), start=3, leftmargin=2.2em, itemsep=8pt]
+  \item 小球 $\mathrm{A}$ が台上で最高点（台から見て瞬間的に静止する点）に達したときの台の速さ $V_1$，およびそのときの小球 $\mathrm{A}$ の床からの高さ $h_2$ を求めよ。
+  \item 小球 $\mathrm{A}$ が円弧の上端を越えずに台上に留まるための $v_0$ の上限 $v_{\max}$ を求めよ。
+  \item 小球 $\mathrm{A}$ が再び水平面上に降りて台から十分離れた後の，台の速度 $V_2$ と小球 $\mathrm{A}$ の速度 $v_2$（いずれも右向きを正）を求めよ。
 \end{enumerate}
 
 \newpage
-% ===== 第3問 =====
-\probbox{3}{50点}
-図3のように，断面積 $S$ の断熱された鉛直円筒シリンダー内に，物質量 $n$ の単原子分子理想気体が封入されている。シリンダー上端は質量 $M$ の滑らかに動く断熱ピストンで閉じられており，ピストン上面はばね定数 $k$ の軽いばねで天井に固定されている。ばねが自然長のとき，ピストン下面の底面からの高さは $h_0$ である。大気圧を $P_0$，重力加速度を $g$，気体定数を $R$ とする。
+\textbf{〔C〕} さらに図3のように，小球 $\mathrm{B}$（質量 $m$）を台とばねの間の水平面上に静止させておく。$M = 3m$ とし，小球 $\mathrm{A}$ を左向きに速さ $v_0$（ただし $v_0 < v_{\max}$）で台に進入させた。台から跳ね返されて右向きに進む小球 $\mathrm{A}$ は，静止していた小球 $\mathrm{B}$ と正面衝突する。小球 $\mathrm{A}$ と $\mathrm{B}$ の間の反発係数を $e$（$0 \le e \le 1$）とする。
 
 \begin{center}
-\begin{tikzpicture}[scale=1.05, >=Stealth]
-  % Ceiling
-  \fill[pattern=north east lines] (-2.1, 4.0) rectangle (2.1, 4.25);
-  \draw[thick] (-2.1, 4.0) -- (2.1, 4.0);
-  % Cylinder walls
-  \draw[very thick] (-1.7, 3.3) -- (-1.7, 0.0) -- (1.7, 0.0) -- (1.7, 3.3);
-  % Piston
-  \draw[thick, fill=gray!30] (-1.68, 2.0) rectangle (1.68, 2.35);
-  \node at (0, 2.17) {\small ピストン ($M$)};
-  % Spring
-  \draw[decorate, decoration={zigzag, segment length=6pt, amplitude=3.5pt}] (0, 4.0) -- (0, 2.35);
-  \node[right] at (0.2, 3.25) {\small ばね ($k$)};
-  % Gas & Heater
-  \node at (0, 1.25) {\small 単原子分子理想気体};
-  \node at (0, 0.80) {\small ($n,\ P,\ T$)};
-  \draw[thick, decorate, decoration={zigzag, segment length=4pt, amplitude=2pt}] (-0.65, 0.25) -- (0.65, 0.25);
-  \node[below] at (0, -0.05) {\small ヒーター（断熱容器）};
-  % Dimensions
-  \draw[<->] (2.15, 0.0) -- (2.15, 2.0) node[midway, right] {$h_1$};
-  \draw[dashed] (1.7, 2.0) -- (2.3, 2.0);
-  \draw[dashed] (1.7, 2.75) -- (2.95, 2.75);
-  \draw[<->] (2.8, 0.0) -- (2.8, 2.75) node[midway, right] {$h_0$ (自然長)};
-  \node at (-2.4, 3.2) {$P_0$};
-  \draw[->] (-2.4, 2.95) -- (-2.4, 2.45);
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  \draw[thick] (-4.5,0) -- (5.5,0);
+  \fill[pattern=north east lines] (-4.5,-0.25) rectangle (5.5,0);
+  \draw[thick] (-3.5,0) -- (-1.6,0) arc[start angle=270, end angle=180, radius=1.9] -- (-3.5,0);
+  \node at (-2.9,0.55) {台 ($3m$)};
+  \draw[->, thick] (-3.5,1.0) -- (-4.2,1.0) node[left] {$V_2$};
+  \draw[thick, fill=white] (0.0,0.22) circle (0.22);
+  \node[above] at (0.0,0.48) {$\mathrm{A}\ (m)$};
+  \draw[->, thick] (0.25,0.22) -- (0.95,0.22) node[above] {$v_2$};
+  \draw[thick, fill=gray!30] (2.0,0.22) circle (0.22);
+  \node[above] at (2.0,0.48) {$\mathrm{B}\ (m)$};
+  \draw[thick] (5.2,0) -- (5.2,1.6);
+  \fill[pattern=north east lines] (5.2,0) rectangle (5.5,1.6);
+  \draw[decorate, decoration={zigzag, segment length=5pt, amplitude=3pt}] (5.2,0.25) -- (3.7,0.25);
+  \draw[thick] (3.7,0.02) -- (3.7,0.48);
+  \node[above] at (4.45,0.42) {$k$};
 \end{tikzpicture}
 \\[-2pt]{\small 図3}
 \end{center}
 
-\textbf{[A]} 初めピストンは高さ $h_1\ (h_1 < h_0)$ で静止していた。
-\begin{enumerate}[label=(\alph*), leftmargin=2.2em]
-  \item このときの気体の圧力 $P_1$ を $P_0,\ M,\ g,\ S,\ k,\ h_0,\ h_1$ を用いて表せ。
-  \item ヒーターから気体にゆっくりと熱量 $Q$ を与えたところ，ピストンが高さ $h_2\ (h_1 < h_2 < h_0)$ まで上昇して静止した。この過程で気体が外部にした仕事 $W$，および与えた熱量 $Q$ を $P_0,\ M,\ g,\ S,\ k,\ h_0,\ h_1,\ h_2$ を用いて表せ。
+\begin{enumerate}[label=(\alph*), start=6, leftmargin=2.2em, itemsep=8pt]
+  \item 小球 $\mathrm{A}$ と $\mathrm{B}$ の1回目の衝突直後における，それぞれの速度 $v_{\mathrm{A}}',\ v_{\mathrm{B}}'$（右向きを正）を $v_0,\ e$ を用いて表せ。
+  \item 衝突後，右向きに進んだ小球 $\mathrm{B}$ はばねに接触し，ばねを最大 $d_{\max}$ だけ縮めた後に跳ね返された。$d_{\max}$ および小球 $\mathrm{B}$ がばねに接触している時間 $\tau$ を $m,\ k,\ v_0,\ e$ を用いて表せ。
 \end{enumerate}
 
-\textbf{[B]} 高さ $h_1$ の釣り合い状態から，ヒーターを切った断熱状態のままピストンを微小変位 $\Delta h\ (|\Delta h| \ll h_1)$ だけ押し下げて静かに離した。
-\begin{enumerate}[label=(\alph*), start=3, leftmargin=2.2em]
-  \item ポアソンの法則 $P V^{5/3} = \text{一定}$ および近似 $(1 + \varepsilon)^\alpha \approx 1 + \alpha\varepsilon$ を用い，ピストンの微小単振動の角振動数 $\Omega$ を $M,\ k,\ P_1,\ S,\ h_1$ を用いて表せ。
+\newpage
+\begin{enumerate}[label=(\alph*), start=8, leftmargin=2.2em, itemsep=10pt]
+  \item ばねから離れた小球 $\mathrm{B}$ は左向きに進み，小球 $\mathrm{A}$ と再び衝突する。完全弾性衝突（$e = 1$）の場合，この2回目の衝突後に左向きに進む小球 $\mathrm{A}$ が，すでに左向きに等速運動している台に再び追いついて進入するかどうかを判定し，その理由を速度の比較によって示せ。
+  \item 一般の反発係数 $e$（$0 \le e \le 1$）の場合において，2回目の衝突後に小球 $\mathrm{A}$ が台に再び追いつくための $e$ の条件を求めよ。
 \end{enumerate}
 
+\isctdraftpage
+\isctdraftpage
+
+% =====================================================
+% 第2問（4ページ構成：p.7〜10 + 下書き2p）
+% =====================================================
+\probbox{2}{50点}
+図1のように，水平面に対して傾角 $\theta$（$0 < \theta < \frac{\pi}{2}$）をなす2本の十分に長い滑らかな平行導体レールが間隔 $\ell$ で固定されている。レールの電気抵抗は無視できる。空間全体には鉛直上向きに一様な磁束密度 $B$ の磁場がかけられている。レールの上端には，電気容量 $C$ のコンデンサー（初期電荷 $0$）と電気抵抗 $R_0$ がスイッチ $\mathrm{S}_1,\ \mathrm{S}_2$ を介して並列に接続されている。レールに垂直に，質量 $m$，電気抵抗 $R$ の一様な導体棒 $\mathrm{P}$ を置き，斜面に沿って下向きに $x$ 軸をとる。重力加速度の大きさを $g$ とし，回路の自己インダクタンスは無視できる。以下の問に答えよ。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  % Inclined rails
+  \draw[thick] (-2.2,2.6) -- (3.4,0.2);
+  \draw[thick] (-1.0,3.2) -- (4.6,0.8);
+  % Upper circuit box
+  \draw[thick] (-2.2,2.6) -- (-3.4,3.1) -- (-2.2,3.7) -- (-1.0,3.2);
+  % R0 branch
+  \draw[thick] (-2.9,3.35) -- (-2.4,3.6);
+  \draw[thick, fill=white] (-2.85,3.22) rectangle (-2.35,3.48);
+  \node[above left] at (-2.7,3.45) {$R_0$};
+  \node[left] at (-3.4,3.1) {$\mathrm{S}_1$};
+  % C branch
+  \draw[thick] (-1.9,2.82) -- (-1.4,3.05);
+  \node[below right] at (-1.85,2.85) {$C,\ \mathrm{S}_2$};
+  % Rod P
+  \draw[very thick] (0.6,1.4) -- (1.8,2.0);
+  \node[above right] at (1.8,2.0) {導体棒 $\mathrm{P}\ (m,\ R)$};
+  % Magnetic field B (vertical up)
+  \foreach \x in {-0.2, 1.4, 3.0} {
+    \draw[->, thick] (\x, 2.3) -- (\x, 3.3);
+  }
+  \node[right] at (3.0,3.0) {$B$（鉛直上向き）};
+  % Angle theta and rail width l
+  \draw[dashed] (3.4,0.2) -- (1.6,0.2);
+  \draw (2.5,0.2) arc[start angle=180, end angle=157, radius=0.9];
+  \node[left] at (2.4,0.38) {$\theta$};
+  \draw[<->] (3.55,0.28) -- (4.45,0.72) node[midway, below right] {$\ell$};
+  % x-axis
+  \draw[->, thick] (2.5,0.1) -- (3.8,-0.45) node[right] {$x$};
+\end{tikzpicture}
+\\[-2pt]{\small 図1}
+\end{center}
+
+\textbf{〔A〕} スイッチ $\mathrm{S}_1$ を閉じ，$\mathrm{S}_2$ を開いた状態（抵抗 $R_0$ のみ接続）で，時刻 $t = 0$ に導体棒 $\mathrm{P}$ を静かに放した。
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=6pt]
+  \item 導体棒 $\mathrm{P}$ が斜面に沿って下向きに速さ $v$ で動いているとき，導体棒に生じる誘導起電力 $E$ の大きさと向き（図の奥向きか手前向きか），および回路を流れる電流 $I$ を求めよ。
+  \item 導体棒 $\mathrm{P}$ が受けるローレンツ力（電磁力）の斜面方向の成分を求め，十分に時間が経過した後の終端速度 $v_{\infty}$ を求めよ。
+\end{enumerate}
+
+\newpage
+\textbf{〔B〕} 次に，スイッチ $\mathrm{S}_1$ を開き，$\mathrm{S}_2$ を閉じた状態（コンデンサー $C$ のみ接続，初期電荷 $0$）で，導体棒の電気抵抗を無視できる（$R = 0$）極限を考える。時刻 $t = 0$ に導体棒 $\mathrm{P}$ を静かに放した。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  \draw[thick] (-2.0,2.2) -- (3.2,0.0);
+  \draw[thick] (-0.8,2.8) -- (4.4,0.6);
+  % Capacitor at top
+  \draw[thick] (-2.0,2.2) -- (-1.6,2.4);
+  \draw[thick] (-1.2,2.6) -- (-0.8,2.8);
+  \draw[very thick] (-1.75,2.65) -- (-1.45,2.15);
+  \draw[very thick] (-1.35,2.85) -- (-1.05,2.35);
+  \node[above left] at (-1.55,2.65) {$C$};
+  % Rod P
+  \draw[very thick] (0.6,1.1) -- (1.8,1.7);
+  \node[above right] at (1.8,1.7) {$\mathrm{P}\ (m,\ R=0)$};
+  \draw[->, thick] (1.2,1.4) -- (2.1,1.02) node[below] {$a$};
+\end{tikzpicture}
+\\[-2pt]{\small 図2}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), start=3, leftmargin=2.2em, itemsep=8pt]
+  \item 導体棒 $\mathrm{P}$ の速さが $v$ のとき，コンデンサーに蓄えられている電荷 $Q$ を $C,\ B,\ \ell,\ \theta,\ v$ を用いて表せ。
+  \item 微小時間 $\Delta t$ の間の速度変化を $\Delta v$ とし，回路を流れる電流 $I = \dfrac{\Delta Q}{\Delta t}$ を導体棒の加速度 $a = \dfrac{\Delta v}{\Delta t}$ を用いて表せ。さらに，運動方程式から加速度 $a$ を求めよ。
+  \item 時刻 $t = 0$ から距離 $L$ だけ滑り降りたときの，導体棒 $\mathrm{P}$ の運動エネルギー $K$ とコンデンサーの静電エネルギー $U_C$ の比 $U_C / K$ を求めよ。
+\end{enumerate}
+
+\newpage
+\textbf{〔C〕} さらに図3のように，スイッチ $\mathrm{S}_1,\ \mathrm{S}_2$ をともに開いて上端を切り離し，レール上に同じ質量 $m$・電気抵抗 $R$ の2本の導体棒 $\mathrm{P},\ \mathrm{Q}$ を間隔 $d_0$ で置く。時刻 $t = 0$ に導体棒 $\mathrm{Q}$ を静止させたまま，上側の導体棒 $\mathrm{P}$ に斜面に沿って下向きの初速度 $v_0$ を与えて同時に放した。2本の導体棒は衝突しないものとする。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  \draw[thick] (-2.2,2.4) -- (4.0,-0.2);
+  \draw[thick] (-1.0,3.0) -- (5.2,0.4);
+  \draw[very thick] (-0.6,1.72) -- (0.6,2.32);
+  \node[above left] at (0.0,2.15) {$\mathrm{P}\ (v_{\mathrm{P}})$};
+  \draw[very thick] (1.6,0.80) -- (2.8,1.40);
+  \node[above right] at (2.8,1.40) {$\mathrm{Q}\ (v_{\mathrm{Q}})$};
+  \draw[<->] (0.8,2.2) -- (2.6,1.45) node[midway, above right] {$d(t)$};
+  \draw[->, thick] (-0.2,1.65) -- (0.6,1.32) node[below] {$v_0$};
+\end{tikzpicture}
+\\[-2pt]{\small 図3}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), start=6, leftmargin=2.2em, itemsep=8pt]
+  \item 2本の導体棒 $\mathrm{P},\ \mathrm{Q}$ の速さをそれぞれ $v_{\mathrm{P}},\ v_{\mathrm{Q}}$ とするとき，閉回路を流れる電流 $I$ を $B,\ \ell,\ \theta,\ R,\ v_{\mathrm{P}},\ v_{\mathrm{Q}}$ を用いて表せ。
+  \item 2本の導体棒の重心の加速度 $a_G$ を求め，時刻 $t$ における重心速度 $v_G(t)$ を求めよ。
+\end{enumerate}
+
+\newpage
+\textbf{〔D〕} 〔C〕の運動において，十分に時間が経過した後の極限状態を考える。
+\begin{enumerate}[label=(\alph*), start=8, leftmargin=2.2em, itemsep=10pt]
+  \item 相対速度 $u(t) = v_{\mathrm{P}}(t) - v_{\mathrm{Q}}(t)$ の満たす運動方程式を記し，十分に時間が経過した後の $u(\infty)$ を求めよ。また，それまでに2本の導体棒で発生した総ジュール熱 $Q_{\text{total}}$ を求めよ。
+  \item 十分に時間が経過した後の2本の導体棒の間隔 $d_{\infty}$ を $d_0,\ m,\ R,\ B,\ \ell,\ \theta,\ v_0$ を用いて表せ。ただし，2本の導体棒が衝突しないための $d_0$ の条件もあわせて求めよ。
+\end{enumerate}
+
+\isctdraftpage
+\isctdraftpage
+
+% =====================================================
+% 第3問（4ページ構成：p.13〜16 + 下書き2p）
+% =====================================================
+\probbox{3}{50点}
+図1のように，断面積 $S$，全長 $2L$ の断熱された水平円筒シリンダーの内部が，滑らかに動く断熱ピストン $\mathrm{P}$ によって左側の A 室と右側の B 室に仕切られている。A 室と B 室にはそれぞれ物質量 $n$ の単原子分子理想気体が封入されており，A 室の左端にはヒーターが，B 室の右端には外部と連通するコック $\mathrm{K}$ が取り付けられている。気体定数を $R$ とし，ピストンの厚みと熱容量は無視できる。以下の問に答えよ。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Cylinder
+  \draw[very thick] (-3.6,0) rectangle (3.6,2.0);
+  % Insulation hatching around cylinder
+  \fill[pattern=north east lines] (-3.85,-0.25) rectangle (3.85,0);
+  \fill[pattern=north east lines] (-3.85,2.0) rectangle (3.85,2.25);
+  \fill[pattern=north east lines] (-3.85,0) rectangle (-3.6,2.0);
+  \fill[pattern=north east lines] (3.6,0) rectangle (3.85,2.0);
+  % Piston P
+  \draw[thick, fill=gray!35] (-0.15,0.02) rectangle (0.15,1.98);
+  \node[above] at (0,2.28) {断熱ピストン $\mathrm{P}$};
+  % Heater in A
+  \draw[thick, decorate, decoration={zigzag, segment length=4pt, amplitude=2.5pt}] (-3.4,0.5) -- (-3.4,1.5);
+  \node[left] at (-3.9,1.0) {\small ヒーター};
+  % Cock K in B
+  \draw[thick, fill=white] (3.55,0.85) rectangle (4.35,1.15);
+  \draw[thick] (3.95,0.75) -- (3.95,1.25);
+  \node[right] at (4.4,1.0) {\small コック $\mathrm{K}$};
+  % Labels A and B
+  \node at (-1.8,1.15) {A室（$n,\ P_0,\ T_0$）};
+  \node at (1.8,1.15) {B室（$n,\ P_0,\ T_0$）};
+  % Dimensions
+  \draw[<->] (-3.6,-0.55) -- (0,-0.55) node[midway, below] {$L$};
+  \draw[<->] (0,-0.55) -- (3.6,-0.55) node[midway, below] {$L$};
+\end{tikzpicture}
+\\[-2pt]{\small 図1}
+\end{center}
+
+\textbf{〔A〕} コック $\mathrm{K}$ を閉じた状態で，はじめピストン $\mathrm{P}$ は中央にあり，A 室・B 室ともに圧力 $P_0$，絶対温度 $T_0$，体積 $V_0 = SL$ で釣り合っていた。ヒーターから A 室の気体にゆっくりと熱量 $Q_1$ を与えたところ，ピストン $\mathrm{P}$ が右へ動き，B 室の体積が $\dfrac{V_0}{8}$ になったところで静止した。
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=6pt]
+  \item 単原子分子理想気体の断熱変化に対するポアソンの法則 $PV^{5/3} = \text{一定}$ を用いて，最終状態における B 室の圧力 $P_{\mathrm{B}}$ と絶対温度 $T_{\mathrm{B}}$ を $P_0,\ T_0$ を用いて表せ。
+  \item 最終状態における A 室の絶対温度 $T_{\mathrm{A}}$ を $T_0$ を用いて表せ。
+  \item この過程でヒーターが A 室に与えた熱量 $Q_1$ を $n,\ R,\ T_0$ を用いて表せ。
+\end{enumerate}
+
+\newpage
+\textbf{〔B〕} 次に，ピストン $\mathrm{P}$ を取り除いて断熱容器全体を熱機関のシリンダーとし，物質量 $n$ の単原子分子理想気体に図2のような $P$-$V$ サイクル（$\mathrm{a} \to \mathrm{b} \to \mathrm{c} \to \mathrm{d} \to \mathrm{a}$）を行わせる。ここで $\mathrm{a} \to \mathrm{b}$ と $\mathrm{c} \to \mathrm{d}$ は断熱変化，$\mathrm{b} \to \mathrm{c}$ と $\mathrm{d} \to \mathrm{a}$ は定積変化であり，体積は $V_{\mathrm{a}} = V_{\mathrm{d}} = 8V_1$，$V_{\mathrm{b}} = V_{\mathrm{c}} = V_1$ である。状態 $\mathrm{a}$ の温度を $T_{\mathrm{a}}$，状態 $\mathrm{c}$ の温度を $T_{\mathrm{c}}$ とする。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  \draw[->] (0,0) -- (5.2,0) node[right] {$V$};
+  \draw[->] (0,0) -- (0,3.8) node[above] {$P$};
+  \coordinate (a) at (4.2,0.55);
+  \coordinate (b) at (1.3,1.65);
+  \coordinate (c) at (1.3,3.25);
+  \coordinate (d) at (4.2,1.15);
+  \draw[thick] (a) to[bend left=22] (b);
+  \draw[thick] (b) -- (c);
+  \draw[thick] (c) to[bend right=22] (d);
+  \draw[thick] (d) -- (a);
+  % Arrows
+  \draw[->, thick] (2.9,0.92) -- (2.5,1.08);
+  \draw[->, thick] (1.3,2.3) -- (1.3,2.6);
+  \draw[->, thick] (2.5,2.05) -- (2.9,1.82);
+  \draw[->, thick] (4.2,0.95) -- (4.2,0.75);
+  % Dashed lines
+  \draw[dashed] (1.3,0) -- (1.3,1.65);
+  \draw[dashed] (4.2,0) -- (4.2,0.55);
+  \node[below] at (1.3,0) {$V_1$};
+  \node[below] at (4.2,0) {$8V_1$};
+  \node[below right] at (a) {$\mathrm{a}$};
+  \node[left] at (b) {$\mathrm{b}$};
+  \node[above left] at (c) {$\mathrm{c}$};
+  \node[right] at (d) {$\mathrm{d}$};
+\end{tikzpicture}
+\\[-2pt]{\small 図2}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), start=4, leftmargin=2.2em, itemsep=8pt]
+  \item 状態 $\mathrm{b}$ の温度 $T_{\mathrm{b}}$ を $T_{\mathrm{a}}$ を用いて，状態 $\mathrm{d}$ の温度 $T_{\mathrm{d}}$ を $T_{\mathrm{c}}$ を用いてそれぞれ表せ。
+  \item 1サイクルの間に気体が外部から吸収する熱量 $Q_{\text{in}}$，外部へ放出する熱量 $Q_{\text{out}}$，およびこの熱機関の熱効率 $e$ を求めよ。
+\end{enumerate}
+
+\newpage
+\textbf{〔C〕} 最後に，コック $\mathrm{K}$ を開いて B 室と同一の単原子分子理想気体（モル質量 $M_{\mathrm{mol}}$，絶対温度 $T$）を，一端が閉じた細長い気柱共鳴管（管長をピストンで可変）に満たした。管口付近に振動数 $f$ のスピーカーを置き，気柱の長さ $\ell$ を少しずつ変えて共鳴位置を測定した。理想気体中の音速 $c$ は，$c = \sqrt{\dfrac{5RT}{3M_{\mathrm{mol}}}}$ で与えられる。
+
+\begin{enumerate}[label=(\alph*), start=6, leftmargin=2.2em, itemsep=8pt]
+  \item 絶対温度 $T = T_0$ のとき，管口から1番目と2番目の共鳴点までの気柱の長さはそれぞれ $\ell_1,\ \ell_2$ であった。開口端補正 $\Delta \ell$ と気体中の音速 $c_0$ を $f,\ \ell_1,\ \ell_2$ を用いて表せ。
+  \item 管内の気体の温度を $T_0$ から $T_0 + \Delta T$（$|\Delta T| \ll T_0$）にわずかに上昇させたところ，2番目の共鳴点までの気柱の長さは $\ell_2 + \Delta \ell_2$ に変化した。開口端補正 $\Delta \ell$ は温度によらず一定とするとき，$\Delta \ell_2$ を $\ell_1,\ \ell_2,\ T_0,\ \Delta T$ を用いて表せ。
+\end{enumerate}
+
+\newpage
+\begin{enumerate}[label=(\alph*), start=8, leftmargin=2.2em, itemsep=10pt]
+  \item 〔A〕の最終状態（体積 $\frac{1}{8}V_0$，温度 $T_{\mathrm{B}}$）にある B 室の気体を用いて同じスピーカー（振動数 $f$）で共鳴実験を行った場合，隣り合う共鳴点の間隔 $\Delta L_{\mathrm{B}}$ は，初期状態（温度 $T_0$）における間隔 $\ell_2 - \ell_1$ の何倍になるか求めよ。
+\end{enumerate}
+
+\isctdraftpage
+\isctdraftpagelast
 \end{document}
