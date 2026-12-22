@@ -1,0 +1,151 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage{luatexja}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=3pt, topsep=3pt}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries 東京科学大学（旧・東京工業大学）理工学系 対策予想問題}\\[4pt]
+  {\large\bfseries 数学（試験時間：180分 ／ 配点：300点 ／ 大問5題）}
+\end{center}
+\hrule
+\vspace{8pt}
+
+\noindent\textbf{【出題設計の狙い】} 直近7年間（2020〜2026年度）の傾向および公式「出題の意図」に基づき、頻出かつ差がつく5テーマ（媒介変数微分・整数論証・空間幾何ベクトル・複素数平面と漸化式・パラメータを含む定積分の極限評価）で構成した。
+
+\section*{第1問（媒介変数表示と微分・面積評価）}
+実数 $t$ を媒介変数として、座標平面上の曲線 $C$ を
+\[
+  x(t) = t - \sin t,\qquad y(t) = 1 - \cos t \qquad (0 \le t \le 2\pi)
+\]
+で定める。曲線 $C$ 上の点 $P(t)$ における接線と法線について、以下の問いに答えよ。
+\begin{enumerate}[label=(\arabic*)]
+  \item $0 < t < 2\pi$ のとき、点 $P(t)$ における接線の傾きを $\tan\frac{t}{2}$ を用いて表せ。
+  \item 原点 $O$ から点 $P(t)$ における接線へ下ろした垂線の長さ $d(t)$ を求め、$0 < t < 2\pi$ における $d(t)$ の最大値とそのときの $t$ を求めよ。
+\end{enumerate}
+
+\section*{第2問（整数論・合同式と背理法による論証）}
+正の整数 $n$ に対して、$a_n = 2^n + 3^n$ とおく。
+\begin{enumerate}[label=(\arabic*)]
+  \item $n$ が奇数のとき、$a_n$ は $5$ の倍数であることを示せ。
+  \item $a_n$ が平方数となるような正の整数 $n$ は存在しないことを証明せよ。
+\end{enumerate}
+
+\section*{第3問（空間図形・ベクトル・外接円と内積の融合）}
+座標空間内に4点 $O(0,0,0)$、$A(2,0,0)$、$B(0,2,0)$、$C(0,0,2)$ をとる。点 $P$ は線分 $AB$ 上を動き、点 $Q$ は線分 $OC$ 上を動くとする。
+\begin{enumerate}[label=(\arabic*)]
+  \item $\overrightarrow{OP} = (1-s)\overrightarrow{OA} + s\overrightarrow{OB}$、$\overrightarrow{OQ} = t\overrightarrow{OC}$（$0 \le s \le 1,\ 0 \le t \le 1$）とおくとき、$\triangle OPQ$ の面積 $S(s,t)$ を $s, t$ を用いて表せ。
+  \item $PQ = 2$ を満たしながら $P, Q$ が動くとき、四面体 $OAPQ$ の体積 $V$ の最大値を求めよ。
+\end{enumerate}
+
+\section*{第4問（複素数平面上の反射写像と漸化式）}
+複素数平面上で、原点 $O$ を通り実軸となす角が $\theta$（$0 < \theta < \frac{\pi}{2}$）の直線を $\ell$ とする。複素数 $z$ の表す点を直線 $\ell$ に関して対称移動した点の表す複素数を $f(z)$ とする。
+\begin{enumerate}[label=(\arabic*)]
+  \item $f(z)$ を $z, \overline{z}, \theta$ を用いて表せ。
+  \item 複素数の数列 $\{z_n\}$ を $z_1 = 1$、$z_{n+1} = \frac{1}{2}f(z_n) + 1$（$n = 1, 2, 3, \dots$）で定める。$\theta = \frac{\pi}{4}$ のとき、一般項 $z_n$ を求め、$\lim_{n\to\infty} z_n$ を求めよ。
+\end{enumerate}
+
+\section*{第5問（パラメータ $n$ を含む定積分の極限評価）}
+自然数 $n$ に対して、定積分
+\[
+  I_n = \int_{0}^{\pi} x^2 \cos^2(nx)\,dx
+\]
+を考える。
+\begin{enumerate}[label=(\arabic*)]
+  \item 倍角の公式を用いて $I_n$ を $n$ に依存しない主要項と振動項 $J_n = \frac{1}{2}\int_{0}^{\pi} x^2 \cos(2nx)\,dx$ の和に分離せよ。
+  \item 部分積分を用いて $J_n$ を $n$ の式で表し、$\lim_{n\to\infty} I_n$ および $\lim_{n\to\infty} n^2\!\left(I_n - \lim_{k\to\infty} I_k\right)$ を求めよ。
+\end{enumerate}
+
+\newpage
+\begin{center}
+  {\Large\bfseries 数学 解答・解説}
+\end{center}
+\hrule
+\vspace{6pt}
+
+\subsection*{第1問 解答・解説}
+\begin{enumerate}[label=(\arabic*)]
+  \item $\frac{dx}{dt} = 1 - \cos t = 2\sin^2\frac{t}{2}$、$\frac{dy}{dt} = \sin t = 2\sin\frac{t}{2}\cos\frac{t}{2}$。$0 < t < 2\pi$ より $\sin\frac{t}{2} > 0$ なので、
+  \[
+    \frac{dy}{dx} = \frac{\cos\frac{t}{2}}{\sin\frac{t}{2}} = \frac{1}{\tan\frac{t}{2}}.
+  \]
+  \item 接線の方程式は $\cos\frac{t}{2}\cdot(x - t + \sin t) - \sin\frac{t}{2}\cdot(y - 1 + \cos t) = 0$。整理すると
+  \[
+    x\cos\frac{t}{2} - y\sin\frac{t}{2} - t\cos\frac{t}{2} + 2\sin\frac{t}{2} = 0.
+  \]
+  $\cos^2\frac{t}{2} + \sin^2\frac{t}{2} = 1$ より、原点からの距離は $d(t) = \left|2\sin\frac{t}{2} - t\cos\frac{t}{2}\right|$。
+  $g(t) = 2\sin\frac{t}{2} - t\cos\frac{t}{2}$ とおくと、$g'(t) = \cos\frac{t}{2} - \cos\frac{t}{2} + \frac{t}{2}\sin\frac{t}{2} = \frac{t}{2}\sin\frac{t}{2} > 0$（$0 < t < 2\pi$）。
+  $g(0) = 0$ より $g(t) > 0$ かつ単調増加。$\lim_{t\to 2\pi-0} g(t) = 2\pi$ となるため、開区間 $(0, 2\pi)$ においては上限 $2\pi$ に近づくが最大値は存在しない（※$0 \le t \le 2\pi$ の閉区間で極限接線 $x=2\pi$ を含めれば $t=2\pi$ で最大値 $2\pi$）。東工大では端点挙動と最大値の有無を厳密に論じる姿勢が重視される。
+\end{enumerate}
+
+\subsection*{第2問 解答・解説}
+\begin{enumerate}[label=(\arabic*)]
+  \item $n = 2k-1$（$k \ge 1$）とおくと、$3 \equiv -2 \pmod 5$ より $a_n = 2^{2k-1} + 3^{2k-1} \equiv 2^{2k-1} + (-2)^{2k-1} = 0 \pmod 5$。よって $5$ の倍数。
+  \item 背理法で示す。$a_n = m^2$（$m$ は正の整数）と仮定する。
+  \begin{itemize}
+    \item $n = 1$ のとき $a_1 = 5$（平方数でない）。
+    \item $n \ge 2$ で $n$ が偶数のとき：$n = 2k$ とおくと $a_n = 4^k + 9^k \equiv 1 + 1 = 2 \pmod 3$。しかし任意の平方数は $\bmod\,3$ で $0$ または $1$ なので矛盾。
+    \item $n \ge 3$ で $n$ が奇数のとき：$2^n \equiv 0 \pmod 4$ かつ $3^n \equiv (-1)^n = -1 \equiv 3 \pmod 4$ より $a_n \equiv 3 \pmod 4$。しかし任意の平方数は $\bmod\,4$ で $0$ または $1$ なので矛盾。
+  \end{itemize}
+  以上より、すべての正の整数 $n$ で $a_n$ は平方数にならない。\hfill $\square$
+\end{enumerate}
+
+\subsection*{第3問 解答・解説}
+\begin{enumerate}[label=(\arabic*)]
+  \item $P(2(1-s), 2s, 0)$、$Q(0, 0, 2t)$ であり、$\overrightarrow{OP} \perp \overrightarrow{OQ}$ なので、
+  \[
+    S(s,t) = \frac{1}{2}|\overrightarrow{OP}||\overrightarrow{OQ}| = \frac{1}{2}\cdot 2\sqrt{(1-s)^2+s^2}\cdot 2t = 2t\sqrt{2s^2 - 2s + 1}.
+  \]
+  \item $PQ^2 = |\overrightarrow{OP}|^2 + |\overrightarrow{OQ}|^2 = 4(2s^2 - 2s + 1) + 4t^2 = 4$ より $t^2 = 2s(1-s)$、すなわち $t = \sqrt{2s(1-s)}$。
+  四面体 $OAPQ$ の底面を $\triangle OAP$（$xy$ 平面上、面積 $\frac{1}{2}\cdot 2 \cdot 2s = 2s$）、高さを $OQ = 2t$ とみなすと、
+  \[
+    V = \frac{1}{3}\cdot 2s \cdot 2t = \frac{4}{3}s\sqrt{2s(1-s)} = \frac{4\sqrt{2}}{3}\sqrt{s^3(1-s)}.
+  \]
+  $h(s) = s^3(1-s)$ は $h'(s) = s^2(3 - 4s) = 0$ より $s = \frac{3}{4}$ で最大値 $\frac{27}{256}$ をとる。よって
+  \[
+    V_{\max} = \frac{4\sqrt{2}}{3}\cdot \frac{3\sqrt{3}}{16} = \frac{\sqrt{6}}{4}.
+  \]
+\end{enumerate}
+
+\subsection*{第4問 解答・解説}
+\begin{enumerate}[label=(\arabic*)]
+  \item $z$ を $-\theta$ 回転して実軸対称（共役）をとり、再び $+\theta$ 回転すればよいので、
+  \[
+    f(z) = e^{i\theta}\overline{e^{-i\theta}z} = e^{2i\theta}\overline{z}.
+  \]
+  \item $\theta = \frac{\pi}{4}$ のとき $e^{2i\theta} = i$ なので $z_{n+1} = \frac{i}{2}\overline{z_n} + 1$。両辺の共役をとると $\overline{z_{n+1}} = -\frac{i}{2}z_n + 1$。これを1つ先の式に代入すると
+  \[
+    z_{n+2} = \frac{i}{2}\left(-\frac{i}{2}z_n + 1\right) + 1 = \frac{1}{4}z_n + 1 + \frac{i}{2}.
+  \]
+  不動点 $\alpha$ は $\alpha = \frac{1}{4}\alpha + 1 + \frac{i}{2} \implies \alpha = \frac{4 + 2i}{3}$。
+  $z_1 = 1$、$z_2 = 1 + \frac{i}{2}$ より、$z_1 - \alpha = \frac{-1 - 2i}{3}$、$z_2 - \alpha = \frac{-2 - i}{6}$。よって $k \ge 1$ に対し
+  \[
+    z_{2k-1} = \frac{4+2i}{3} - \frac{1+2i}{3}\left(\frac{1}{4}\right)^{k-1},\qquad
+    z_{2k} = \frac{4+2i}{3} - \frac{2+i}{6}\left(\frac{1}{4}\right)^{k-1}.
+  \]
+  いずれの偶奇でも $\left(\frac{1}{4}\right)^{k-1} \to 0$ より $\lim_{n\to\infty} z_n = \frac{4+2i}{3}$。
+\end{enumerate}
+
+\subsection*{第5問 解答・解説}
+\begin{enumerate}[label=(\arabic*)]
+  \item $\cos^2(nx) = \frac{1 + \cos(2nx)}{2}$ より
+  \[
+    I_n = \frac{1}{2}\int_{0}^{\pi} x^2\,dx + \frac{1}{2}\int_{0}^{\pi} x^2\cos(2nx)\,dx = \frac{\pi^3}{6} + J_n.
+  \]
+  \item 部分積分を2回行うと、$\sin(2n\pi) = \sin 0 = 0$、$\cos(2n\pi) = 1$ より
+  \begin{align*}
+    J_n
+    &= \frac{1}{2}\left[\frac{x^2\sin(2nx)}{2n}\right]_0^\pi - \frac{1}{2n}\int_0^\pi x\sin(2nx)\,dx \\
+    &= -\frac{1}{2n}\left(\left[-\frac{x\cos(2nx)}{2n}\right]_0^\pi + \frac{1}{2n}\int_0^\pi \cos(2nx)\,dx\right)
+     = \frac{\pi}{4n^2}.
+  \end{align*}
+  したがって $\lim_{n\to\infty} I_n = \frac{\pi^3}{6}$、および $\lim_{n\to\infty} n^2\!\left(I_n - \frac{\pi^3}{6}\right) = \frac{\pi}{4}$。
+\end{enumerate}
+
+\end{document}
