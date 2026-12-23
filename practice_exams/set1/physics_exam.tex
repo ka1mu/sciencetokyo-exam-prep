@@ -3,7 +3,7 @@
 
 \begin{document}
 
-\isctcover{物\hspace{3.5em}理}{120\quad 分}{12}{3}{%
+\isctcover{物\hspace{3.5em}理}{120\quad 分}{13}{3}{%
   \item 各解答用紙の中で導出過程欄のある設問については，答に加えて導出過程を必ず記入すること。必要があれば，図を用いてもよい。
 }
 
@@ -222,31 +222,36 @@
   \item 2本の導体棒の重心の加速度 $a_G$ を求め，時刻 $t$ における重心速度 $v_G(t)$ を求めよ。
 \end{enumerate}
 
+\newpage
 \textbf{〔D〕} 〔C〕の運動において，十分に時間が経過した後の極限状態を考える。
 \begin{enumerate}[label=(\alph*), start=8, leftmargin=2.2em, itemsep=6pt]
-  \item 相対速度 $u(t) = v_{\mathrm{P}}(t) - v_{\mathrm{Q}}(t)$ の満たす運動方程式を記し，十分に時間が経過した後の $u(\infty)$ と総ジュール熱 $Q_{\text{total}}$ を求めよ。また，$t \ge 0$ における $u(t)$ の時間変化を表すグラフの概形として最も適切なものを，図4の選択肢 ①〜⑧ の中から選び，番号で答えよ。
+  \item 相対速度 $u(t) = v_{\mathrm{P}}(t) - v_{\mathrm{Q}}(t)$ の満たす運動方程式を記し，十分に時間が経過した後の $u(\infty)$ と総ジュール熱 $Q_{\text{total}}$ を求めよ。また，$t \geqq 0$ における $u(t)$ の時間変化を表すグラフの概形として最も適切なものを，図4の選択肢 ①〜⑧ の中から選び，番号で答えよ。
 
+  \vspace{2pt}
   \begin{center}
-  \begin{tikzpicture}[scale=0.62, >=Stealth]
-    \foreach \idx/\gx/\gy in {1/0/2.6, 2/3.8/2.6, 3/7.6/2.6, 4/11.4/2.6, 5/0/0, 6/3.8/0, 7/7.6/0, 8/11.4/0} {
+  \begin{tikzpicture}[scale=0.96, >=Stealth]
+    \foreach \idx/\gx/\gy in {1/0/11.1, 2/6.9/11.1, 3/0/7.4, 4/6.9/7.4, 5/0/3.7, 6/6.9/3.7, 7/0/0, 8/6.9/0} {
       \begin{scope}[xshift=\gx cm, yshift=\gy cm]
-        \draw[->] (0,0) -- (2.7,0) node[right] {\tiny $t$};
-        \draw[->] (0,-0.2) -- (0,1.75) node[above] {\tiny $u$};
-        \node[below left] at (0,0) {\tiny $O$};
-        \node[above right] at (0.05,1.35) {\scriptsize \textcircled{\tiny\idx}};
-        \ifnum\idx=1 \draw[thick] (0,1.3) .. controls (0.5,0.4) and (1.2,0.08) .. (2.5,0.03); \fi % exp decay (CORRECT)
-        \ifnum\idx=2 \draw[thick] (0,1.3) -- (2.2,0); \fi % linear to 0
-        \ifnum\idx=3 \draw[thick] (0,1.3) .. controls (1.2,1.25) and (1.8,0.8) .. (2.3,0); \fi % concave down to 0
-        \ifnum\idx=4 \draw[thick] (0,0.0) .. controls (0.6,1.1) and (1.4,1.3) .. (2.5,1.35); \fi % rising saturation
-        \ifnum\idx=5 \draw[thick] (0,1.3) .. controls (0.5,0.55) and (1.2,0.42) .. (2.5,0.4); \fi % decay to nonzero const
-        \ifnum\idx=6 \draw[thick, domain=0:2.5, samples=60] plot (\x, {0.65 + 0.65*cos(220*\x)}); \fi % undamped oscillation
-        \ifnum\idx=7 \draw[thick, domain=0:2.5, samples=60] plot (\x, {1.3*exp(-0.7*\x)*cos(280*\x)}); \fi % damped oscillation
-        \ifnum\idx=8 \draw[thick] (0,1.3) -- (2.5,1.3); \fi % constant
+        \node at (-0.88,1.35) {\normalsize \textcircled{\scriptsize\idx}};
+        \draw[->, line width=0.65pt] (0,0) -- (5.1,0) node[right] {\small $t$};
+        \draw[->, line width=0.65pt] (0,-0.4) -- (0,2.75) node[right] {\small $u$};
+        \node[left] at (-0.06,0) {\small $\mathrm{O}$};
+        \draw[densely dashed, line width=0.45pt] (0,2.1) -- (4.8,2.1);
+        \node[left] at (-0.06,2.1) {\small $v_0$};
+        \ifnum\idx=1 \draw[very thick] (0,2.1) .. controls (0.9,0.62) and (2.2,0.12) .. (4.7,0.04); \fi % exp decay (CORRECT)
+        \ifnum\idx=2 \draw[very thick] (0,2.1) -- (4.0,0); \fi % linear to 0
+        \ifnum\idx=3 \draw[very thick] (0,2.1) .. controls (2.2,2.0) and (3.3,1.3) .. (4.1,0); \fi % concave down to 0
+        \ifnum\idx=4 \draw[very thick] (0,0.0) .. controls (1.0,1.68) and (2.4,2.0) .. (4.7,2.06); \fi % rising saturation
+        \ifnum\idx=5 \draw[very thick] (0,2.1) .. controls (0.9,0.95) and (2.2,0.78) .. (4.7,0.74); \fi % decay to nonzero const
+        \ifnum\idx=6 \draw[very thick, domain=0:4.6, samples=80] plot (\x, {1.05 + 1.05*cos(135*\x)}); \fi % undamped oscillation
+        \ifnum\idx=7 \draw[very thick, domain=0:4.6, samples=80] plot (\x, {2.1*exp(-0.55*\x)*cos(165*\x)}); \fi % damped oscillation
+        \ifnum\idx=8 \draw[very thick] (0,2.1) -- (4.7,2.1); \fi % constant
       \end{scope}
     }
   \end{tikzpicture}
-  \\[-2pt]{\small 図4}
+  \\[2pt]{\small 図4}
   \end{center}
+  \vspace{2pt}
   \item 十分に時間が経過した後の2本の導体棒の間隔 $d_{\infty}$ を $d_0,\ m,\ R,\ B,\ \ell,\ \theta,\ v_0$ を用いて表せ。ただし，2本の導体棒が衝突しないための $d_0$ の条件もあわせて求めよ。
 \end{enumerate}
 
@@ -328,8 +333,14 @@
 \end{center}
 
 \begin{enumerate}[label=(\alph*), start=4, leftmargin=2.2em, itemsep=8pt]
-  \item 状態 $\mathrm{b}$ の温度 $T_{\mathrm{b}}$ を $T_{\mathrm{a}}$ を用いて，状態 $\mathrm{d}$ の温度 $T_{\mathrm{d}}$ を $T_{\mathrm{c}}$ を用いてそれぞれ表せ。
-  \item 1サイクルの間に気体が外部から吸収する熱量 $Q_{\text{in}}$，外部へ放出する熱量 $Q_{\text{out}}$，およびこの熱機関の熱効率 $e$ を求めよ。
+  \item 状態 $\mathrm{a} \to \mathrm{b}$ および $\mathrm{c} \to \mathrm{d}$ は断熱変化であるから，状態 $\mathrm{b}$ の温度 $T_{\mathrm{b}}$ と状態 $\mathrm{d}$ の温度 $T_{\mathrm{d}}$ はそれぞれ以下のように表される。空欄 \physblank{ア}，\physblank{イ} に当てはまる数値を求めよ。
+  \[
+    T_{\mathrm{b}} = \physblank{ア}\, T_{\mathrm{a}}, \qquad T_{\mathrm{d}} = \physblank{イ}\, T_{\mathrm{c}}
+  \]
+  \item この熱機関が1サイクルの間に外部から吸収する熱量 $Q_{\text{in}}$，外部へ放出する熱量 $Q_{\text{out}}$，および熱効率 $e$ は以下のように表される。空欄 \physblank{ウ}，\physblank{エ}，\physblank{オ} に当てはまる数式または数値を求めよ。ただし，空欄 \physblank{ウ}，\physblank{エ} には $T_{\mathrm{a}},\ T_{\mathrm{c}}$ のうち必要なものを用いよ。
+  \[
+    Q_{\text{in}} = \dfrac{3}{2}nR\bigl(\,\physblank{ウ}\,\bigr), \qquad Q_{\text{out}} = \dfrac{3}{2}nR\bigl(\,\physblank{エ}\,\bigr), \qquad e = 1 - \dfrac{Q_{\text{out}}}{Q_{\text{in}}} = \physblank{オ}
+  \]
 \end{enumerate}
 
 \newpage
