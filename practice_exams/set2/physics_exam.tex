@@ -47,40 +47,44 @@
   \item 小球 $\mathrm{P}$ が円筒面から離れてから最高点に達するまでの時間 $t_1$ を $R,\ g$ を用いて表せ。
 \end{enumerate}
 
-\vspace{8pt}
-\textbf{〔C〕} 次に図2のように，天井に固定された滑らかな定滑車（質量・半径は無視できる）に軽い伸びない糸をかけ，一端に質量 $m$ の物体 $\mathrm{X}$ を，他端に質量 $M$（$M > m$）の物体 $\mathrm{Y}$ をつるした。さらに物体 $\mathrm{Y}$ の下面はばね定数 $k$ の軽いばねで床に固定されている。はじめ物体 $\mathrm{X},\ \mathrm{Y}$ は静止して釣り合っていた。
+\vspace{6pt}
+\textbf{〔C〕} 次に図2のように，天井に固定された滑らかな定滑車（質量・半径は無視できる）に軽い伸びない糸をかけ，一端に質量 $m$ の物体 $\mathrm{X}$ を，他端に断面積 $S$・質量 $M$（$M > m$）の滑らかに動く断熱ピストン $\mathrm{Y}$ をつるした。ピストン $\mathrm{Y}$ は床に固定された断熱円筒シリンダーに気密にはめ込まれており，シリンダー内部には単原子分子理想気体が封入されている。大気圧を $p_0$ とし，はじめ物体 $\mathrm{X}$ とピストン $\mathrm{Y}$ は気柱の高さ $L$ の位置で静止して釣り合っていた。
 
 \begin{center}
-\begin{tikzpicture}[scale=1.10, >=Stealth]
-  \fill[pattern=north east lines] (-2.2,3.5) rectangle (2.2,3.75);
-  \draw[thick] (-2.2,3.5) -- (2.2,3.5);
-  \draw[thick] (0,3.5) -- (0,2.75);
-  \draw[thick, fill=white] (0,2.75) circle (0.65);
-  \fill (0,2.75) circle (1.4pt);
-  \draw[thick] (-0.65,2.75) -- (-0.65,1.65);
-  \draw[thick] (0.65,2.75) -- (0.65,1.85);
-  % X and Y (clearly separated)
-  \draw[thick, fill=white] (-1.15,1.05) rectangle (-0.15,1.65);
-  \node at (-0.65,1.35) {\small $\mathrm{X}\ (m)$};
-  \draw[thick, fill=gray!20] (0.15,1.20) rectangle (1.15,1.85);
-  \node at (0.65,1.52) {\small $\mathrm{Y}\ (M)$};
-  % Spring to floor
-  \draw[decorate, decoration={zigzag, segment length=5pt, amplitude=3pt}] (0.65,1.20) -- (0.65,0.0);
-  \node[right] at (0.85,0.60) {\small ばね ($k$)};
-  \draw[thick] (-2.0,0) -- (2.0,0);
-  \fill[pattern=north east lines] (-2.0,-0.22) rectangle (2.0,0);
+\begin{tikzpicture}[scale=1.08, >=Stealth]
+  \fill[pattern=north east lines] (-2.2,3.55) rectangle (2.2,3.8);
+  \draw[thick] (-2.2,3.55) -- (2.2,3.55);
+  \draw[thick] (0,3.55) -- (0,2.8);
+  \draw[thick, fill=white] (0,2.8) circle (0.65);
+  \fill (0,2.8) circle (1.4pt);
+  \draw[thick] (-0.65,2.8) -- (-0.65,1.85);
+  \draw[thick] (0.65,2.8) -- (0.65,1.62);
+  % Object X
+  \draw[thick, fill=white] (-1.15,1.25) rectangle (-0.15,1.85);
+  \node at (-0.65,1.55) {\small $\mathrm{X}\ (m)$};
+  % Insulated cylinder + Piston Y
+  \draw[very thick] (0.08,2.05) -- (0.08,0.0) -- (1.22,0.0) -- (1.22,2.05);
+  \fill[gray!12] (0.10,0.02) rectangle (1.20,1.38);
+  \draw[thick, fill=gray!45] (0.10,1.38) rectangle (1.20,1.62);
+  \node[right] at (1.30,1.52) {\scriptsize ピストン $\mathrm{Y}\ (M,\ S)$};
+  \node at (0.65,0.68) {\scriptsize 理想気体};
+  \draw[<->] (1.45,0.0) -- (1.45,1.38) node[midway, right] {\scriptsize $L$};
+  \node[above right] at (1.30,1.85) {\scriptsize 大気圧 $p_0$};
+  % Floor
+  \draw[thick] (-2.0,0) -- (2.2,0);
+  \fill[pattern=north east lines] (-2.0,-0.22) rectangle (2.2,0);
 \end{tikzpicture}
 \\[-2pt]{\small 図2}
 \end{center}
 
-\begin{enumerate}[label=(\alph*), start=6, leftmargin=3.4em, labelsep=1.1em, itemsep=14pt, topsep=9pt]
-  \item 釣り合い状態におけるばねの縮み $x_0$ と糸の張力 $T_0$ を $m,\ M,\ g,\ k$ を用いて表せ。
-  \item 釣り合い位置から物体 $\mathrm{Y}$ を鉛直下向きに距離 $A$ だけ押し下げて静かに放したところ，糸がたるまずに単振動した。この単振動の角振動数 $\omega$ を求めよ。
+\begin{enumerate}[label=(\alph*), start=6, leftmargin=3.4em, labelsep=1.1em, itemsep=12pt, topsep=8pt]
+  \item 釣り合い状態における糸の張力 $T_0$ と，シリンダー内の気体の圧力 $p_1$ を $m,\ M,\ g,\ S,\ p_0$ を用いて表せ。
+  \item 釣り合い位置からピストン $\mathrm{Y}$ を下向きに微小距離 $y$（$|y| \ll L$）だけ押し下げて静かに放すと，シリンダー内の気体はポアソンの法則 $pV^{5/3} = \text{一定}$ にしたがって断熱変化する。実数 $u$ について，$|u| \ll 1$ のときに $(1 - u)^{-5/3} \fallingdotseq 1 + \dfrac{5}{3}u$ とする近似を適用すると，気体の圧力変化 $\Delta p = p - p_1$ は $\Delta p = \physblank{ア}\, y$ と書け，糸がたるまない範囲で物体 $\mathrm{X}$ とピストン $\mathrm{Y}$ は角振動数 $\omega = \physblank{イ}$ の単振動をする。空欄 \physblank{ア}，\physblank{イ} に当てはまる数式を $m,\ M,\ S,\ L,\ p_1$ のうち必要なものを用いて求めよ。
 \end{enumerate}
 
 \newpage
 \begin{enumerate}[label=(\alph*), start=8, leftmargin=3.4em, labelsep=1.1em, itemsep=8pt, topsep=9pt]
-  \item (g) の単振動において，糸がたるまない（張力 $T \geqq 0$）ための振幅 $A$ の上限 $A_{\max}$ を $m,\ M,\ g,\ k$ を用いて表せ。また，$A = \dfrac{1}{2}A_{\max}$ として時刻 $t = 0$ に最下点（押し下げた位置）から静かに放したとき，その後の糸の張力 $T(t)$ の時間変化を表すグラフの概形として最も適切なものを，図3の選択肢 ①〜⑧ の中から選び，番号で答えよ。
+  \item (g) の単振動において，糸がたるまない（張力 $T \geqq 0$）ための振幅 $A$ の上限 $A_{\max}$ を $m,\ M,\ g,\ S,\ L,\ p_1$ を用いて表せ。また，$A = \dfrac{1}{2}A_{\max}$（ただし $A \ll L$）として時刻 $t = 0$ に最下点（押し下げた位置）から静かに放したとき，その後の糸の張力 $T(t)$ の時間変化を表すグラフの概形として最も適切なものを，図3の選択肢 ①〜⑧ の中から選び，番号で答えよ。
 
   \vspace{6pt}
   \begin{center}
@@ -107,7 +111,7 @@
   \\[4pt]{\small 図3}
   \end{center}
   \vspace{4pt}
-  \item 釣り合い状態にあるとき，物体 $\mathrm{X}$ と $\mathrm{Y}$ を結ぶ糸を突然ハサミで切った。その後，物体 $\mathrm{Y}$ が最も低い位置に到達したときのばねの縮み $x_{\max}$ を求めよ。
+  \item 釣り合い状態にあるとき，物体 $\mathrm{X}$ とピストン $\mathrm{Y}$ を結ぶ糸を突然ハサミで切った。ピストン $\mathrm{Y}$ の変位は $L$ に比べて十分小さいものとし，(g) と同じ断熱近似が成り立つとき，その後ピストン $\mathrm{Y}$ が最も低い位置に到達したときの元の釣り合い位置からの沈み込み $y_{\max}$ を $m,\ g,\ S,\ L,\ p_1$ を用いて表せ。
 \end{enumerate}
 
 \isctdraftpage
