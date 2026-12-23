@@ -39,7 +39,7 @@ sciencetokyo-exam-prep/
 | **数学** | 180分 / 300点 | `set1/math_exam.pdf` (12p) | `set1/math_answer_sheet.pdf` (5p) | `set1/math_solutions.pdf` (2p) | 整数論証 / 球面と四面体 / 対数螺旋 / 一次分数変換 / 定積分極限 |
 | **物理** | 120分 / 150点 | `set1/physics_exam.pdf` (15p) | `set1/physics_answer_sheet.pdf` (3p) | `set1/physics_solutions.pdf` (2p) | 動く円弧台・衝突・ばね / 斜めレール2導体棒（2×4大判8択グラフ） / 2室断熱シリンダー（太枠空欄ア〜オ）・気柱共鳴（計26小問） |
 | **化学** | 120分 / 150点 | `set1/chemistry_exam.pdf` (33p) | `set1/chemistry_answer_sheet.pdf` (1p) | `set1/chemistry_solutions.pdf` (2p) | 鉛蓄電池・溶解度積・NaCl格子 / 反応速度・$K_p$・蒸気圧 / オゾン分解・アゾ染料・安息香酸イソプロピル |
-| **英語** | 90分 / 150点 | `set1/english_exam.pdf` (14p) | `set1/english_answer_sheet.pdf` (2p) | `set1/english_solutions.pdf` (2p) | 建築音響学の科学（1,591語） / 海洋プラスチックとPET分解酵素（1,235語）・計2,826語・13設問 |
+| **英語** | 90分 / 150点 | `set1/english_exam.pdf` (16p) | `set1/english_answer_sheet.pdf` (2p) | `set1/english_solutions.pdf` (2p) | 建築音響学の科学（1,591語） / 海洋プラスチックとPET分解酵素（1,235語）・計2,826語・13設問 |
 
 ### 第2回対策予想問題（`practice_exams/set2/`）
 | 科目 | 試験時間 / 配点 | 問題冊子 | 解答用紙 | 解答・解説 | 主な出題テーマ |
@@ -47,7 +47,7 @@ sciencetokyo-exam-prep/
 | **数学** | 180分 / 300点 | `set2/math_exam.pdf` (12p) | `set2/math_answer_sheet.pdf` (5p) | `set2/math_solutions.pdf` (2p) | 確率漸化式 / ペル数と互除法 / $\frac{\log x}{x}$ 回転体 / ねじれ線分双曲面体 / 1の5乗根 |
 | **物理** | 120分 / 150点 | `set2/physics_exam.pdf` (14p) | `set2/physics_answer_sheet.pdf` (3p) | `set2/physics_solutions.pdf` (2p) | 円筒内面円運動・滑車単振動（2×4大判8択グラフ） / 荷電粒子サイクロイド・質量分析 / ニュートンリング・ドップラー（太枠空欄ア〜エ）（計25小問） |
 | **化学** | 120分 / 150点 | `set2/chemistry_exam.pdf` (33p) | `set2/chemistry_answer_sheet.pdf` (1p) | `set2/chemistry_solutions.pdf` (2p) | ヨウ素滴定・2段階滴定・BCC格子 / 結合エネルギー・ヘンリー則・凝固点降下 / クメン法・サリチル酸メチル |
-| **英語** | 90分 / 150点 | `set2/english_exam.pdf` (14p) | `set2/english_answer_sheet.pdf` (2p) | `set2/english_solutions.pdf` (2p) | 受動的放射冷却材料と都市熱対策（1,500語） / 機械翻訳と科学の言語多様性（1,118語）・計2,618語・13設問 |
+| **英語** | 90分 / 150点 | `set2/english_exam.pdf` (16p) | `set2/english_answer_sheet.pdf` (2p) | `set2/english_solutions.pdf` (2p) | 受動的放射冷却材料と都市熱対策（1,500語） / 機械翻訳と科学の言語多様性（1,118語）・計2,618語・13設問 |
 
 ### 収録問題の詳細内容（第1回・第2回はどんな問題か）
 
@@ -114,6 +114,13 @@ sciencetokyo-exam-prep/
   - **化学**：全33ページ（表紙2p ＋ 問1〜15各1p ＋ 下書き15p ＋ 最終p.33「注意Ⅰ〜Ⅲ（解答例枠付き）」）、解答用紙1枚。
   - **英語**：B5超長文2題（各850〜1,200語・6〜8段落 ＋ 下書き2p）、解答用紙2枚（65字/35字の原稿用紙マス目＋罫線和訳・英訳枠＋選択枠）。
 - **英語の下線部**：標準 `\underline` は改行されず右マージンからはみ出るため、必ず `lua-ul` の `\underLine{...}` を使用する。
+- **表紙・本文のタイポグラフィ・余白・枠線の精密再現（他大学模試にも共通する重要チェック項目）**：
+  - **実過去問 PDF との同倍率画像比較を必須化**：テキスト抽出（`pdftotext`）だけでは図形化された空欄ボックスやフォントサイズ・余白・グラフ配置を見落とすため、必ず実過去問の表紙・本文・グラフページを `pdftoppm` で画像化して目視照合する。
+  - **文字サイズと和文フォント**：`article` 既定の `luatexja` は和文が約 0.92 倍に縮小されて全体が小さく見えるため、`luatexja-preset` の `hiragino-pron, scale=1.04`（明朝 W3/W6・角ゴ W3/W6）を指定し、本番 InDesign 冊子と同等の実効約 10.4pt（`\linespread{1.38}`）で組版する。
+  - **表紙の余白・階層サイズ**：表紙は左右 `31mm`・上 `25mm` のゆとりある余白をとり、年度表記は `\normalsize`、科目名は `26pt`、試験時間は `14.5pt`、「注意事項」見出しと重要語（受験番号・下2桁）はゴシック太字で統一する。
+  - **受験番号 0〜9 記入見本枠**：長方形テーブルや標準サンセリフ数字にせず、**10個の完全正方形（`10.0mm × 10.0mm`、外枠 `1.0pt`・内線 `0.5pt`）＋本番の OCR 手書き見本字体（上が開いた 4、斜め直線の 7・9 等）** を TikZ ベクターで正確に再現する（`\isctdigitsample`）。
+  - **大問番号の四角枠**：標準 `\fbox`（`0.4pt`）は細すぎるため、**線幅 `1.25pt`・`6.0mm × 6.0mm` の太枠正方形＋ゴシック太字 `11.5pt`**（`\probbox`）にする。
+  - **コピーライト表記（PDF 本文への記載）**：リポジトリの `LICENSE` だけでなく、配布する **全問題冊子の表紙最下部**・**全解答用紙フッター**・**全解答解説フッター** に `© 2026 Kazusa Kondo` を明記する。
 - **表紙のページ数記載**：コンパイル後の実測ページ数（本文ページ数・解答用紙枚数）と表紙の記述を必ず一致させる。
 
 ### 2. 問題設計・精密分析に基づく出題指針（`analysis/past_exams_deep_features.csv` 準拠）

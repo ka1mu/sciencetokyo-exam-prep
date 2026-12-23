@@ -2,9 +2,11 @@
 \ProvidesPackage{isct_common}[2026/12/22 Science Tokyo Official B5 Monochrome Exam Format]
 
 \RequirePackage{luatexja}
+\RequirePackage[hiragino-pron, scale=1.04]{luatexja-preset}
 \RequirePackage{lua-ul}
-% 公式試験冊子と完全同一のB5判 (182mm x 257mm)
-\RequirePackage[paperwidth=182mm, paperheight=257mm, top=20mm, bottom=20mm, left=19mm, right=19mm]{geometry}
+
+% 公式試験冊子と完全同一のB5判 (182mm x 257mm) ＋ 本番準拠のゆとりある余白
+\RequirePackage[paperwidth=182mm, paperheight=257mm, top=24mm, bottom=23mm, left=24mm, right=24mm]{geometry}
 \RequirePackage{amsmath,amssymb,amsthm}
 \RequirePackage{enumitem}
 \RequirePackage{fancyhdr}
@@ -13,9 +15,9 @@
 \RequirePackage{array}
 \RequirePackage{tabularx}
 
-\linespread{1.34}
+\linespread{1.38}
 \setlength{\parindent}{1em}
-\setlength{\parskip}{3pt}
+\setlength{\parskip}{3.5pt}
 
 % 公式フッター「— 1 —」（完全モノクロ）
 \pagestyle{fancy}
@@ -23,54 +25,104 @@
 \renewcommand{\headrulewidth}{0pt}
 \fancyfoot[C]{---\;\thepage\;---}
 
-% 公式の四角囲み大問番号 [1]（60点）
+% 公式の太枠正方形大問番号 [1]（50点）— 本番実測：太線1.25pt・6.0mm角・ゴシック太字
 \newcommand{\probbox}[2]{%
-  \noindent\fbox{\parbox[c][1.15em][c]{1.15em}{\centering\bfseries #1}}\quad（#2）\par\vspace{6pt}%
+  \noindent{%
+    \setlength{\fboxrule}{1.25pt}%
+    \setlength{\fboxsep}{0pt}%
+    \fbox{\parbox[c][6.0mm][c]{6.0mm}{\centering\sffamily\bfseries\fontsize{11.5}{12}\selectfont #1}}%
+  }\quad（#2）\par\vspace{8pt}%
+}
+
+% 本番完全再現：受験番号記入見本 0〜9（10個の完全正方形 10.0mm角・外枠1.0pt・手書き見本字体）
+\newcommand{\isctdigitsample}{%
+  \begin{tikzpicture}[x=10.0mm, y=10.0mm]
+    % 内側縦仕切り線（細線 0.5pt）
+    \foreach \i in {1,...,9} {
+      \draw[line width=0.5pt] (\i, 0) -- (\i, 1);
+    }
+    % 外枠（太線 1.0pt）
+    \draw[line width=1.0pt] (0, 0) rectangle (10, 1);
+    % 本番のOCR手書き見本字体（均一細線・丸端）
+    \begin{scope}[line width=0.8pt, line cap=round, line join=round]
+      % 0
+      \draw (0.50, 0.50) ellipse [x radius=0.19, y radius=0.30];
+      % 1
+      \draw (1.50, 0.80) -- (1.50, 0.20);
+      % 2
+      \draw (2.33, 0.66) .. controls (2.35, 0.82) and (2.66, 0.82) .. (2.66, 0.65)
+            .. controls (2.66, 0.52) and (2.46, 0.38) .. (2.32, 0.20) -- (2.68, 0.20);
+      % 3
+      \draw (3.34, 0.68) .. controls (3.38, 0.82) and (3.65, 0.81) .. (3.65, 0.65)
+            .. controls (3.65, 0.54) and (3.55, 0.51) .. (3.44, 0.51)
+            .. controls (3.58, 0.51) and (3.68, 0.44) .. (3.67, 0.32)
+            .. controls (3.66, 0.18) and (3.36, 0.18) .. (3.33, 0.31);
+      % 4（上が開いた手書き4）
+      \draw (4.42, 0.80) -- (4.30, 0.40) -- (4.70, 0.40);
+      \draw (4.58, 0.58) -- (4.55, 0.20);
+      % 5
+      \draw (5.66, 0.79) -- (5.39, 0.79) -- (5.36, 0.51)
+            .. controls (5.46, 0.60) and (5.68, 0.54) .. (5.67, 0.36)
+            .. controls (5.66, 0.19) and (5.40, 0.17) .. (5.33, 0.29);
+      % 6
+      \draw (6.61, 0.80) .. controls (6.42, 0.68) and (6.33, 0.50) .. (6.34, 0.34)
+            .. controls (6.35, 0.19) and (6.64, 0.18) .. (6.66, 0.35)
+            .. controls (6.67, 0.51) and (6.43, 0.54) .. (6.34, 0.41);
+      % 7（斜めストレート）
+      \draw (7.33, 0.79) -- (7.67, 0.79) -- (7.44, 0.20);
+      % 8
+      \draw (8.50, 0.65) ellipse [x radius=0.14, y radius=0.14];
+      \draw (8.50, 0.35) ellipse [x radius=0.17, y radius=0.16];
+      % 9（丸＋真っ直ぐ斜め下）
+      \draw (9.50, 0.63) ellipse [x radius=0.15, y radius=0.16];
+      \draw (9.65, 0.63) -- (9.43, 0.20);
+    \end{scope}
+  \end{tikzpicture}%
 }
 
 % 公式表紙マクロ（p.1）＋ 開始案内ページ（p.2）
-% #1: 科目タイトル（例：数\hspace{3em}学）
-% #2: 試験時間（例：180\quad 分）
-% #3: 問題冊子ページ数（表紙除く本文ページ数 or 総ページ数表記）
+% #1: 科目タイトル（例：物\hspace{3.5em}理）
+% #2: 試験時間（例：120\quad 分）
+% #3: 問題冊子ページ数
 % #4: 解答用紙ページ数
 % #5: 科目特有の追加注意（空可）
 \newcommand{\isctcover}[5]{%
+  \newgeometry{top=25mm, bottom=16mm, left=31mm, right=31mm}
   \thispagestyle{empty}
   \begin{flushright}
-    \small （令和9年度前期日程・対策予想問題）
+    {\normalsize （令和9年度前期日程・対策予想問題）}
   \end{flushright}
-  \vspace{16mm}
+  \vspace{14mm}
   \begin{center}
-    {\fontsize{24}{28}\selectfont #1}\\[14mm]
-    {\large #2}
+    {\fontsize{26}{30}\selectfont #1}\\[12mm]
+    {\fontsize{14.5}{18}\selectfont #2}
   \end{center}
   \vspace{20mm}
-  \noindent\textbf{注\hspace{1em}意\hspace{1em}事\hspace{1em}項}
-  \begin{enumerate}[label=\arabic*., leftmargin=2.1em, itemsep=4pt, topsep=5pt]
+  \noindent{\sffamily\bfseries\normalsize 注\hspace{0.9em}意\hspace{0.9em}事\hspace{0.9em}項}
+  \begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=3.5pt, topsep=5pt]
     \item 試験開始の合図までこの冊子を開かないこと。
     \item 問題冊子は #3 ページ，解答用紙は #4 ページである。
-    \item 各解答用紙の上の枠内には，\textbf{受験番号}を記入し，下の枠内には，受験番号の\textbf{下2桁}の数字を忘れずに記入すること。
+    \item 各解答用紙の上の枠内には，{\sffamily\bfseries 受験番号}を記入し，下の枠内には，受験番号の{\sffamily\bfseries 下2桁}の数字を忘れずに記入すること。
     \item 解答はすべて各解答用紙の所定欄に明瞭に記入すること。裏面は採点の対象としない。
     #5
     \item 問題冊子および解答用紙は切りはなさないこと。
     \item 解答用紙に記入する受験番号の数字の字体は，下記の例にならい，明瞭に記入すること。
   \end{enumerate}
-  \vspace{4mm}
+  \vspace{5mm}
   \begin{center}
-    \renewcommand{\arraystretch}{1.45}
-    \begin{tabular}{|*{10}{>{\centering\arraybackslash}p{7.8mm}|}}
-      \hline
-      {\large\textsf{0}} & {\large\textsf{1}} & {\large\textsf{2}} & {\large\textsf{3}} & {\large\textsf{4}} &
-      {\large\textsf{5}} & {\large\textsf{6}} & {\large\textsf{7}} & {\large\textsf{8}} & {\large\textsf{9}} \\
-      \hline
-    \end{tabular}
+    \isctdigitsample
   \end{center}
+  \vfill
+  \begin{center}
+    {\footnotesize \copyright\ 2026 Kazusa Kondo — Science Tokyo Exam Prep}
+  \end{center}
+  \restoregeometry
   \newpage
   % p.2: 公式中扉（試験問題は，つぎのページより始まります。）
   \thispagestyle{empty}
-  \vspace*{14mm}
+  \vspace*{18mm}
   \begin{center}
-    試験問題は，つぎのページより始まります。
+    {\normalsize 試験問題は，つぎのページより始まります。}
   \end{center}
   \newpage
   \setcounter{page}{1}
@@ -79,7 +131,7 @@
 % 公式（下書き用紙）ページ（モノクロ・ページ番号あり）
 \newcommand{\isctdraftpage}{%
   \newpage
-  \vspace*{6mm}
+  \vspace*{8mm}
   \begin{center}
     （下\quad 書\quad き\quad 用\quad 紙）
   \end{center}
@@ -89,7 +141,7 @@
 % 最終ページ用の下書き用紙（末尾に余分な改ページを入れない）
 \newcommand{\isctdraftpagelast}{%
   \newpage
-  \vspace*{6mm}
+  \vspace*{8mm}
   \begin{center}
     （下\quad 書\quad き\quad 用\quad 紙）
   \end{center}
@@ -104,7 +156,7 @@
   \begin{minipage}[t]{0.44\linewidth}
     \raggedleft
     \renewcommand{\arraystretch}{1.3}
-    \begin{tabular}{|c|*{6}{p{4.6mm}|}}
+    \begin{tabular}{|c|*{6}{p{4.4mm}|}}
       \hline
       \scriptsize 受験番号 & & & & & & \\
       \hline
@@ -113,14 +165,14 @@
   \par\vspace{3pt}\hrule\vspace{6pt}
 }
 
-% 解答用紙フッター（下2桁枠・モノクロ）
+% 解答用紙フッター（下2桁枠・モノクロ・コピーライト入り）
 \newcommand{\anssheetfooter}[1]{%
   \vfill
   \noindent
-  \begin{minipage}[b]{0.60\linewidth}
-    \footnotesize 東京科学大学（理工学系）対策予想問題 解答用紙（#1）
+  \begin{minipage}[b]{0.62\linewidth}
+    \scriptsize 東京科学大学（理工学系）対策予想問題 解答用紙（#1）\quad \copyright\ 2026 Kazusa Kondo
   \end{minipage}\hfill
-  \begin{minipage}[b]{0.38\linewidth}
+  \begin{minipage}[b]{0.36\linewidth}
     \raggedleft
     \renewcommand{\arraystretch}{1.3}
     \begin{tabular}{|c|p{6mm}|p{6mm}|}
