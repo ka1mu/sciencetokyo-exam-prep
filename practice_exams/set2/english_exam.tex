@@ -1,150 +1,197 @@
-\documentclass[9.5pt]{article}
+\documentclass[10pt]{article}
 \usepackage{isct_common}
+\renewcommand{\isctroundheader}{令和9年度前期日程・第2回対策予想問題}
 
 \begin{document}
 
-\isctcover{英\hspace{3.5em}語}{90\quad 分}{14}{2}{%
-  \item 本冊子は第2回対策予想問題である。
-}
+% p.1 表紙 ＋ p.2 中扉（本文ページ数はコンパイル後に実測確認して整合）
+\isctcover{英\hspace{3.5em}語}{90\quad 分}{17}{2}{}
 
-% =====================================================
-% 大問 I（約1,850語・12段落・注釈付き・本番同格の超長文）
-% =====================================================
-\noindent{\large\bfseries I}\quad 次の英文を読んで，以下の設問（\textbf{I-1} 〜 \textbf{I-7}）に答えよ。（80点）
+% ============================================================
+% 大問 I (80点・約1,900語)
+% ============================================================
+\probbox{I}{80点}
+
+\noindent 次の英文を読み，下の問い（I-1〜I-7）に答えよ。
+
+\vspace{6pt}
+
+Walk down an asphalt avenue in Tokyo, Phoenix, or Madrid at two o'clock on an August afternoon, and the city announces itself through heat before you even notice the traffic. Dark roofs, concrete facades, and miles of sun-baked pavement soak up short-wave solar radiation all morning and re-emit it as lingering thermal warmth well into the night. This urban heat island effect routinely leaves metropolitan cores three to five degrees Celsius hotter than surrounding rural valleys. To keep indoor spaces habitable, modern cities lean ever more heavily on vapor-compression air conditioning—a technology that cools individual apartments only by dumping waste heat directly into the street outside, raising ambient temperatures further and driving peak electrical demand just when grids are most fragile.
+
+Long before mechanical compressors existed, vernacular builders$^{*1}$ across hot, arid regions discovered subtler ways to enlist the sky itself as a thermal sink. Whitewashed limestone houses on Mediterranean islands reflected a large share of incoming sunlight, while Persian engineers of the fourth century BCE constructed domed mud-brick icehouses known as \textit{yakhchāl}$^{*2}$. On crisp desert nights, shallow channels of water beside these structures lost heat rapidly by radiating infrared energy upward through dry, cloudless air, freezing into thin sheets of ice even when the surrounding air remained slightly above zero degrees Celsius.
+
+What those ancient builders exploited intuitively rests on a striking quirk of Earth's atmospheric physics. Every object above absolute zero emits electromagnetic radiation across a spectrum determined by its temperature; for surfaces near room temperature, that thermal glow peaks at mid-infrared wavelengths between roughly eight and thirteen micrometers. While water vapor and carbon dioxide trap outgoing heat across much of the infrared band, Earth's atmosphere happens to be remarkably transparent within that exact eight-to-thirteen-micrometer corridor, which physicists call the ``atmospheric window.'' Infrared photons emitted inside this window pass straight through clear air and escape into outer space, whose background temperature hovers near three kelvin—an effectively bottomless cold reservoir.
+
+\engblank{A} Under direct midday sunlight, however, the heat arriving from the sun—roughly one thousand watts per square meter at the Earth's surface—overwhelms the roughly one hundred watts per square meter that a room-temperature surface can radiate into space. Conventional white house paint reflects about eighty to eighty-five percent of solar energy, which feels cooler than black tar yet still absorbs more than enough sunlight to warm the roof well above the surrounding air temperature. Achieving true sub-ambient cooling under the noon sun therefore seemed for decades to violate everyday engineering intuition.
+
+The difficulty runs deeper than simply mixing a brighter white pigment. By Kirchhoff's law of thermal radiation, a material's ability to emit energy at any given wavelength equals its ability to absorb energy at that same wavelength. Most materials that radiate heat efficiently in the mid-infrared also absorb a substantial fraction of incoming solar radiation, especially in the ultraviolet and near-infrared portions of the solar spectrum that carry roughly half of sunlight's total energy. Titanium dioxide ($\mathrm{TiO_2}$)—the workhorse white pigment found in commercial exterior paint—exemplifies this trade-off: although it scatters visible light brilliantly, its electronic bandgap causes it to absorb ultraviolet photons, heating the surface under intense sun. Achieving net daytime cooling therefore requires decoupling two adjacent regions of the electromagnetic spectrum: rejecting virtually all photons between zero point three and two point five micrometers while emitting almost like an ideal blackbody between eight and thirteen micrometers.
+
+The decisive breakthrough arrived in 2014, when a research group in California fabricated a microscopic multilayer structure—seven alternating films of silicon dioxide and hafnium dioxide deposited over a thin silver mirror—that solved both sides of the radiative balance simultaneously. By tuning layer thicknesses to fractions of a wavelength, the photonic device reflected ninety-seven percent of incident sunlight across the visible and near-infrared spectrum while acting as a potent thermal emitter precisely inside the eight-to-thirteen-micrometer window. Placed on a sunlit rooftop in late autumn, the panel cooled itself nearly five degrees Celsius below the surrounding air without a single watt of electricity or moving mechanical parts.
+
+\underLine{What had long been dismissed as an intriguing nocturnal curiosity suddenly emerged as a daytime cooling strategy, provided engineers could replace delicate cleanroom multilayers with materials cheap and durable enough to coat ordinary warehouses and apartment blocks.}$_{(2)}$ Over the past decade, materials scientists have raced to translate that photonic trick into scalable paints, fabrics, and structural polymers. One prominent approach packs barium sulfate$^{*3}$ nanoparticles of varied sizes into an acrylic binder; unlike titanium dioxide, barium sulfate has a wide electronic bandgap that avoids ultraviolet absorption, so its polydisperse particles scatter every wavelength of sunlight indiscriminately while radiating strongly in the mid-infrared, reflecting more than ninety-eight percent of solar energy. Another strategy engineers porous polymeric films—resembling microscopic sponges—whose air-filled voids scatter sunlight cleanly while avoiding the heavy mineral pigments that can crack or flake on flexible roofs.
+
+Field trials of these next-generation materials have produced eye-catching numbers. Roof panels coated with ultra-white barium sulfate or porous polymer films routinely stay four to eight degrees Celsius cooler than ambient air under midday sun, and textile versions woven into sportswear or outdoor canopies have lowered simulated skin temperatures significantly compared with standard cotton. \underLine{Because the heat is exported directly through the atmospheric window to outer space rather than vented into adjacent alleys, widespread rooftop deployment promises not only to trim indoor air-conditioning loads but also to blunt the feedback loop that makes dense urban districts hotter with every passing summer.}$_{(1)}$
+
+\engblank{B} The first and most fundamental constraint is written in the sky itself. Water vapor is a potent absorber across the infrared spectrum, and when relative humidity climbs above seventy percent—as it routinely does across Tokyo, Singapore, Houston, or Mumbai during monsoon and summer months—the atmospheric window narrows sharply. Dense low-altitude clouds close the window almost entirely, bouncing outgoing infrared radiation back down toward the street like a thermal blanket. Under overcast, muggy conditions, a radiative cooling coating loses much of its sub-ambient magic and behaves mostly like an exceptionally reflective white paint: still helpful compared with dark asphalt, yet far less transformative than desert-sky benchmarks suggest.
+
+Urban geometry introduces a second, often overlooked complication. To radiate heat to outer space, a surface must literally ``see'' the open sky. Flat, unobstructed rooftops on suburban warehouses or single-story schools enjoy a wide sky view factor$^{*4}$, making them ideal candidates. \engblank{C} Vertical walls lining narrow downtown canyons face neighboring glass towers instead of the zenith; infrared energy emitted by one facade is promptly absorbed by the building across the street, while sunlight reflected off an ultra-white surface can bounce downward onto pedestrians or into opposite office windows, creating uncomfortable visual glare and localized heat spots.
+
+A third dilemma unfolds across the calendar rather than across the street. \underLine{In cities with pronounced seasonal swings, a roof engineered to shed heat relentlessly every afternoon becomes an unwanted liability in January, quietly inflating winter heating bills even as it shaves peak electricity demand in July.}$_{(4)}$ Energy simulations across mid-latitude metropolitan areas—including Chicago, Beijing, and northern European capitals—reveal that in poorly insulated older buildings, the winter heating penalty of a static super-cool roof can offset a substantial share of its summer cooling savings unless the roof's optical properties can adapt to changing temperatures.
+
+To resolve that seasonal tension, laboratories are developing switchable, or thermochromic$^{*5}$, radiative coatings. One promising architecture embeds thin films of vanadium dioxide ($\mathrm{VO_2}$)—a compound that transitions reversibly from an electrical insulator to a metallic state near room temperature—into a layered resonator. Below roughly twenty-five degrees Celsius, the coating suppresses mid-infrared emission so the building retains internal warmth; above that threshold, the phase transition flips the surface into a high-emissivity state that dumps excess heat into the sky. Other teams are designing mechanically reconfigurable tiles or liquid-filled panels that shift between light-absorbing and light-reflecting modes automatically. \underLine{季節の変化に自律的に応答する被膜は理想的だが，屋外の紫外線や風雨に何年も耐えうる耐久性と低コストを両立させるには，なお大きな工学的障壁が残っている。}$_{(3)}$
+
+Even static ultra-white paints face prosaic real-world enemies that rarely appear in laboratory papers: soot, diesel exhaust, pollen, bird droppings, and fungal biofilms. Because sub-ambient daytime cooling relies on reflecting more than ninety-five percent of incoming solar energy, even a thin film of urban grime that knocks solar reflectance down from ninety-eight percent to ninety percent can erase the below-ambient temperature drop entirely. \engblank{D} Self-cleaning superhydrophobic$^{*6}$ topcoats can slow this fouling, yet rain-washing coatings themselves wear down under years of hail, thermal expansion, and ultraviolet exposure, meaning citywide deployment carries ongoing maintenance budgets rather than a one-time installation cost.
+
+A subtler optical challenge arises when designers try to bring radiative cooling down from hidden rooftops to the everyday visual fabric of a neighborhood. Pure, glaring white roofs can dazzle airline pilots on final approach or irritate residents in taller neighboring apartment towers overlooking lower rooftops. In response, materials researchers have started engineering colored radiative coatings—soft blues, terracotta reds, and muted greens—that absorb narrow slivers of visible light to please the human eye while reflecting nearly all invisible near-infrared solar radiation, which accounts for roughly half of sunlight's heating power. Although these tinted coatings cannot match the extreme sub-ambient drops of pure barium sulfate under desert skies, they often stay ten to fifteen degrees Celsius cooler than conventional dark paints of identical hue, opening a realistic compromise between urban aesthetics, pedestrian comfort, and measurable thermal relief.
+
+Equally important is the question of who benefits first. High-income neighborhoods already tend to feature more tree canopy, lighter paving, and modern insulated buildings, whereas older industrial districts and lower-income residential blocks suffer the steepest heat-island spikes and the highest rates of heat-related illness. Deploying radiative coatings on transit shelters, public schools, medical clinics, and uninsulated apartment roofs could yield dramatic public-health dividends at a fraction of the capital cost of upgrading municipal power substations. Yet materials alone cannot substitute for shade trees, permeable pavements, cross-ventilation, and equitable urban planning.
+
+Beyond building envelopes, engineers are also exploring hybrid systems in which radiative cooling panels are coupled to fluid-circulating loops rather than simply painted onto roofs. In industrial data centers, solar-panel farms, and rural cold-chain storage depots for vaccines and harvested crops, circulating water or coolant beneath sky-facing radiative emitters can lower condenser operating temperatures by several degrees without consuming evaporative water—a crucial advantage in drought-prone regions where conventional cooling towers strain local aquifers. Because such installations typically occupy open industrial roofs or flat agricultural plains with unobstructed sky access, they sidestep both the canyon-glare complications of downtown streets and the seasonal heating penalties of residential apartments, suggesting that radiative cooling may deliver its fastest near-term returns in specialized thermal engineering before remaking urban skylines at large.
+
+\engblank{E} Radiative cooling does not rewrite thermodynamics, nor does it offer a frictionless escape from rising global temperatures. What it does offer is a quiet, electricity-free lever that turns an overlooked optical corridor in the atmosphere into an architectural ally. Used thoughtfully—paired with climate-appropriate deployment, adaptive materials where winters bite, and honest accounting for maintenance and urban geometry—it can ease the strain on overheated cities without adding a single degree of waste heat to the streets below.
+
 \vspace{8pt}
-
-During severe summer heat waves, densely built metropolitan centers routinely register air temperatures five to eight degrees Celsius higher than the surrounding countryside—a phenomenon known to climatologists as the urban heat island effect. Dark asphalt roadways, tarred flat roofs, and sun-baked concrete facades absorb intense solar radiation throughout the afternoon and release that stored thermal energy slowly long after sunset, preventing nighttime temperatures from dropping enough to offer physiological relief. To keep offices, hospitals, and apartments habitable, modern cities rely heavily on mechanical air conditioning. Yet conventional vapor-compression cooling units do not destroy heat; they merely pump thermal energy from inside buildings into the streets outside while consuming substantial electric power—a fraction of which is itself dissipated as waste heat. The result is a self-reinforcing cycle that warms urban canyons further and strains electrical grids precisely when regional demand peaks.
-
-Against this worsening thermal backdrop, physicists and materials engineers have revived an ancient physical principle and transformed it into a cutting-edge technology: \emph{passive daytime radiative cooling}. Every object whose temperature sits above absolute zero continuously emits thermal energy in the form of electromagnetic waves—primarily in the mid-infrared range for objects near room temperature. Under a clear night sky, dew forms on grass and frost coats parked cars even when the ambient air remains slightly above freezing, because those exposed surfaces radiate infrared heat upward faster than the cold sky radiates heat back down. Earth's atmosphere normally traps much of this outgoing infrared radiation through greenhouse gases such as water vapor and carbon dioxide, keeping the planet warm. Crucially, however, the atmosphere remains remarkably transparent within a specific band of wavelengths between eight and thirteen micrometers—a spectral gap known as the \emph{atmospheric window}*1. \underLine{\textsf{(1)} If a surface can reflect nearly all incoming sunlight while simultaneously radiating heat strongly within this transparent window, it can dump thermal energy directly into the freezing vacuum of outer space without consuming a single watt of electricity.}
-
-Harnessing nighttime radiative cooling is centuries old; ancient Persian ice makers poured shallow pools of water into insulated desert basins to freeze ice overnight under clear skies. Achieving cooling beneath direct midday sunlight, however, long seemed physically unattainable. At noon on a clear summer day, solar radiation strikes a horizontal rooftop at roughly one thousand watts per square meter, whereas the maximum net cooling power an ideal thermal emitter can radiate through the atmospheric window is only about one hundred to one hundred fifty watts per square meter. That stark ten-to-one imbalance left virtually no margin for error. Even a shiny white commercial paint that reflected eighty-five percent of sunlight still absorbed one hundred fifty watts per square meter—enough to cancel out its infrared emission completely and leave the surface warmer than the surrounding air. \fbox{\quad A \quad}
-
-For decades, engineers doubted whether any durable, scalable material could cross that unforgiving optical threshold. The breakthrough arrived in the mid-2010s, when photonics researchers led by Shanhui Fan at Stanford University fabricated a precisely stacked multilayer film of silicon dioxide and hafnium dioxide atop a thin silver mirror. By tuning layer thicknesses to the scale of light wavelengths, the photonic structure reflected ninety-seven percent of incident sunlight while selectively emitting thermal radiation almost exclusively within the eight-to-thirteen-micrometer window. Exposed to direct California sunshine on a rooftop test rig, the wafer cooled nearly five degrees Celsius below the surrounding air temperature—proving for the first time that sub-ambient daytime cooling without electricity was physically real.
-
-Yet wafer-scale photonic films manufactured in semiconductor cleanrooms were far too costly to cover warehouses, schools, or residential neighborhoods. Recognizing the scalability gap, materials scientists rapidly pivoted toward inexpensive, paintable alternatives. One promising family relies on hierarchically porous*2 polymers—plastic films riddled with billions of microscopic and nanoscopic air voids whose varied dimensions scatter every wavelength of visible and near-infrared sunlight, producing a dazzling matte white finish while the polymer's own molecular bonds naturally radiate mid-infrared heat. Another approach, pioneered at Purdue University, uses tightly packed nanoparticles of barium sulfate or calcium carbonate suspended in an acrylic binder, achieving solar reflectance exceeding ninety-eight percent alongside high infrared emissivity*3. \fbox{\quad B \quad} Field trials on commercial rooftops, shipping containers, and livestock barns have documented surface temperatures four to ten degrees cooler than the ambient air even at midday, promising substantial reductions in peak building cooling loads and air-conditioning electricity use.
-
-Even more intriguing applications extend beyond rooftops to textiles, vehicles, and water harvesting. Engineers have spun nanoporous polyethylene fibers into breathable fabrics that reflect sunlight while allowing body heat to escape directly as infrared radiation, keeping outdoor workers several degrees cooler than conventional cotton garments. Automobile manufacturers have tested radiative-cooling clear coats to reduce cabin heat buildup in parked electric vehicles, extending battery range by lessening the load on onboard climate systems. In arid coastal regions, radiative cooling panels can chill metal plates below the dew point even in daylight, passively condensing freshwater from humid air without solar panels or compressors.
-
-Nevertheless, deploying radiative cooling coatings across real-world cities has proved far more complicated than controlled laboratory demonstrations suggest. Outdoor surfaces inhabit a hostile environment. Airborne dust, diesel soot, pollen, bird droppings, and rain-borne pollutants gradually settle onto exposed rooftops, darkening the pristine white coating. Because daytime sub-ambient cooling depends on reflecting at least ninety-five percent of sunlight, losing even five percentage points of solar reflectance due to soiling can erase the entire net cooling advantage within a few months unless surfaces are engineered to be self-cleaning or washed regularly. Researchers are therefore blending superhydrophobic*4 additives into radiative paints so that rainwater beads up and rolls off, sweeping dust away in the process—though maintaining both optical purity and mechanical abrasion resistance over a ten-year roof lifespan remains an active engineering challenge.
-
-Climate geography introduces a second fundamental constraint. The atmospheric window between eight and thirteen micrometers is never completely open; its transparency depends sensitively on the total column of water vapor overhead and the presence of low-altitude clouds. In dry, high-altitude desert cities such as Phoenix, Madrid, or Riyadh, clear skies allow abundant infrared energy to escape straight to space, maximizing cooling power. In hot, humid coastal megacities such as Tokyo, Singapore, or Houston, however, dense atmospheric moisture absorbs and re-radiates a large fraction of outgoing thermal radiation back toward the ground. Ironically, radiative cooling loses much of its potency precisely in muggy tropical and subtropical weather when human heat stress is most acute. \fbox{\quad C \quad}
-
-A third complication involves glare and seasonal energy balance. Surfaces reflecting ninety-eight percent of visible sunlight can be blindingly bright to occupants of taller adjacent towers or to pilots approaching urban airports, prompting architects to investigate fluorescent or subtly colored radiative coatings that trade a modest fraction of cooling power for visual comfort. More importantly, most major cities outside the tropics experience cold winters as well as scorching summers. \underLine{\textsf{(2)} Even in dry climates, an ultra-white roof that saves energy during sweltering July afternoons may inadvertently increase heating demand throughout winter unless its optical properties can adapt to the seasons.} In northern latitudes, a static cooling roof can actually consume more annual energy for winter heating than it saves during summer cooling, turning an environmental asset into a net seasonal penalty.
-
-To overcome this winter–summer trade-off, physicists are now developing "smart" temperature-responsive coatings based on thermochromic*5 materials such as vanadium dioxide. Below a carefully engineered transition temperature—say, twenty-two degrees Celsius—the crystal lattice of vanadium dioxide behaves like an insulator that permits infrared heat to stay trapped inside the building. Once the roof warms above that threshold on a hot afternoon, the crystal structure shifts automatically into a metallic state that switches on strong mid-infrared emission through the atmospheric window, dumping excess heat to space without any moving parts, sensors, or electrical wiring. \fbox{\quad D \quad} Other teams are designing reversible mechanical louvers and microfluidic*6 roof tiles that circulate dark heat-absorbing fluid in January and reflective white fluid in August.
-
-Urban planners, meanwhile, caution against viewing high-tech reflective coatings as a standalone silver bullet for climate adaptation. Painting every roof and street ultra-white does not create shade for pedestrians walking at street level; in fact, highly reflective pavements can bounce shortwave sunlight upward onto walkers' bodies, increasing perceived thermal stress unless paired with overhead canopy cover. Consequently, leading sustainability frameworks emphasize that engineered radiative materials should complement—never replace—living ecological infrastructure such as street trees, vegetated roofs, and permeable green corridors, which cool neighborhoods through shade and evapotranspiration*7 while also absorbing stormwater runoff and supporting urban biodiversity.
-
-As global temperatures climb and urban populations swell toward two-thirds of humanity by mid-century, passive radiative cooling illustrates both the elegance and the limits of applied physics. Using the cold emptiness of outer space as a renewable thermal sink offers a genuinely transformative tool for decarbonizing cooling demand. Yet turning a laboratory optical triumph into resilient, equitable cities requires looking beyond peak reflectance numbers to durability, local humidity, seasonal cycles, and human comfort at street level. \fbox{\quad E \quad} \underLine{\textsf{(3)} 新しい冷却材料はエネルギー消費を抑える有望な手段だが、気候や季節の違いを考慮した設計がなければ本来の効果を発揮できない。}
-
-\vspace{4pt}
-\noindent{\footnotesize （注）*1 atmospheric window：大気の窓　*2 hierarchically porous：階層的多孔質の　*3 emissivity：放射率　*4 superhydrophobic：超撥水性の　*5 thermochromic：サーモクロミック（温度応答変色性の）　*6 microfluidic：マイクロ流体の　*7 evapotranspiration：蒸発散}
+\noindent{\small\textbf{注}}
+\begin{itemize}[leftmargin=2.4em, itemsep=1pt, topsep=2pt]
+  \item[$^{*1}$] vernacular builder：その土地固有の伝統建築の担い手
+  \item[$^{*2}$] \textit{yakhchāl}：ヤフチャール（古代ペルシャの氷室）
+  \item[$^{*3}$] barium sulfate：硫酸バリウム
+  \item[$^{*4}$] sky view factor：天空率（ある地点から開けた空を見渡せる割合）
+  \item[$^{*5}$] thermochromic：サーモクロミック（温度変化に応じて光学特性が可逆的に変わる性質）
+  \item[$^{*6}$] superhydrophobic：超撥水性の
+\end{itemize}
 
 \newpage
-\begin{enumerate}[label=\textbf{I-\arabic*}, leftmargin=2.4em, itemsep=5pt]
-  \item 筆者が第1段落で指摘する「従来のエアコンによる冷房が抱える悪循環」を，\textbf{65字以内の日本語}で説明せよ。
-  \item 下線部 (1) を日本語に訳せ。
-  \item 下線部 (2) を日本語に訳せ。
-  \item 下線部 (3) を英語に訳せ。
-  \item \fbox{\;A\;} から \fbox{\;E\;} のそれぞれに入れるのにもっとも適切な文を選び，1から5の番号で答えよ。ただし，同じ選択肢を2度使うことはない。
-  \begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=2pt]
-    \item In effect, the material acts as its own silent, zero-power thermostat.
-    \item By crossing that optical threshold, these materials finally made zero-energy daytime cooling a practical reality.
-    \item Geography, therefore, dictates where radiative coatings deliver their biggest payoff.
-    \item Physics alone never cools a city without context-aware design.
-    \item Ordinary white roofs could slow warming, but they could never truly cool below air temperature under noon sun.
+\begin{enumerate}[label=\textbf{I-\arabic*.}, leftmargin=2.6em, itemsep=14pt, topsep=4pt]
+  \item 下線部(1)について，受動的放射冷却材料の屋根への普及が従来のエアコンと比べて都市の熱環境にどのような利点をもたらすかを，70字以内の日本語で説明せよ。（句読点も文字数に含める。）
+  \item 下線部(2)を日本語に訳せ。
+  \item 下線部(3)を英語に訳せ。
+  \item 下線部(4)を日本語に訳せ。
+  \item \engblank{A} から \engblank{E} のそれぞれに入れるのにもっとも適切な文を選び，1から5の番号で答えよ。ただし，同じ選択肢を2度使うことはない。
+  \begin{enumerate}[label=\arabic*., leftmargin=2.0em, itemsep=4pt, topsep=6pt]
+    \item By night, that thermal escape route works readily enough; by day, however, the arithmetic turns brutally unforgiving.
+    \item Yet moving from controlled rooftop demonstrations to real metropolitan skylines exposes a series of stubborn physical and practical bottlenecks.
+    \item In densely built downtown cores, by contrast, vertical surfaces rarely enjoy that luxury.
+    \item Placed in perspective, therefore, ultra-white and adaptive surfaces belong within a broader toolkit rather than atop a technological pedestal.
+    \item Consequently, a coating that sets records on a spotless test rack can surrender much of its advantage within a single dusty season.
   \end{enumerate}
+
   \item 次の①と②の答としてもっとも適切なものをそれぞれ1から5の中から選び，番号で答えよ。
-  \begin{enumerate}[label=\textcircled{\scriptsize\arabic*}, leftmargin=2.0em, itemsep=4pt]
-    \item Select the statement that most likely expresses the author's main purpose in writing this text.
-    \begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=1pt]
-      \item to argue that mechanical air conditioning should be outlawed immediately in all cities
-      \item to explain the physical principles, breakthroughs, and real-world climatic limits of passive daytime radiative cooling
-      \item to prove that atmospheric water vapor permanently blocks all solar radiation
-      \item to recommend covering all urban parks with ultra-white barium-sulfate concrete
-      \item to trace the biography of ancient Persian ice makers
+  \begin{enumerate}[label=\textcircled{\arabic*}, leftmargin=2.2em, itemsep=10pt, topsep=6pt]
+    \item Select the statement that most likely expresses one of the author's main purposes in writing this text.
+    \begin{enumerate}[label=\arabic*., leftmargin=2.0em, itemsep=3pt, topsep=4pt]
+      \item to trace the physics and recent advances of daytime radiative cooling while carefully weighing the climatic, architectural, and seasonal limits on its urban deployment
+      \item to prove that ancient Persian icehouses achieved higher daytime cooling efficiency than modern photonic multilayers and barium sulfate paints
+      \item to argue that static ultra-white coatings should replace mechanical air conditioning across all humid tropical and mid-latitude cities immediately
+      \item to demonstrate why thermochromic vanadium dioxide coatings have already eliminated winter heating penalties in older European and North American buildings
+      \item to explain why air pollution and visual glare make radiative cooling materials unsuitable for public schools and suburban warehouses
     \end{enumerate}
-    \item Based on the text, choose the piece of advice that the author would most likely give to urban climate planners.
-    \begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=1pt]
-      \item Install static ultra-white roofs everywhere regardless of local winter heating demand.
-      \item Ignore dust accumulation because solar reflectance above 85\% is already sufficient.
-      \item Pair engineered radiative coatings—ideally season-adaptive ones—with urban tree canopies while accounting for local humidity and maintenance.
-      \item Replace street trees with ultra-reflective pavements to maximize pedestrian comfort.
-      \item Avoid all photonic materials until electricity prices fall to zero.
+    \item Which conclusion about urban cooling policy is most strongly supported by the final three paragraphs of the passage?
+    \begin{enumerate}[label=\arabic*., leftmargin=2.0em, itemsep=3pt, topsep=4pt]
+      \item Maintenance expenses can be ignored once superhydrophobic topcoats are applied, because rain washes away diesel soot indefinitely without wear.
+      \item Prioritizing radiative coatings on heat-vulnerable public facilities and uninsulated low-income housing can deliver major health benefits alongside broader urban cooling measures.
+      \item Radiative cooling coatings are most effective when concentrated in wealthy tree-lined suburbs, where building insulation already minimizes winter heating losses.
+      \item Planting shade trees and improving cross-ventilation are largely redundant once cities adopt porous polymeric roofing films at scale.
+      \item Municipal governments should postpone all deployment of radiative coatings until electricity prices rise high enough to make power-substation upgrades unaffordable.
     \end{enumerate}
   \end{enumerate}
-  \item 以下の1から10の文の中から本文の内容に一致するものを\textbf{3つ}選び，番号で答えよ。
-  \begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=2pt]
-    \item Earth's atmosphere is largely transparent to infrared radiation between eight and thirteen micrometers.
-    \item Passive radiative cooling requires large amounts of grid electricity to pump heat into space.
-    \item Surface dust and pollutants can degrade the solar reflectance of radiative cooling coatings over time.
-    \item High atmospheric humidity enhances the efficiency of the infrared atmospheric window.
-    \item Ultra-white roofs can unintentionally raise winter heating needs if their optical properties remain fixed.
-    \item Thermochromic coatings are designed to stay permanently reflective regardless of temperature.
-    \item Urban tree canopies fail to capture stormwater or support local biodiversity.
-    \item Field trials showed radiative cooling roofs are always hotter than the surrounding air at midday.
-    \item Standard white paint reflecting 85\% of sunlight easily cools rooftops well below air temperature at noon.
-    \item Highly reflective pavements never bounce sunlight upward onto pedestrians walking at street level.
+
+  \item 本文の内容と一致するものを次の1から10の中から3つ選び，番号で答えよ。
+  \begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=4pt, topsep=6pt]
+    \item Conventional vapor-compression air conditioners cool indoor rooms while discharging waste heat outdoors, which can intensify urban heat islands and increase peak electricity demand.
+    \item In ancient Persian \textit{yakhchāl}, shallow water channels froze at night solely because desert air temperatures dropped well below zero degrees Celsius.
+    \item The ``atmospheric window'' refers to a mid-infrared wavelength band of roughly eight to thirteen micrometers through which heat radiated by room-temperature surfaces can escape into space under clear, dry skies.
+    \item Ordinary white house paint already reflects roughly ninety-eight percent of incoming sunlight, allowing coated roofs to remain cooler than surrounding midday air.
+    \item The 2014 multilayer photonic panel cooled itself below ambient air under direct sunlight only by consuming small amounts of electrical power to drive a silver cooling plate.
+    \item Porous polymeric radiative films scatter sunlight using microscopic air voids and avoid heavy mineral pigments that can crack or flake on flexible roofs.
+    \item High humidity and dense low-altitude cloud cover enhance radiative cooling performance by trapping solar radiation before it reaches rooftop coatings.
+    \item Vertical facades lining narrow downtown street canyons radiate heat to outer space more efficiently than flat suburban roofs because neighboring glass towers reflect mid-infrared waves upward.
+    \item Static super-cool roofs provide net annual energy savings in every mid-latitude city regardless of winter climate or building insulation quality.
+    \item A drop in solar reflectance from ninety-eight percent to ninety percent caused by urban soot or grime has negligible effect on sub-ambient daytime cooling.
   \end{enumerate}
 \end{enumerate}
 
+% 大問I 下書き用紙
 \isctdraftpage
 
-% =====================================================
-% 大問 II（約1,550語・10段落・注釈付き・本番同格の超長文）
-% =====================================================
-\noindent{\large\bfseries II}\quad 次の英文を読んで，以下の設問（\textbf{II-1} 〜 \textbf{II-6}）に答えよ。（70点）
+% ============================================================
+% 大問 II (70点・約1,550語)
+% ============================================================
+\probbox{II}{70点}
+
+\noindent 次の英文を読み，下の問い（II-1〜II-6）に答えよ。
+
+\vspace{6pt}
+
+For centuries, science had no single permanent home tongue. Medieval scholars across Europe corresponded in Latin; by the nineteenth century, a chemist or physicist who wished to stay abreast of leading discoveries had to read German and French alongside English. Only in the decades following the Second World War—driven by the expansion of American research funding, the relocation of European scientists, and the global reach of Anglo-American journals—did English consolidate its role as the undisputed \textit{lingua franca}$^{*1}$ of international research. Today, more than ninety percent of articles indexed in major global scientific databases are written in English, turning a single national language into the de facto operating system of modern inquiry.
+
+This dominance was reinforced not merely by geopolitics, but by the rise of quantitative research metrics in the second half of the twentieth century. When commercial citation databases and the Journal Impact Factor became standard instruments for university rankings, grant allocation, and faculty promotion worldwide, journals published in Japanese, Spanish, German, or Korean were largely excluded from core indexing tiers. National ministries and universities responded by awarding career incentives almost exclusively for papers placed in high-impact English journals. Over two generations, that feedback loop drained domestic scientific periodicals of their strongest manuscripts, even in applied fields such as regional seismology, clinical nursing, forestry, and coastal engineering, where local practitioners represent the primary audience.
+
+A shared working language has undeniable virtues. A seismologist in Chile, a virologist in Japan, and an oceanographer in Kenya can read one another's preprints within minutes of publication, replicate experiments without waiting years for human translators, and debate methods on common terminological ground. Yet the convenience of linguistic convergence comes at a steep, unevenly distributed price. Surveys of researchers worldwide show that non-native English speakers spend substantially more time reading papers, drafting manuscripts, and revising prose—and face higher rates of desk rejection$^{*2}$ or reviewer demands for ``language polishing'' even when their underlying experimental design is sound. The hidden ``linguistic tax'' compounds at every stage of an academic career: early-career scientists devote extra weeks to crafting polite rebuttal letters, hesitate to pose spontaneous questions during rapid-fire international conference sessions, and risk having genuinely original hypotheses misread as tentative or poorly reasoned purely on stylistic grounds.
+
+\engblank{A} Beyond personal career friction, monolingual indexing skews the global evidence base itself. Conservation biologists examining biodiversity databases have found that over one-third of all scientific reports on species preservation are published in languages other than English—especially Spanish, Portuguese, Chinese, Japanese, and French. When international meta-analyses and climate-adaptation panels search exclusively in English, local surveys of endangered amphibians, regional agricultural pests, or traditional flood-management practices vanish from view. Crucial empirical knowledge is not absent from the world; it is simply rendered invisible by the search filter.
+
+Similar blind spots emerge across public health, agriculture, and earth sciences whenever global synthesis teams treat English-indexed journals as synonymous with total human knowledge. During early outbreaks of regional infectious diseases—or in long-term monitoring of river-basin flooding, permafrost thaw, and local crop blights—the earliest field reports almost always appear in domestic bulletins written for local clinicians, agronomists, and civil engineers. When international advisory bodies overlook those records until an English summary surfaces months or years later, policy responses lag behind unfolding ecological or clinical realities. Even inside basic research, historians of science point out that key breakthroughs in areas ranging from traditional pharmacopeias to high-altitude ecology were delayed for decades not because the underlying observations were flawed, but because they circulated outside Anglophone bibliographic networks.
+
+In recent years, rapid advances in neural machine translation (NMT) and large language models have sparked hopes that artificial intelligence might finally dismantle this linguistic barrier. Unlike earlier rule-based or phrase-matching translators that routinely mangled technical syntax, modern transformer architectures$^{*3}$ weigh context across entire paragraphs, rendering complex scientific prose between major European and East Asian languages with startling fluency. \underLine{Non-native scientists increasingly rely on these tools not only to scan foreign literature rapidly, but also to draft clearer English manuscripts and navigate peer-review correspondence that once required expensive commercial editing services.}$_{(1)}$
+
+Yet fluency is not the same thing as epistemic$^{*4}$ neutrality, and closer scrutiny reveals subtle distortions beneath the polished surface. \engblank{B} Because neural translators are trained overwhelmingly on high-frequency English academic templates, they tend to smooth away rhetorical nuance, cautious hedging, and culturally distinctive ways of framing uncertainty. A tentative Japanese or German qualification about experimental limitations can be quietly converted into an assertive English claim, while idiomatic field descriptions in ecology or clinical medicine are flattened into generic textbook vocabulary.
+
+\underLine{Even more troubling is the way statistical plausibility can masquerade as factual precision, tempting hurried readers to trust a seamlessly worded translation whose subtle inversion of a negation or dosage unit would have stood out immediately in a clumsy literal rendering.}$_{(2)}$ In high-stakes domains such as pharmacology, structural engineering, or environmental toxicology, a single mistranslated quantifier or unit prefix—undetected precisely because the surrounding grammar reads effortlessly—carries far greater risk than an obviously awkward sentence that alerts the reader to check the original source.
+
+Recent empirical audits of machine-translated biomedical and environmental abstracts illustrate how misleading conventional quality benchmarks can be. Standard automated metrics—which measure surface overlap against reference human translations—often award modern neural systems near-human scores on Japanese-to-English or Chinese-to-English scientific text. Yet when domain specialists inspect those same outputs line by line, they continue to catch consequential errors: statistical associations silently upgraded into causal verbs, vernacular plant or fish names mapped onto unrelated species, and nested methodological caveats compressed until an exploratory pilot study reads like a definitive clinical guideline. Because these errors remain statistically rare per thousand words, casual users quickly develop automation complacency, skimming translated summaries with less skepticism than they would apply to an unfamiliar original manuscript.
+
+Equally uneven is the linguistic map on which neural translation performs well. \engblank{C} While English paired with Chinese, Spanish, French, or Japanese benefits from billions of aligned web pages, diplomatic records, and bilingual corpora$^{*5}$, thousands of regional and indigenous languages—many spoken in biodiversity hotspots across Southeast Asia, the Amazon, and sub-Saharan Africa—remain ``low-resource'' tongues with sparse digital training data. When an AI model translates local botanical classifications, soil taxonomies, or seasonal weather indicators from such languages into English, it often forces rich, place-specific categories into crude Western equivalents or fabricates plausible-sounding substitutes out of statistical thin air.
+
+Ironically, making it ever easier to convert every paper into standard English may accelerate the very homogenization it was meant to counteract. \underLine{もし研究者たちが評価や引用数を優先して自国語での専門用語の更新や議論を手放してしまえば，科学の成果を地域の市民や現場の専門家に伝える回路そのものが細っていくおそれがある。}$_{(3)}$ In medicine, public health, disaster preparedness, and agricultural extension, scientific findings take effect only when translated back into the lived language of nurses, municipal engineers, farmers, and policymakers. When advanced technical discourse exists solely in English, national languages gradually lose the living vocabulary needed to debate emerging technologies—from gene editing to artificial intelligence—within democratic societies.
+
+That erosion begins quietly inside university classrooms and graduate seminars. When doctoral students read exclusively in English, present lab meetings in English, and publish every thesis chapter in English, they often find themselves struggling to explain their own research cleanly in their mother tongue—not out of intellectual weakness, but because standard domestic terms for newly coined concepts were never settled or circulated. Over time, a linguistic split opens between a globally connected academic elite and the broader public whose taxes fund that research. Journalists covering breakthroughs in energy storage, clinical trials, or climate modeling are left translating opaque jargon under tight deadlines, widening the space for public misunderstanding and eroding civic trust in scientific institutions.
+
+\engblank{D} Several major journals and preprint servers have begun experimenting with structured multilingual abstracts, dual-language publication tracks, and human-verified AI translations that preserve original-language versions as citable primary records rather than second-class afterthoughts. Research funders in parts of Latin America and Europe are likewise revising evaluation metrics so that high-impact regional studies published in local languages count fairly alongside English-language journal articles, while international synthesis projects increasingly assemble multilingual teams rather than relying on automated keyword sweeps alone.
+
+At the technical frontier, computational linguists and domain researchers are also collaborating to build open, field-specific terminology banks and parallel scientific corpora in underrepresented languages. Rather than treating machine translation as a black-box consumer service, specialized scientific translation workflows pair neural models with curated glossaries of chemical nomenclature, anatomical terms, and local ecological classifications, flagging low-confidence segments visually so human reviewers know exactly where to inspect the source text. When coupled with community-led governance over indigenous knowledge—ensuring that digitizing local ecological vocabularies benefits local custodians rather than merely feeding commercial training sets—such hybrid architectures turn AI from an engine of erasure into an instrument of scholarly reciprocity.
+
+Such initiatives point toward a more mature division of labor between human scholarship and machine assistance. Neural translation excels as a rapid discovery bridge—helping scientists locate relevant non-English studies, grasp core experimental methods, and draft initial cross-border communications—provided domain specialists remain in the loop to verify technical precision and preserve conceptual subtlety. \engblank{E} \underLine{The real measure of an AI-assisted scientific commons will not be how effortlessly it funnels the world's diverse knowledge into a single dominant tongue, but whether it enables researchers everywhere to participate globally without severing the linguistic roots through which science serves their own communities.}$_{(4)}$
+
 \vspace{8pt}
-
-Over the past half-century, English has consolidated its role as the undisputed \emph{lingua franca}*1 of international science. More than ninety percent of peer-reviewed papers indexed in major natural-science databases are now published in English, a degree of linguistic convergence unprecedented since Latin united European scholars during the Renaissance. The practical benefits of a shared scientific tongue are undeniable: a physicist in Tokyo, a geneticist in São Paulo, and a hydrologist in Nairobi can read one another's experimental protocols within minutes of publication, collaborate across time zones without hiring human interpreters, and assemble global datasets that would have been unthinkable in a fragmented multilingual era.
-
-Yet this linguistic efficiency conceals a steep and unevenly distributed tax on the global research community. Scholars whose first language is not English—who constitute the vast majority of scientists worldwide—must invest disproportionate hours throughout their careers merely to participate on equal terms. Recent surveys across ecology, computer science, and medicine indicate that non-native English researchers spend significantly more time reading background literature, drafting manuscripts, preparing conference slides, and revising prose after peer review. Papers written by non-native authors are also more likely to receive desk rejections or harsh stylistic criticism from referees who unconsciously conflate non-idiomatic phrasing with flawed scientific reasoning. To clear these hurdles, laboratories in non-Anglophone*2 countries routinely divert scarce research funds toward commercial editing agencies—a burden their native-speaking peers rarely face. \fbox{\quad A \quad}
-
-In the past few years, however, the rapid maturation of neural machine translation and large language models has dramatically lowered this linguistic barrier. Earlier rule-based and phrase-based translation tools often mangled technical syntax, producing awkward literal renderings that amused readers rather than assisting authors. Modern transformer-based architectures, trained on vast collections of multilingual academic prose, can now translate a nuanced manuscript from Japanese, Spanish, Chinese, or Arabic into fluent, publication-ready English in seconds. Researchers can also ask these systems to check grammatical consistency, clarify ambiguous transitions, or adapt tone for specific journals. \underLine{\textsf{(1)} For early-career scientists working at institutions with modest budgets, automated language tools have begun to level a playing field that was once tilted sharply by geography and wealth.} International collaborations that previously stalled over subtle misunderstandings in email exchanges or grant proposals now move forward with unprecedented ease.
-
-Yet linguists, philosophers of science, and editors warn that effortless automated translation is far from an unmixed blessing. A language is never merely a transparent container into which pre-formed ideas are poured; it shapes how problems are framed, how analogies are drawn, and how uncertainty is expressed. Because contemporary neural models are trained overwhelmingly on existing English-language corpora—and optimized through user feedback to produce smooth, statistically probable sentences—they exhibit a strong homogenizing*3 bias. When asked to polish or translate a draft, these systems routinely smooth away unconventional metaphors, flatten distinctive regional ways of structuring an argument, and nudge diverse manuscripts toward standardized rhetorical templates. \fbox{\quad B \quad}
-
-A subtler distortion occurs at the level of scientific vocabulary itself. Throughout history, major conceptual breakthroughs have drawn inspiration from terms embedded in specific cultural and natural environments. When emerging disciplines coin virtually all new terminology exclusively in English—and rely on automated tools to generate hasty equivalents in other languages—local scientific vocabularies begin to atrophy*4. University instructors in non-English-speaking countries increasingly report that advanced textbooks and seminar discussions lack precise native-language terms for cutting-edge concepts in artificial intelligence, molecular biology, or climate modeling. Over time, students struggle to explain their own research clearly to parents, policymakers, or local engineers in their mother tongue, widening a cultural gulf between elite academic institutions and the societies that fund them. \fbox{\quad C \quad}
-
-This erosion of multilingual capacity carries tangible real-world consequences well beyond the walls of university departments. In applied disciplines such as conservation biology, agricultural science, public health, and disaster risk reduction, some of the most valuable empirical observations are gathered not by international teams in English, but by local field biologists, clinicians, and municipal engineers documenting regional ecosystems, endemic*5 diseases, and historical flood patterns in local languages. A landmark meta-analysis in biodiversity conservation revealed that more than a third of all scientific papers evaluating threatened species were published in languages other than English—primarily Spanish, Portuguese, Chinese, French, and Japanese—and that global synthesis reports routinely overlooked them. \underLine{\textsf{(2)} If global policy assessments ignore studies published outside English while local communities struggle to read English-only reports, a dangerous gap opens between scientific knowledge and real-world action.}
-
-Compounding the problem is the issue of accuracy and accountability in automated scientific translation. Unlike casual travel phrases, technical writing hinges on precise qualifiers—distinguishing "correlation" from "causation," "statistically significant" from "clinically meaningful," or "cannot be ruled out" from "is highly likely." Neural language models occasionally hallucinate*6 subtle shifts in certainty or silently alter units, species names, or experimental conditions while generating deceptively polished prose. When an author lacks strong fluency in the target language, verifying whether a machine-translated sentence preserves the exact logical force of the original claim becomes notoriously difficult. Without careful editorial safeguards, overreliance on black-box translation risks injecting quiet distortions into the permanent scientific record. \fbox{\quad D \quad}
-
-Fortunately, the same artificial intelligence technologies that threaten to accelerate monolingual conformity could instead be harnessed to build a genuinely multilingual scientific ecosystem. Rather than treating English as a one-way funnel into which all global knowledge must be poured, scholarly publishers and preprint servers are beginning to experiment with bidirectional translation workflows. Under such models, researchers write in whichever language allows them to think most deeply and rigorously; journals then publish parallel abstracts—or even full interactive editions—in multiple major languages, paired with community-verified glossaries of technical terms. Crucially, human domain experts fluent in both the subject matter and the relevant languages remain in the loop to audit precision, ensuring that nuanced reasoning is never sacrificed for surface fluency.
-
-Implementing this vision also requires rethinking academic incentives and institutional habits. As long as university promotion committees, funding agencies, and global university rankings reward publications exclusively in high-impact English journals, scholars will naturally hesitate to publish in regional languages—even when local audiences need their findings most. Recognizing high-quality multilingual outputs, funding open-access translation infrastructure for public-interest research, and training peer reviewers to distinguish genuine methodological flaws from harmless stylistic variation would go a long way toward building a fairer and epistemically*7 richer scientific enterprise.
-
-Science has always thrived on diversity of perspective: different training traditions, geographic contexts, and linguistic frameworks often notice patterns that a single dominant viewpoint overlooks. Embracing a common working language helped knit humanity's researchers into a single global conversation, and AI translation promises to widen that conversation dramatically. Yet true inclusivity does not mean forcing every mind to speak in one borrowed voice. \fbox{\quad E \quad} \underLine{\textsf{(3)} 機械翻訳を単なる英語化のための道具としてではなく、多様な言語の間で知見を双方向に共有する架け橋として活用すべきである。}
-
-\vspace{4pt}
-\noindent{\footnotesize （注）*1 lingua franca：共通語　*2 non-Anglophone：非英語圏の　*3 homogenizing：均質化する　*4 atrophy：萎縮する　*5 endemic：地域固有の　*6 hallucinate：事実と異なる内容を捏造する　*7 epistemically：認識論的に}
+\noindent{\small\textbf{注}}
+\begin{itemize}[leftmargin=2.4em, itemsep=1pt, topsep=2pt]
+  \item[$^{*1}$] \textit{lingua franca}：リンガ・フランカ（異なる母語話者間の共通語）
+  \item[$^{*2}$] desk rejection：査読に回される前の編集段階での不採択
+  \item[$^{*3}$] transformer architecture：トランスフォーマー構造（文脈全体の関連性を並列処理する深層学習モデル）
+  \item[$^{*4}$] epistemic：認識論的な（知識の枠組みや捉え方に関わる）
+  \item[$^{*5}$] bilingual corpus（複数形 corpora）：対訳コーパス（翻訳学習用の大規模な二言語対照テキスト群）
+\end{itemize}
 
 \newpage
-\begin{enumerate}[label=\textbf{II-\arabic*}, leftmargin=2.8em, itemsep=6pt]
-  \item 筆者が第4段落で指摘する「ニューラル翻訳が学術表現に与える悪影響」を，\textbf{35字以内の日本語}で説明せよ。
-  \item 下線部 (1) を日本語に訳せ。
-  \item 下線部 (2) を日本語に訳せ。
-  \item 下線部 (3) を英語に訳せ。
-  \item \fbox{\;A\;} から \fbox{\;E\;} のそれぞれに入れるのにもっとも適切な文を選び，1から5の番号で答えよ。ただし，同じ選択肢を2度使うことはない。
-  \begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=2pt]
-    \item Fluent output, in short, is no substitute for scientific accuracy.
-    \item As a result, diverse styles of scientific reasoning risk being compressed into a single uniform voice.
-    \item Science becomes harder to trust when it can no longer speak the language of its own citizens.
-    \item The shared global language, in practice, comes with a distinctly asymmetric price tag.
-    \item The real promise of technology lies in connecting languages rather than erasing them.
+\begin{enumerate}[label=\textbf{II-\arabic*.}, leftmargin=2.8em, itemsep=14pt, topsep=4pt]
+  \item 下線部(1)について，非英語母語の研究者たちは現代の翻訳ツールをどのような目的で活用しているか。50字以内の日本語で説明せよ。（句読点も文字数に含める。）
+  \item 下線部(2)を日本語に訳せ。
+  \item 下線部(3)を英語に訳せ。
+  \item 下線部(4)を日本語に訳せ。
+  \item \engblank{A} から \engblank{E} のそれぞれに入れるのにもっとも適切な文を選び，1から5の番号で答えよ。ただし，同じ選択肢を2度使うことはない。
+  \begin{enumerate}[label=\arabic*., leftmargin=2.0em, itemsep=4pt, topsep=6pt]
+    \item Yet the deeper cost of an English-only ecosystem extends well beyond individual careers.
+    \item Technology, in short, widens the doorway to collaboration, but institutional choices determine whether traffic flows in both directions.
+    \item The algorithms mirror the inequalities of the digital archive from which they learn.
+    \item Encouragingly, some parts of the publishing world are beginning to rethink that one-way street.
+    \item What looks like stylistic polish can silently rewrite the epistemic tone of a study.
   \end{enumerate}
-  \item 以下の1から8の文の中から本文の内容に一致するものを\textbf{2つ}選び，番号で答えよ。
-  \begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=2pt]
-    \item Less than half of indexed natural-science papers today are published in English.
-    \item Automated language tools can help early-career researchers at less wealthy institutions compete more fairly.
-    \item Ignoring non-English regional studies can hinder effective action in fields like conservation and disaster prevention.
-    \item The author insists that human experts are no longer needed to verify technical translations.
-    \item Machine translation has eliminated all differences between academic English and local ecological terms.
-    \item Native English-speaking scientists spend more research funds on commercial editing agencies than non-native speakers do.
-    \item Current university ranking systems already reward regional-language papers equally with high-impact English journals.
-    \item Earlier rule-based translation systems already produced flawless, publication-ready academic English decades ago.
+
+  \item 本文の内容と一致するものを次の1から8の中から2つ選び，番号で答えよ。
+  \begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=4pt, topsep=6pt]
+    \item English has served as the sole international language of European science since the Middle Ages, replacing Latin directly before German or French gained academic prominence.
+    \item Because international meta-analyses often search only English-language databases, substantial empirical conservation research published in other languages can go overlooked.
+    \item Modern neural machine translation completely eliminates the risk of misreading negations or dosage units in pharmacology because its fluent syntax preserves exact technical meaning.
+    \item Non-native English scientists face higher revision workloads and language-related rejection barriers even when their experimental methodology is rigorous.
+    \item Neural translation models perform most accurately on indigenous languages in biodiversity hotspots because ecological classifications are naturally standardized across cultures.
+    \item Expanding the ease of translating papers into English automatically strengthens technical vocabulary in regional languages for local public-health and policy debates.
+    \item The author opposes using neural machine translation for initial literature discovery, arguing that scientists should rely exclusively on human translators at every stage.
+    \item Current reforms in Latin America and Europe aim to remove all English-language journals from research evaluation metrics in favor of exclusively regional publishing.
   \end{enumerate}
 \end{enumerate}
 
+% 大問II 下書き用紙（最終ページ）
 \isctdraftpagelast
+
 \end{document}

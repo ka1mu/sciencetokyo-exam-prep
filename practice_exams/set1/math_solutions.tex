@@ -4,57 +4,171 @@
 
 \begin{document}
 \begin{center}
-  {\large\bfseries 東京科学大学（理工学系）対策予想問題　解答・解説}\\[3pt]
+  {\large\bfseries 東京科学大学（理工学系）第1回対策予想問題　解答・解説}\\[3pt]
   {\normalsize 数\hspace{2em}学（300点満点）}
 \end{center}
 \vspace{3pt}\hrule\vspace{8pt}
 
 \probbox{1}{60点}
-\noindent\textbf{(1)} $p \mid (n^2 + n + 1)$ より $n^2 + n + 1 \equiv 0 \pmod{p}$。$n$ は $p$ の倍数ではなく，$n^3 - 1 = (n-1)(n^2+n+1) \equiv 0 \pmod{p}$，すなわち $n^3 \equiv 1 \pmod{p}$。もし $n \equiv 1 \pmod{p}$ なら $n^2+n+1 \equiv 3 \equiv 0 \pmod{p}$ となり $p \neq 3$ に反するため $n \not\equiv 1 \pmod{p}$。また $n^2 \equiv -n-1 \not\equiv 1 \pmod{p}$（もし $n^2 \equiv 1$ なら $n^3 \equiv n \equiv 1$ で矛盾）。したがって $n^k \equiv 1 \pmod{p}$ を満たす最小の正の整数は $k = 3$ である。フェルマーの小定理より $n^{p-1} \equiv 1 \pmod{p}$ なので，$p - 1 = 3q + r\ (0 \le r < 3)$ とおくと $n^r \equiv 1 \pmod{p}$ となり $r = 0$，ゆえに $p \equiv 1 \pmod{3}$。
+\noindent\textbf{(1)}
+$p = 2$ のとき，$x,\ y$ の少なくとも一方が奇数ならば $x^2 - xy + y^2$ は奇数（偶奇の全 $3$ 通りの組合せで確認）となるため，対偶より $x^2 - xy + y^2$ が偶数ならば $x,\ y$ はともに偶数である。
 
-\noindent\textbf{(2)} $n = 3k, 3k+1, 3k+2$ で $n^2 + n + 1 \pmod{9}$ を調べると，$n \equiv 1 \pmod{3}$ のときのみ $3$ の倍数となる。そこで $n = 3k + 1$ とおくと $f(n) = (3k+1)^2 + (3k+1) + 1 = 9k^2 + 9k + 3 \equiv 3 \pmod{9}$。よって $9$ の倍数とはならない。
+次に $p \ge 5$ とし，$p = 3k + 2$（$k$ は正の整数）とおく。背理法で $x,\ y$ の少なくとも一方が $p$ の倍数でないと仮定する。$x^2 - xy + y^2 \equiv 0 \pmod{p}$ より，もし $p \mid y$ ならば $p \mid x^2$ すなわち $p \mid x$ となって仮定に反するから，$p \nmid x$ かつ $p \nmid y$ である。
+また $x^3 + y^3 = (x + y)(x^2 - xy + y^2) \equiv 0 \pmod{p}$ より $x^3 \equiv (-y)^3 \pmod{p}$。フェルマーの小定理と $p - 1 = 3k + 1$ より
+\[
+  1 \equiv x^{p-1} = x\cdot (x^3)^k \pmod{p},\qquad 1 \equiv (-y)^{p-1} = (-y)\cdot \bigl((-y)^3\bigr)^k \equiv (-y)\cdot (x^3)^k \pmod{p}
+\]
+ゆえに $(x + y)(x^3)^k \equiv 0 \pmod{p}$。$p \nmid x$ より $x \equiv -y \pmod{p}$。これを $x^2 - xy + y^2 \equiv 0 \pmod{p}$ に代入すると $3y^2 \equiv 0 \pmod{p}$ となるが，$p \ge 5$ より $p \mid y$ となり矛盾。したがって $x,\ y$ はともに $p$ の倍数である。
 
-\noindent\textbf{(3)} $d = x - y$ とおくと $x^2 + xy + y^2 = d^2 + 3xy > 0$ より $d > 0$。与式は $d(d^2 + 3xy) = 3d^2 + 14 \iff d(d^2 - 3d + 3xy) = 14$。ゆえに $d \in \{1, 2, 7, 14\}$ かつ $xy = \dfrac{14 - d^3 + 3d^2}{3d}$ が整数。
-\begin{itemize}[leftmargin=1.8em, itemsep=1pt]
-  \item $d=1$：$xy = 16/3$（不適），$d=7$：$xy = -182/21$（不適）
-  \item $d=2$：$xy = 3$。$x-y=2,\ xy=3 \implies \mathbf{(x, y) = (3, 1),\ (-1, -3)}$。
-  \item $d=14$：$xy = -51$。$y^2 + 14y + 51 = 0$ は判別式 $196 - 204 < 0$ より実数解なし。
-\end{itemize}
+\noindent\textbf{(2)}
+与式は $(x + y)(x^2 - xy + y^2) = 2^a \cdot 5^b$ であり，素因数 $2,\ 5$ はいずれも $3$ で割った余りが $2$ である。$x,\ y$ は正の整数ゆえ $x^2 - xy + y^2 = (x-y)^2 + xy \ge 1$。
+$x^2 - xy + y^2 > 1$ のとき，$x^2 - xy + y^2$ は $2$ または $5$ で割り切れるので，(1)よりその素数 $p \in \{2, 5\}$ が $x,\ y$ の両方を割り切る。$x = px_1,\ y = py_1$ とおくと $x_1^3 + y_1^3 = 2^{a'}\cdot 5^{b'}$（指数が $3$ 減る）となり，この操作を繰り返すと最終的に正の整数 $x_0,\ y_0$ で
+\[
+  x_0^2 - x_0 y_0 + y_0^2 = 1
+\]
+を満たす状態に至る（このとき $x = 2^k 5^\ell x_0,\ y = 2^k 5^\ell y_0$，ただし $k,\ \ell$ は $0$ 以上の整数）。
+$(x_0 - y_0)^2 + x_0 y_0 = 1$ と $x_0,\ y_0 \ge 1$ より $x_0 = y_0 = 1$ に限る。このとき $x_0^3 + y_0^3 = 2 = 2^1 \cdot 5^0$。
+逆に $(x, y, a, b) = (2^k 5^\ell,\ 2^k 5^\ell,\ 3k + 1,\ 3\ell)$ は与式を満たす。よって求める組は
+\[
+  \mathbf{(x,\ y,\ a,\ b) = (2^k 5^\ell,\ 2^k 5^\ell,\ 3k + 1,\ 3\ell)}\quad（k,\ \ell \text{ は } 0 \text{ 以上の整数}）
+\]
 
 \vspace{6pt}
 \probbox{2}{60点}
-\noindent\textbf{(1)} 底面 $\triangle\mathrm{OAB}$ の面積は $\frac{1}{2}$，高さは $z$ より $\mathbf{V = \dfrac{z}{6}}$。$z \le 1$ より最大値は $\mathbf{\dfrac{1}{6}}$（$\mathrm{P}(0,0,1)$）。
+\noindent\textbf{(1)}
+平面 $x + z = 1$ 上の点 $(x, y, 1-x)$ が $K_0$ に属する条件は $x^2 + y^2 \le 1$ かつ $y^2 + (1-x)^2 \le 1$。$|y| \le 1$ を固定し $r = \sqrt{1 - y^2}$ とおくと，これは
+\[
+  1 - r \le x \le r
+\]
+と同値である。この範囲が空でない条件は $1 - r \le r \iff r \ge \dfrac{1}{2} \iff |y| \le \dfrac{\sqrt{3}}{2}$。
+このとき点 $(x, y, 1-x)$ が描く線分の長さは，$x$ の幅 $2r - 1$ に傾き補正 $\sqrt{1^2 + (-1)^2} = \sqrt{2}$ を掛けて $\sqrt{2}(2r - 1)$。平面 $x + z = 1$ は $y$ 軸に平行ゆえ，求める断面積 $A$ は
+\[
+  A = \int_{-\sqrt{3}/2}^{\sqrt{3}/2} \sqrt{2}\left(2\sqrt{1 - y^2} - 1\right) dy = 2\sqrt{2}\left[2\int_0^{\sqrt{3}/2}\sqrt{1-y^2}\,dy - \frac{\sqrt{3}}{2}\right]
+\]
+$y = \sin\theta$（$0 \le \theta \le \frac{\pi}{3}$）と置換すると $\displaystyle\int_0^{\sqrt{3}/2}\sqrt{1-y^2}\,dy = \frac{1}{2}\left[\theta + \frac{\sin 2\theta}{2}\right]_0^{\pi/3} = \frac{\pi}{6} + \frac{\sqrt{3}}{8}$。ゆえに
+\[
+  A = 2\sqrt{2}\left(\frac{\pi}{3} + \frac{\sqrt{3}}{4} - \frac{\sqrt{3}}{2}\right) = \mathbf{\frac{\sqrt{2}\,(4\pi - 3\sqrt{3})}{6}}
+\]
 
-\noindent\textbf{(2)} $x^2+y^2+z^2=1$ より $\mathrm{PA}^2 + \mathrm{PB}^2 = 4 - 2(x+y) = 3 \iff x + y = \dfrac{1}{2}$。原点から平面 $x+y=\frac{1}{2}$ までの距離は $\dfrac{1}{2\sqrt{2}}$ なので交円の半径は $r = \sqrt{1 - \frac{1}{8}} = \dfrac{\sqrt{14}}{4}$。$z > 0$ の部分は半円ゆえ長さは $\mathbf{\dfrac{\sqrt{14}}{4}\pi}$。
-
-\noindent\textbf{(3)} $z$ の最大値は交円の最上点 $x = y = \dfrac{1}{4}$ のとき $z = r = \dfrac{\sqrt{14}}{4}$。よって $\mathbf{V_{\max} = \dfrac{\sqrt{14}}{24}}$，$\mathbf{\mathrm{P}\left(\dfrac{1}{4},\ \dfrac{1}{4},\ \dfrac{\sqrt{14}}{4}\right)}$。
+\noindent\textbf{(2)}
+立体 $K$ を平面 $y = t\ (-1 \le t \le 1)$ で切った断面積を $S(t)$ とし，$r = \sqrt{1 - t^2}$ とおく。断面は $xz$ 平面上で正方形 $[-r, r] \times [-r, r]$ のうち $x + z \le 1$ を満たす領域である。
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item $\dfrac{\sqrt{3}}{2} \le |t| \le 1$（$r \le \dfrac{1}{2}$）のとき：正方形全体で $x + z \le 2r \le 1$ ゆえ $S(t) = 4r^2 = 4(1 - t^2)$。
+  \item $|t| < \dfrac{\sqrt{3}}{2}$（$r > \dfrac{1}{2}$）のとき：右上角の直角二等辺三角形（等辺長 $2r - 1$）が切り落とされるので
+  \[
+    S(t) = 4r^2 - \frac{1}{2}(2r - 1)^2 = 4(1 - t^2) - \frac{1}{2}\left(4(1 - t^2) - 4\sqrt{1 - t^2} + 1\right)
+  \]
+\end{itemize}
+したがって，$K_0$ の体積 $V_0 = 2\displaystyle\int_0^1 4(1-t^2)\,dt = \dfrac{16}{3}$ から切り落とし部分の体積を引いて
+\[
+  V = \frac{16}{3} - 2\int_0^{\sqrt{3}/2} \left(2(1-t^2) - 2\sqrt{1-t^2} + \frac{1}{2}\right) dt
+\]
+$\displaystyle\int_0^{\sqrt{3}/2} (5/2 - 2t^2)\,dt = \frac{5\sqrt{3}}{4} - \frac{2}{3}\cdot\frac{3\sqrt{3}}{8} = \sqrt{3}$，$\displaystyle\int_0^{\sqrt{3}/2} 2\sqrt{1-t^2}\,dt = \frac{\pi}{3} + \frac{\sqrt{3}}{4}$ より
+\[
+  V = \frac{16}{3} - 2\left(\sqrt{3} - \frac{\pi}{3} - \frac{\sqrt{3}}{4}\right) = \mathbf{\frac{16}{3} + \frac{2\pi}{3} - \frac{3\sqrt{3}}{2}}
+\]
 
 \vspace{6pt}
 \probbox{3}{60点}
-\noindent\textbf{(1)} $\overrightarrow{\mathrm{OP}} = e^{-t}(\cos t, \sin t)$，$\vec{v}(t) = e^{-t}(-\cos t - \sin t, \cos t - \sin t)$。$|\overrightarrow{\mathrm{OP}}| = e^{-t}$，$|\vec{v}| = \sqrt{2}e^{-t}$，内積 $\overrightarrow{\mathrm{OP}}\cdot\vec{v} = -e^{-2t}$ より $\cos\alpha = -\dfrac{1}{\sqrt{2}}$。ゆえに $\mathbf{\alpha = \dfrac{3\pi}{4}}$（一定）。
+\noindent\textbf{(1)}
+$f(x) = \dfrac{e^x + e^{-x}}{2}$ とおくと $f'(x) = \dfrac{e^x - e^{-x}}{2}$。接点 $(\alpha, f(\alpha))$ における接線が原点を通る条件は
+\[
+  a = f'(\alpha) = \frac{e^\alpha - e^{-\alpha}}{2},\qquad \alpha f'(\alpha) = f(\alpha) \iff \alpha(e^\alpha - e^{-\alpha}) = e^\alpha + e^{-\alpha}
+\]
+$g(x) = x(e^x - e^{-x}) - (e^x + e^{-x})$（$x \ge 0$）とおくと $g'(x) = x(e^x + e^{-x}) > 0$（$x > 0$）より $g(x)$ は $[0,\infty)$ で狭義単調増加。$g(0) = -2 < 0$，かつ $x = 1$ で $g(1) = -2e^{-1} < 0$。一方 $e^x \ge 1 + x + \dfrac{x^2}{2} + \dfrac{x^3}{6}$（$x \ge 0$，$h(x)=e^x-(1+x+\frac{x^2}{2}+\frac{x^3}{6})$ の $h^{(3)}(x)=e^x-1\ge 0$ から順次積分して示せる）に $x = 1$ を代入すると $e \ge \dfrac{8}{3}$。
+よって $e^5 \ge \left(\dfrac{8}{3}\right)^5 = \dfrac{32768}{243} > 81 = 9^2$，すなわち $e^{5/2} > 9$。ゆえに
+\[
+  g\!\left(\frac{5}{4}\right) = \frac{1}{4}e^{5/4} - \frac{9}{4}e^{-5/4} = \frac{e^{-5/4}}{4}\left(e^{5/2} - 9\right) > 0
+\]
+中間値の定理と単調性より，$g(\alpha) = 0$ を満たす $\alpha > 0$ はただ $1$ つ存在し，$1 < \alpha < \dfrac{5}{4}$。また $a = f'(\alpha) > 0$ もただ $1$ つ定まる。
+さらに $f(\alpha)^2 - f'(\alpha)^2 = \left(\dfrac{e^\alpha + e^{-\alpha}}{2}\right)^2 - \left(\dfrac{e^\alpha - e^{-\alpha}}{2}\right)^2 = 1$ に $f(\alpha) = \alpha a,\ f'(\alpha) = a$ を代入して $(\alpha^2 - 1)a^2 = 1$。$a > 0,\ \alpha > 1$ より $a = \dfrac{1}{\sqrt{\alpha^2 - 1}}$。
 
-\noindent\textbf{(2)} $L(T) = \displaystyle\int_0^T \sqrt{2}e^{-t}\,dt = \mathbf{\sqrt{2}(1 - e^{-T})}$，$\mathbf{\lim_{T\to\infty} L(T) = \sqrt{2}}$。
-
-\noindent\textbf{(3)} 極座標 $r(t) = e^{-t}$ より $S_k = \dfrac{1}{2}\displaystyle\int_{2(k-1)\pi}^{2k\pi} e^{-2t}\,dt = \mathbf{\dfrac{1}{4}e^{-4(k-1)\pi}(1 - e^{-4\pi})}$。無限和は $\mathbf{\displaystyle\sum_{k=1}^\infty S_k = \dfrac{1}{4}}$。
+\noindent\textbf{(2)}
+$f(\alpha) = \alpha a,\ f'(\alpha) = a$ と $a^2 = \dfrac{1}{\alpha^2 - 1}$ を用いて計算する：
+\[
+  S = \int_0^\alpha \left(\frac{e^x + e^{-x}}{2} - ax\right) dx = \frac{e^\alpha - e^{-\alpha}}{2} - \frac{1}{2}a\alpha^2 = a\left(1 - \frac{\alpha^2}{2}\right) = \mathbf{\frac{2 - \alpha^2}{2\sqrt{\alpha^2 - 1}}}
+\]
+\[
+  V = \pi\int_0^\alpha \left(\frac{e^{2x} + 2 + e^{-2x}}{4} - a^2 x^2\right) dx = \pi\left(\frac{e^{2\alpha} - e^{-2\alpha}}{8} + \frac{\alpha}{2} - \frac{1}{3}a^2\alpha^3\right)
+\]
+ここで $\dfrac{e^{2\alpha} - e^{-2\alpha}}{8} = \dfrac{1}{2}f(\alpha)f'(\alpha) = \dfrac{1}{2}\alpha a^2$ ゆえ
+\[
+  V = \pi\left(\frac{\alpha}{2} + \frac{\alpha}{2}a^2 - \frac{\alpha^3}{3}a^2\right) = \frac{\pi\alpha}{6}\left(3 + \frac{3 - 2\alpha^2}{\alpha^2 - 1}\right) = \mathbf{\frac{\pi \alpha^3}{6(\alpha^2 - 1)}}
+\]
+したがって $\dfrac{V}{\pi S} = \dfrac{\alpha^3}{3(2 - \alpha^2)\sqrt{\alpha^2 - 1}}$。$t = \alpha^2 \in (1, 2)$ とおき $F(t) = \left(\dfrac{V}{\pi S}\right)^2 = \dfrac{t^3}{9(2 - t)^2(t - 1)}$ とすると
+\[
+  F'(t) = \frac{t^2\bigl(3(2-t)(t-1) - t(-2(t-1)+(2-t))\bigr)}{9(2-t)^3(t-1)^2} = \frac{t^2(5t - 6)}{9(2-t)^3(t-1)^2}
+\]
+よって $F(t)$ は $t = \dfrac{6}{5}$ で最小値 $F\!\left(\dfrac{6}{5}\right) = \dfrac{216/125}{9\cdot(16/25)\cdot(1/5)} = \dfrac{3}{2}$ をとる。また $e^{-x} \ge 1 - x + \dfrac{x^2}{2} - \dfrac{x^3}{6}$（$x \ge 0$，同様に $3$ 階微分から証明可）に $x = 1$ を代入すると $e^{-1} \ge \dfrac{1}{3}$ すなわち $e \le 3$。$\alpha_0 = \sqrt{6/5}$ とおくと $1.2 < 1.21 = 1.1^2$ より $\alpha_0 < 1.1 < \dfrac{5}{4}$ ゆえ $2\alpha_0 < \dfrac{5}{2}$。したがって $e^{2\alpha_0} < 3^{5/2} = 9\sqrt{3} < 18$，一方で $\dfrac{\alpha_0 + 1}{\alpha_0 - 1} = 1 + \dfrac{2}{\alpha_0 - 1} > 1 + \dfrac{2}{0.1} = 21 > 18 > e^{2\alpha_0}$ なので $g(\alpha_0) < 0$。よって $\alpha > \sqrt{6/5}$ であり等号は成立せず，$\dfrac{V}{\pi S} > \sqrt{\dfrac{3}{2}} = \dfrac{\sqrt{6}}{2}$。
 
 \vspace{6pt}
 \probbox{4}{60点}
-\noindent\textbf{(1)} $|w|^2 = \dfrac{|z-i|^2}{|z+i|^2} = \dfrac{x^2 + (y-1)^2}{x^2 + (y+1)^2}$（$z = x+iy$）。$z$ が実軸上（$y=0$）のとき $|w| = 1$（ただし $w \neq 1$ なので\textbf{点 $1$ を除く単位円周}）。また $|w| < 1 \iff (y-1)^2 < (y+1)^2 \iff y > 0$。
+\noindent\textbf{(1)}
+$z = \cos\theta + i\sin\theta$（$0 \le \theta \le 2\pi$）とおくと $w = (\cos 2\theta + 2\cos\theta) + i(\sin 2\theta - 2\sin\theta)$。
+\[
+  |w|^2 = (z^2 + 2\overline{z})(\overline{z}^2 + 2z) = |z|^4 + 4|z|^2 + 2(z^3 + \overline{z}^3) = 5 + 4\cos 3\theta
+\]
+$-1 \le \cos 3\theta \le 1$ より $1 \le |w|^2 \le 9$。ゆえに距離の\textbf{最大値は $3$}（$\theta = 0, \frac{2\pi}{3}, \frac{4\pi}{3}$），\textbf{最小値は $1$}（$\theta = \frac{\pi}{3}, \pi, \frac{5\pi}{3}$）。
 
-\noindent\textbf{(2)} 逆変換 $z = i\dfrac{1+w}{1-w}$ を $|z - 2i| = 1$ に代入すると $\left|\dfrac{3w - 1}{1 - w}\right| = 1 \iff |3w - 1|^2 = |w - 1|^2 \iff 8|w|^2 - 4(w + \overline{w}) = 0 \iff \left|w - \dfrac{1}{2}\right| = \dfrac{1}{2}$。\textbf{中心 $\dfrac{1}{2}$，半径 $\dfrac{1}{2}$ の円}。
+\noindent\textbf{(2)}
+実部 $x(\theta) = \cos 2\theta + 2\cos\theta$，虚部 $y(\theta) = \sin 2\theta - 2\sin\theta$ を微分すると
+\[
+  x'(\theta) = -2\sin 2\theta - 2\sin\theta,\qquad y'(\theta) = 2\cos 2\theta - 2\cos\theta
+\]
+\[
+  x'(\theta)^2 + y'(\theta)^2 = 4\left(2 - 2\cos 3\theta\right) = 16\sin^2\frac{3\theta}{2}
+\]
+ゆえに曲線 $C$ の長さ $L$ は
+\[
+  L = \int_0^{2\pi} 4\left|\sin\frac{3\theta}{2}\right|\,d\theta = 3\int_0^{2\pi/3} 4\sin\frac{3\theta}{2}\,d\theta = 12\left[-\frac{2}{3}\cos\frac{3\theta}{2}\right]_0^{2\pi/3} = \mathbf{16}
+\]
 
-\noindent\textbf{(3)} $w_{n+1} = \dfrac{(2iz_n - 1) - i(z_n + 2i)}{(2iz_n - 1) + i(z_n + 2i)} = \dfrac{i(z_n - i)}{3i(z_n + i)} = \dfrac{1}{3}w_n$。$w_1 = \dfrac{2i - i}{2i + i} = \dfrac{1}{3}$ より $\mathbf{w_n = \dfrac{1}{3^n}}$，$\mathbf{z_n = i\dfrac{3^n + 1}{3^n - 1}}$。
+\noindent\textbf{(3)}
+$w(-\theta) = \overline{w(\theta)}$ より $C$ は実軸（$x$ 軸）に関して対称である。$0 \le \theta \le \pi$ で $x'(\theta) = -2\sin\theta(2\cos\theta + 1)$，$y(\theta) = 2\sin\theta(\cos\theta - 1) \le 0$。
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item $0 \le \theta \le \dfrac{2\pi}{3}$ では $x'(\theta) \le 0$ で $x$ は $3$ から $-\dfrac{3}{2}$ へ単調減少（下側の枝 $y_1(x)$）。
+  \item $\dfrac{2\pi}{3} \le \theta \le \pi$ では $x'(\theta) \ge 0$ で $x$ は $-\dfrac{3}{2}$ から $-1$ へ単調増加（上側の枝 $y_2(x)$，同じ $x \in (-\frac{3}{2}, -1)$ に対し $y_1(x) < y_2(x) \le 0$）。
+\end{itemize}
+したがって $x$ 軸より下側の領域の面積 $S_{\text{下}}$ は
+\[
+  S_{\text{下}} = \int_{-3/2}^{3} (-y_1(x))\,dx - \int_{-3/2}^{-1} (-y_2(x))\,dx = \int_{2\pi/3}^{0} (-y(\theta))x'(\theta)\,d\theta + \int_{2\pi/3}^{\pi} y(\theta)x'(\theta)\,d\theta = \int_0^\pi y(\theta)x'(\theta)\,d\theta
+\]
+$y(\theta)x'(\theta) = (\sin 2\theta - 2\sin\theta)(-2\sin 2\theta - 2\sin\theta) = -2\sin^2 2\theta + 2\sin 2\theta\sin\theta + 4\sin^2\theta$ であり，$\displaystyle\int_0^\pi \sin^2 2\theta\,d\theta = \frac{\pi}{2}$，$\displaystyle\int_0^\pi \sin^2\theta\,d\theta = \frac{\pi}{2}$，$\displaystyle\int_0^\pi \sin 2\theta\sin\theta\,d\theta = \frac{1}{2}\int_0^\pi(\cos\theta - \cos 3\theta)\,d\theta = 0$ より $S_{\text{下}} = \pi$。対称性から全面積は $\mathbf{S = 2\pi}$。
 
 \vspace{6pt}
 \probbox{5}{60点}
-\noindent\textbf{(1)} $u = \cos x$ と置換すると $I_n = \displaystyle\int_0^1 \dfrac{u^{2n}}{1+u}\,du$。$\mathbf{I_0 = \log 2}$，$\mathbf{I_1 = \log 2 - \dfrac{1}{2}}$。
-
-\noindent\textbf{(2)} $I_{n-1} - I_n = \displaystyle\int_0^1 \dfrac{u^{2n-2}(1 - u^2)}{1+u}\,du = \displaystyle\int_0^1 u^{2n-2}(1 - u)\,du = \dfrac{1}{2n-1} - \dfrac{1}{2n}$。
-
-\noindent\textbf{(3)} $0 \le u \le 1$ で $\dfrac{1}{1+u} = \dfrac{1}{2} + \dfrac{1-u}{2(1+u)}$ より $0 \le \dfrac{1-u}{2(1+u)} \le \dfrac{1-u}{2}$。$u^{2n}$ を掛けて $[0,1]$ で積分すると
+\noindent\textbf{(1)}
+$I_n$ に対して $\left(\dfrac{x^{n+1}}{n+1}\right)' = x^n$ を用いて部分積分を行うと
 \[
-  \frac{1}{2(2n+1)} \le I_n \le \frac{1}{2(2n+1)} + \frac{1}{2}\left(\frac{1}{2n+1} - \frac{1}{2n+2}\right) = \frac{1}{2(2n+1)} + \frac{1}{2(2n+1)(2n+2)}
+  I_n = \left[\frac{x^{n+1}}{n+1}\cdot\frac{1}{1+x^2}\right]_0^1 + \frac{2}{n+1}\int_0^1 \frac{x^{n+2}}{(1+x^2)^2}\,dx = \frac{1}{2(n+1)} + \frac{2}{n+1}J_n
 \]
-はさみうちの原理より $\mathbf{\lim_{n\to\infty} n I_n = \dfrac{1}{4}}$。
+（ただし $J_n = \displaystyle\int_0^1 \frac{x^{n+2}}{(1+x^2)^2}\,dx$）。ここで $0 \le \dfrac{1}{(1+x^2)^2} \le 1$ より $0 \le J_n \le \dfrac{1}{n+3}$。よって $\mathbf{\lim_{n\to\infty} n I_n = \dfrac{1}{2}}$。
+次に $J_n$ をさらに部分積分すると
+\[
+  J_n = \left[\frac{x^{n+3}}{n+3}\cdot\frac{1}{(1+x^2)^2}\right]_0^1 + \frac{4}{n+3}\int_0^1 \frac{x^{n+4}}{(1+x^2)^3}\,dx = \frac{1}{4(n+3)} + \frac{4}{n+3}K_n
+\]
+（$K_n = \displaystyle\int_0^1 \frac{x^{n+4}}{(1+x^2)^3}\,dx$，同様に $0 \le K_n \le \dfrac{1}{n+5}$）。これを $n I_n - \dfrac{1}{2}$ に代入すると
+\[
+  n\left(n I_n - \frac{1}{2}\right) = n\left(\frac{n}{2(n+1)} - \frac{1}{2} + \frac{n}{2(n+1)(n+3)} + \frac{8n}{(n+1)(n+3)}K_n\right)
+\]
+前 $2$ 項を通分すると $\dfrac{n}{2(n+1)} - \dfrac{1}{2} = -\dfrac{1}{2(n+1)}$ となり，$\dfrac{n}{2(n+1)(n+3)}$ と合わせて
+\[
+  n\left(n I_n - \frac{1}{2}\right) = n\left(\frac{-3}{2(n+1)(n+3)} + \frac{8n}{(n+1)(n+3)}K_n\right) = \frac{-3n}{2(n+1)(n+3)} + \frac{8n^2}{(n+1)(n+3)}K_n
+\]
+$0 \le K_n \le \dfrac{1}{n+5}$ より $n \to \infty$ で両項とも $0$ に収束するため，$\mathbf{\lim_{n\to\infty} n\left(n I_n - \dfrac{1}{2}\right) = 0}$。
+
+\noindent\textbf{(2)}
+(1)の恒等式に $n$ を掛けて
+\[
+  n^2\left(n I_n - \frac{1}{2}\right) = \frac{-3n^2}{2(n+1)(n+3)} + \frac{8n^2}{(n+1)(n+3)}\cdot n K_n
+\]
+$K_n$ にもう $1$ 回部分積分を施すと
+\[
+  K_n = \left[\frac{x^{n+5}}{n+5}\cdot\frac{1}{(1+x^2)^3}\right]_0^1 + \frac{6}{n+5}\int_0^1 \frac{x^{n+6}}{(1+x^2)^4}\,dx = \frac{1}{8(n+5)} + \frac{6}{n+5}L_n
+\]
+ここで $0 \le L_n \le \dfrac{1}{n+7}$ ゆえ $\displaystyle\lim_{n\to\infty} n K_n = \frac{1}{8}$。したがって
+\[
+  \lim_{n\to\infty} n^2\left(n I_n - \frac{1}{2}\right) = -\frac{3}{2} + 8\cdot\frac{1}{8} = \mathbf{-\frac{1}{2}}
+\]
 
 \end{document}

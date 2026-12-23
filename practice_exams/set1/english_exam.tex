@@ -1,150 +1,193 @@
-\documentclass[9.5pt]{article}
+\documentclass[10pt]{article}
 \usepackage{isct_common}
+\renewcommand{\isctroundheader}{令和9年度前期日程・第1回対策予想問題}
 
 \begin{document}
 
-\isctcover{英\hspace{3.5em}語}{90\quad 分}{14}{2}{%
-  \item 本冊子は第1回対策予想問題である。
-}
+% p.1 表紙 ＋ p.2 中扉（本文ページ数はコンパイル後に実測確認して整合）
+\isctcover{英\hspace{3.5em}語}{90\quad 分}{18}{2}{}
 
-% =====================================================
-% 大問 I（約1,850語・12段落・注釈付き・本番同格の超長文）
-% =====================================================
-\noindent{\large\bfseries I}\quad 次の英文を読んで，以下の設問（\textbf{I-1} 〜 \textbf{I-7}）に答えよ。（80点）
+% ============================================================
+% 大問 I (80点・約1,920語)
+% ============================================================
+\probbox{I}{80点}
+
+\noindent 次の英文を読み，下の問い（I-1〜I-7）に答えよ。
+
+\vspace{6pt}
+
+For much of European history, designing a concert hall was regarded less as an exercise in applied physics than as an act of architectural intuition bordering on superstition. Builders copied the proportions of revered halls such as Leipzig's Gewandhaus or Vienna's Musikverein without knowing which features actually produced their celebrated warmth and clarity. When a newly erected auditorium sounded dull or muddy, patrons blamed the climate, the plaster, or even the ghosts of the site. Some architects went so far as to embed hollow clay jars beneath floorboards or suspend taut wires across ceilings, trusting folklore that acoustic resonance could be captured like rainwater in a cistern.
+
+That atmosphere of guesswork began to dissolve in 1895, when Harvard University asked a young assistant professor of physics named Wallace Clement Sabine to remedy the disastrous acoustics of the newly opened Fogg Art Museum lecture hall. Spoken words lingered in the room for more than five seconds, overlapping one another until a speaker's sentences collapsed into an unintelligible roar. Sabine lacked electronic microphones, oscilloscopes, or digital recorders; his laboratory consisted of a portable organ pipe tuned to a single pitch, a stopwatch, an extraordinarily disciplined ear, and hundreds of seat cushions borrowed nightly from a nearby theater. Working between midnight and dawn to avoid the rumble of streetcars, he measured how long a sound took to decay to inaudibility as he systematically added and removed cushions.
+
+Through three years of painstaking nocturnal trials, Sabine uncovered a remarkably simple relationship: reverberation time—the interval required for sound intensity to fall by sixty decibels—is directly proportional to the volume of a room and inversely proportional to its total sound-absorbing surface area. \underLine{What had long appeared to be an ineffable artistic gift turned out, at least in its gross temporal outlines, to obey an empirical law compact enough to fit on a calling card, enabling architects for the first time to estimate a hall's acoustic decay before laying a single brick.}$_{(2)}$ Armed with this equation, Sabine served as the acoustic consultant for Boston's Symphony Hall, which opened in 1900 to near-universal acclaim and remains a benchmark for orchestral venues more than a century later.
+
+Yet Boston's triumph rested on far more than a single algebraic ratio, as careful archival study of Sabine's correspondence with the architects McKim, Mead, and White reveals. The design team originally envisioned a grand Greek amphitheater with a steeply raked semicircle of seats, a layout that would have scattered early sound waves away from the center of the floor. Sabine persuaded them instead to adopt a comparatively narrow rectangular hall with a high, coffered ceiling, shallow side balconies, and deeply recessed wall niches holding classical statues. By combining his quantitative decay target with the proven proportions of Leipzig's older hall, Sabine inadvertently preserved the very lateral reflections and broadband diffusion that later generations of engineers would spend half a century trying to rediscover.
+
+\engblank{A} Sabine himself recognized that reverberation time captured only one dimension of listening, yet many mid-twentieth-century planners treated his formula as a complete recipe for acoustic perfection. Flush with confidence after the Second World War, civic committees commissioned cavernous multipurpose halls built from reinforced concrete and sweeping glass, calculating the volume-to-absorption ratio down to the second decimal place and expecting acoustic triumph to follow automatically. The reckoning arrived in September 1962 with the opening of Philharmonic Hall at New York's Lincoln Center. On paper, its reverberation time fell comfortably inside the recommended range for symphonic music. In practice, musicians on stage could barely hear one another across the orchestra, while listeners in the stalls complained that cellos and double basses sounded thin, distant, and curiously detached from the violins.
+
+The humiliation of Philharmonic Hall—which underwent repeated, costly reconstructions before its interior was completely gutted and rebuilt in 1976—forced acousticians to confront a humbling realization. A sound field inside an auditorium is not a uniform bath of energy that simply swells and fades; it is a finely structured sequence of arrivals unfolding over tens of milliseconds. Direct sound from an instrument reaches a listener first, followed within roughly twenty to eighty milliseconds by a handful of early reflections bouncing off nearby walls and overhead surfaces, and only afterward by the dense, blended wash of late reverberation.
+
+Crucially, the direction from which those early reflections strike the listener's head transforms how the brain constructs a sense of space. Reflections arriving from the side reach one ear a fraction of a millisecond earlier, and at a slightly different intensity, than they reach the other. \engblank{B} When a hall is built too wide, or shaped like a broad fan whose walls flare outward toward the rear, early reflections are redirected toward the back wall instead of across the audience. \underLine{Under such geometry, a hall can satisfy Sabine's equation to perfection while leaving listeners with the disconcerting impression that the orchestra is playing through a narrow, flat window rather than enveloping them in a living acoustic space.}$_{(1)}$
+
+This insight also demystified a feature that minimalist architects had dismissed as nineteenth-century clutter: the niches, statues, coffered ceilings, and gilded balconies lining classic rectangular ``shoebox'' halls. Far from serving merely as bourgeois ornamentation, those irregular surfaces acted as broadband acoustic diffusers. Rather than bouncing sound waves back in harsh, mirror-like glares that produce metallic coloration, protrusions of varying depths scattered acoustic energy evenly across frequencies and directions. \engblank{C} In the late 1970s, the German physicist Manfred Schroeder translated that accidental wisdom into mathematics, inventing phase-grating diffusers whose stepped wells—sized according to number-theoretic sequences—disperse sound waves uniformly even in rooms stripped of classical sculpture.
+
+Around the same era, the American acoustician Leo Beranek attempted to bridge subjective musical judgment and physical measurement on an unprecedented scale. Interviewing dozens of renowned conductors and music critics about fifty-four concert halls across sixteen countries, Beranek compiled a lexicon of acoustic virtues—intimacy, warmth, brilliance, clarity, and ensemble—and correlated each term with measurable architectural parameters. One of his most influential findings concerned what he called the initial time-delay gap: the brief silence separating the arrival of direct sound from the first reflection off a wall or balcony. In celebrated shoebox rooms such as Vienna's Musikverein or Boston's Symphony Hall, that gap stays under twenty-five milliseconds, lending a thousand-seat auditorium the acoustic immediacy of a drawing room. When the delay stretches past forty milliseconds, as it did in oversized postwar civic halls, even loud orchestral tuttis feel curiously remote, as though heard across an empty plaza.
+
+Accommodating modern civic budgets has also driven the rise of variable-acoustics auditoriums—venues expected to host amplified rock concerts on Friday, a symphony orchestra on Saturday, and a spoken symposium on Sunday. To reconcile those incompatible demands, engineers install motorized acoustic banners that drop over reflective walls, adjustable ceiling reflectors, and even hidden ``coupled reverberation chambers''—vast concrete vaults linked to the main hall through heavy mechanized doors that open for organ recitals and seal shut for spoken lectures. Some venues go further, embedding dozens of microphones and hidden loudspeakers to synthesize artificial reverberation electronically. Yet while such active systems can salvage multipurpose civic centers, many orchestral soloists remain skeptical, insisting that electronically prolonged decay still lacks the organic directional bloom of timber and plaster vibrating in sympathy with real air.
+
+Yet even the most rigorous physical theory must reckon with the idiosyncrasies of the human auditory system and the practical constraints of modern concert life. Orchestras today perform in front of audiences far larger than the intimate gatherings of Haydn's or Beethoven's era, and municipal budgets rarely permit building a hall solely for symphonic repertoire. To seat more than two thousand patrons without pushing the back rows out of visual contact with the stage, designers in the second half of the twentieth century began experimenting with ``vineyard'' layouts, pioneered by Hans Scharoun and acoustician Lothar Cremer at the Berlin Philharmonie in 1963. By wrapping tiered terraces of seating around a central orchestra platform, the vineyard design sacrificed continuous side walls in favor of intimacy and dramatic sightlines.
+
+\engblank{D} Because the low dividing walls separating each seating block sat close to listeners, those vertical risers generated strong lateral reflections locally, restoring a sense of envelopment even in the absence of traditional parallel side walls. Still, vineyard halls carry their own acoustic trade-offs. Listeners seated behind the orchestra hear the brass and percussion disproportionately loudly while losing the crisp forward projection of the violins, and singers facing the front of the hall may sound noticeably veiled from rear terraces. What sounds exhilarating in a Mahler symphony can prove less forgiving in a solo piano recital or chamber quartet.
+
+Equally challenging is the management of overhead surfaces. In wide modern auditoriums, acousticians often suspend movable canopies—sometimes called ``acoustic clouds''—above the stage so that musicians can hear ensemble partners and early sound energy reaches the front rows promptly. \underLine{Yet even well-intentioned reflectors suspended above an orchestra can betray the musical balance they are meant to protect, sharpening high-frequency transients while letting longer bass wavelengths slip past unimpeded, until the lower strings seem drained of warmth and physical weight.}$_{(4)}$ The same wavelength dependence explains why heavy velvet curtains absorb treble hiss efficiently while leaving booming low-frequency rumble almost untouched: a porous material absorbs sound effectively only when its thickness is a substantial fraction of the wave's length.
+
+In recent decades, the toolkit of architectural acoustics has expanded beyond stopwatches and plaster scale models into high-resolution computational simulation and auralization$^{*1}$. Engineers can now trace millions of virtual sound rays through a three-dimensional digital blueprint, model wave diffraction around curved balconies, and play back the predicted acoustic signature of an unbuilt hall over calibrated headphones or arrays of loudspeakers inside an anechoic chamber$^{*2}$. Conductors and donors can literally ``walk'' from the front stalls to the upper gallery months before excavation begins, comparing how a wood-paneled ceiling behaves relative to a ribbed plaster vault.
+
+Nevertheless, seasoned acousticians remain wary of mistaking computational fidelity for perceptual certainty. Digital models routinely rely on laboratory absorption coefficients measured on small, flat material samples mounted under idealized conditions; once timber panels are nailed over uneven air cavities on a construction site, their actual low-frequency damping can diverge markedly from the textbook figures. Moreover, listening is never a purely acoustic event. \underLine{建築家がどれほど緻密に物理モデルを最適化しても，聴衆の音響体験は視覚的印象や空間への期待，さらには周囲の人々と共有する静寂によって大きく左右される。}$_{(3)}$ Controlled experiments have repeatedly shown that audiences rate identical recordings as ``warmer'' and ``more spacious'' when viewed in a richly lit wooden interior than in a stark, fluorescent auditorium, and that performers subtly adjust their tempo, articulation, and vibrato within minutes of sensing how a room responds to their instruments.
+
+Because players and rooms continuously adapt to one another, no single set of numerical targets can guarantee musical greatness. A chamber hall prized for the crystalline transparency of baroque strings would smother the lush, sustained harmonies of a romantic choir; conversely, the soaring six-second decay of a Gothic cathedral turns polyphonic vocal lines into an ethereal halo while rendering rapid spoken lectures incomprehensible. Even among top-tier symphonic halls, expert panels frequently disagree over whether Berlin's analytical clarity surpasses Vienna's golden blend or Amsterdam's enveloping bloom.
+
+The history of architectural acoustics therefore traces neither a simple triumph of equations over craft nor a romantic retreat from science into mystery. From Sabine's midnight experiments with theater cushions to Schroeder's number-theoretic diffusers and today's virtual-reality listening rooms, each advance has narrowed the margin of catastrophic failure while revealing fresh layers of interaction between wave physics and human consciousness. \engblank{E} The finest concert halls endure not because they silence that complexity beneath a single formula, but because they stage a graceful, ongoing negotiation between geometry, material, musician, and ear.
+
 \vspace{8pt}
-
-Walk into a celebrated nineteenth-century concert hall—such as the Musikverein in Vienna, the Concertgebouw in Amsterdam, or Symphony Hall in Boston—and the sound of a full orchestra seems to envelop the listener with remarkable warmth, presence, and clarity. Every bow stroke from the strings carries a velvet sheen, while brass fanfares ring out with authority without ever turning harsh or brittle. For generations, musicians and critics attributed this acoustic magic to seasoned alpine spruce, secret centuries-old varnishes, or the inscrutable intuition of master builders. Whenever a newly constructed auditorium sounded dull or muddy, its sponsors shrugged and blamed bad fortune, convinced that architectural acoustics belonged to the realm of superstition rather than engineering.
-
-Only at the turn of the twentieth century did a young Harvard physicist named Wallace Clement Sabine transform room acoustics from an intuitive craft into a quantitative science. In 1895, Harvard University opened the Fogg Lecture Hall, a handsome semicircular auditorium whose acoustics proved so catastrophically echoic that lecturers were virtually unintelligible beyond the front rows. University president Charles William Eliot asked Sabine, then an assistant professor with no formal training in architecture or music, to diagnose the disaster. Lacking modern microphones or electronic analyzers, Sabine resorted to extraordinary patience and physical labor. For nearly three years, he worked exclusively between midnight and five in the morning—when streetcars stopped running and campus noise fell silent—hauling hundreds of seat cushions from nearby Sanders Theatre into the lecture hall, sounding a single organ pipe, and timing with a handheld stopwatch how many seconds elapsed before the decaying tone vanished into silence.
-
-From thousands of these painstaking nocturnal measurements emerged Sabine's landmark equation for \emph{reverberation time}—officially defined as the interval required for a sound's intensity to drop by sixty decibels, or to one-millionth of its initial energy, after its source abruptly stops. Sabine demonstrated that reverberation time grows in direct proportion to the enclosed volume of a room and inversely with the total sound-absorbing area of its walls, floor, ceiling, and seated audience. \underLine{\textsf{(1)} What had long appeared to be an ineffable artistic gift turned out to obey a surprisingly compact physical law, allowing architects to predict how a hall would sound before a single brick was laid.} When the trustees of the Boston Symphony Orchestra hired Sabine as acoustic consultant for their new Symphony Hall in 1900, his calculations guided the room's proportions, coffered*1 ceiling, and plaster statues. Upon opening night, Boston's hall immediately earned acclaim as one of the finest orchestral spaces on earth.
-
-Yet triumph soon bred overconfidence. Throughout the mid-twentieth century, civic planners and modernist architects eagerly applied Sabine's formula to construct ever-larger multi-purpose auditoriums capable of seating three thousand or more patrons. Because reverberation time scales with volume, designers assumed that if they simply enlarged a hall while adding enough plush upholstery and acoustic panels to keep the reverberation time near two seconds—the classic Viennese benchmark—the hall would automatically sound glorious. Instead, opening after opening ended in bitter disappointment. \fbox{\quad A \quad} Conductors complained that orchestras sounded distant and thin; critics described the music as lifeless and disembodied. Two auditoriums sharing the exact same reverberation time could nevertheless produce dramatically different sonic experiences for both performers and audiences.
-
-The riddle puzzled acousticians for decades until advances in psychoacoustics*2 and directional measurement revealed what Sabine's single-number formula had left out. Reverberation time measures only how long acoustic energy lingers overall; it says nothing about the direction from which sound waves arrive at a listener's head. In the 1960s and 1970s, researchers led by Harold Marshall and Michael Barron discovered the decisive role of \emph{early lateral reflections}—sound waves that bounce off the side walls and reach a listener's ears within roughly eighty milliseconds of the direct sound traveling straight from the stage. Because human ears sit on opposite sides of the skull, reflections arriving from the left and right produce minute differences in arrival time and acoustic intensity between the two ears. \fbox{\quad B \quad}
-
-Once this binaural*3 mechanism was understood, the failure of mid-century modernist halls suddenly made complete physical sense. To maximize seating capacity and give every ticket holder an unobstructed sightline to the stage, twentieth-century architects had abandoned the narrow rectangular "shoebox" proportions of Vienna and Boston in favor of wide, fan-shaped auditoriums. In a fan-shaped room, the side walls splay outward away from the stage. According to the basic law of reflection, sound waves striking those splayed walls bounce toward the rear of the hall rather than sideways across the central seating area. Consequently, listeners in the middle of the auditorium received strong direct sound from the front and late diffuse reverberation from behind, but almost no early lateral reflections from the sides. Even when the measured reverberation time matched Vienna's Musikverein to the tenth of a second, audiences perceived a dry, flat, two-dimensional sonic image stripped of intimacy and spaciousness.
-
-Traditional shoebox halls had solved this geometric puzzle by sheer architectural habit. Their parallel side walls stood close enough together—typically twenty to twenty-five meters apart—that sound bounced sideways across the audience within thirty to fifty milliseconds. Equally important were the ornate plaster moldings, deep window niches, gilded statues, and side balconies that adorned nineteenth-century interiors. Far from being mere decorative excess, these irregular surfaces acted as broadband acoustic diffusers*4, scattering sound waves evenly across a wide range of frequencies instead of creating harsh, focused slap-back echoes. Smooth, minimalist concrete walls of the postwar era eliminated that surface roughness, inadvertently depriving the room of the gentle scattering that makes orchestral sound feel warm and homogeneous throughout every tier of seating. \fbox{\quad C \quad}
-
-Even within a well-proportioned hall, designing for musical excellence requires navigating a web of competing physical demands. A long reverberation time of two seconds or more enriches lush late-Romantic symphonies by blending successive chords into a glowing, resonant tapestry, yet the very same lingering resonance turns rapid baroque counterpoint or spoken lectures into an indistinct blur. Chamber music demands crisp articulation and immediacy, whereas massive choral works benefit from enveloping grandeur. Furthermore, acoustic quality cannot be judged solely from the audience's perspective. Musicians seated on a wide concert stage must hear one another with razor-sharp precision across a twenty-meter span in order to synchronize tempo, intonation, and balance. If the ceiling is too high and the side walls around the stage are too far away, performers hear only their immediate neighbors and feel acoustically isolated from the opposite wing of the ensemble.
-
-To help musicians hear one another, designers frequently suspend overhead acoustic reflectors—often called clouds or canopies—above the stage. Yet here, too, wave physics punishes naive engineering. Sound waves obey diffraction*5 rules determined by the relationship between wavelength and obstacle size. High-frequency violin overtones have wavelengths of just a few centimeters and bounce readily off small panels, whereas low-frequency cello and double-bass notes have wavelengths stretching several meters and bend right around small reflectors as if they were not there. \underLine{\textsf{(2)} Even a well-intentioned acoustic canopy suspended above the orchestra can distort timbre if its panels reflect high frequencies more strongly than low ones, leaving cellos and double basses sounding strangely hollow.} Designing effective stage canopies therefore demands careful attention to panel dimensions, curvature, and spacing so that the reflected spectrum remains balanced across the entire audible range.
-
-In the late twentieth century, architects also began experimenting with an alternative geometry known as the "vineyard" hall, pioneered by Hans Scharoun and acoustician Lothar Cremer in the Berlin Philharmonie (1963) and later adapted in Tokyo's Suntory Hall and the Walt Disney Concert Hall in Los Angeles. Instead of placing all listeners in front of the orchestra inside a rectangular box, vineyard halls surround the central stage with terraced seating blocks resembling stepped hillsides. At first glance, breaking open the parallel side walls might seem to forfeit early lateral reflections. \fbox{\quad D \quad} In practice, however, the low vertical retaining walls separating each terraced seating block act as local reflecting surfaces situated just meters from listeners' ears, restoring strong sideways reflections even in a vast, asymmetric room while simultaneously bringing every patron visually and emotionally closer to the performers.
-
-Over the past two decades, computational physics and high-resolution digital modeling have transformed how acoustic engineers test these bold geometries. Using ray-tracing algorithms, finite-element wave solvers, and laser-scanned one-to-ten physical scale models filled with nitrogen gas to compensate for ultrasonic*6 air absorption, acousticians can map impulse responses at hundreds of virtual seats years before concrete is poured. Through a technique called "auralization," engineers convolve dry recordings made in anechoic chambers with a hall's predicted acoustic signature, allowing conductors and donors to put on headphones and walk virtually from the third row to the upper balcony. Meanwhile, variable-acoustic venues employ motorized absorptive banners, retractable curtains, and movable ceiling panels to tune reverberation time on demand—shifting seamlessly from a lush Mahler symphony on Friday night to an amplified jazz ensemble or a keynote lecture on Saturday morning.
-
-Despite these formidable computational tools, seasoned acoustic scientists remain strikingly humble about the limits of purely mathematical optimization. Human hearing is never a passive microphone measuring decibels in isolation; it is an active interpretive process shaped by visual cues, spatial proximity, cultural conditioning, and emotional expectation. Controlled listening experiments have repeatedly shown that when audiences see warm timber surfaces, soft lighting, and the expressive gestures of nearby musicians, they rate the sound as noticeably richer and more enveloping than identical acoustic measurements in a sterile laboratory would predict. Conversely, an acoustically impeccable room that feels visually cold or cavernous can leave listeners strangely unmoved. \fbox{\quad E \quad} \underLine{\textsf{(3)} 物理法則の精密な理解と人間の感覚に対する敬意を組み合わせることで、初めて記憶に残る音響空間を生み出すことができるのである。}
-
-\vspace{4pt}
-\noindent{\footnotesize （注）*1 coffered：格天井の　*2 psychoacoustics：心理音響学　*3 binaural：両耳の　*4 diffuser：拡散体　*5 diffraction：回折　*6 ultrasonic：超音波の}
+\noindent{\small\textbf{注}}
+\begin{itemize}[leftmargin=2.4em, itemsep=1pt, topsep=2pt]
+  \item[$^{*1}$] auralization：可聴化（数値解析から空間の音響を音声として再現する技術）
+  \item[$^{*2}$] anechoic chamber：無響室
+\end{itemize}
 
 \newpage
-\begin{enumerate}[label=\textbf{I-\arabic*}, leftmargin=2.4em, itemsep=6pt]
-  \item 筆者が指摘する「現代の扇形（fan-shaped）ホールの音響上の欠点」を，本文の内容に即して\textbf{65字以内の日本語}で説明せよ。
-  \item 下線部 (1) を日本語に訳せ。
-  \item 下線部 (2) を日本語に訳せ。
-  \item 下線部 (3) を英語に訳せ。
-  \item \fbox{\;A\;} から \fbox{\;E\;} のそれぞれに入れるのにもっとも適切な文を選び，1から5の番号で答えよ。ただし，同じ選択肢を2度使うことはない。
-  \begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=2pt]
-    \item Yet that very fear turned out to be unfounded.
-    \item The brain interprets these tiny binaural discrepancies as a vivid sense of acoustic spaciousness and envelopment.
-    \item Great acoustics, in short, lives in the dialogue between physics and psychology.
-    \item In hindsight, the ornaments that modernists dismissed as clutter had been quietly doing vital acoustic work.
-    \item Matching the numbers on paper was clearly not enough.
+\begin{enumerate}[label=\textbf{I-\arabic*.}, leftmargin=2.6em, itemsep=14pt, topsep=4pt]
+  \item 下線部(1)について，広すぎるホールや後方に広がる扇形のホールではどのような問題が生じるかを，70字以内の日本語で説明せよ。（句読点も文字数に含める。）
+  \item 下線部(2)を日本語に訳せ。
+  \item 下線部(3)を英語に訳せ。
+  \item 下線部(4)を日本語に訳せ。
+  \item \engblank{A} から \engblank{E} のそれぞれに入れるのにもっとも適切な文を選び，1から5の番号で答えよ。ただし，同じ選択肢を2度使うことはない。
+  \begin{enumerate}[label=\arabic*., leftmargin=2.0em, itemsep=4pt, topsep=6pt]
+    \item Initially, many specialists doubted that abandoning unbroken walls could yield a coherent orchestral sound.
+    \item Yet the very clarity of that breakthrough fostered a dangerous illusion of completeness.
+    \item In the end, designing for sound means designing for an active, interpretive listener rather than a passive microphone.
+    \item When modern builders stripped away those surfaces in the name of sleek geometry, they inadvertently eliminated a vital acoustic safeguard.
+    \item The brain decodes those minute interaural differences as a sensation of being gently surrounded by music.
   \end{enumerate}
+
   \item 次の①と②の答としてもっとも適切なものをそれぞれ1から5の中から選び，番号で答えよ。
-  \begin{enumerate}[label=\textcircled{\scriptsize\arabic*}, leftmargin=2.0em, itemsep=4pt]
-    \item Select the statement that most likely expresses the author's main purpose in writing this text.
-    \begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=1pt]
-      \item to argue that nineteenth-century wooden halls should replace all digital acoustic tools
-      \item to trace how concert hall acoustics evolved from intuition to physics while still depending on human perception
-      \item to prove that Wallace Clement Sabine's reverberation formula was mathematically flawed
-      \item to provide a complete architectural history of opera houses in Vienna and Berlin
-      \item to persuade civic planners to build only fan-shaped multi-purpose auditoriums
+  \begin{enumerate}[label=\textcircled{\arabic*}, leftmargin=2.2em, itemsep=10pt, topsep=6pt]
+    \item Select the statement that most likely expresses one of the author's main purposes in writing this text.
+    \begin{enumerate}[label=\arabic*., leftmargin=2.0em, itemsep=3pt, topsep=4pt]
+      \item to demonstrate how mathematical formulas gradually replaced subjective human judgment in concert hall architecture
+      \item to trace how concert hall acoustics evolved from guesswork through physical laws toward an integrated understanding of physics and human perception
+      \item to argue that nineteenth-century shoebox halls remain acoustically superior to all twentieth-century vineyard and fan-shaped designs
+      \item to show why modern computational simulations have largely eliminated the need for physical testing during hall construction
+      \item to document the institutional rivalry between American and European acoustic engineers after the Second World War
     \end{enumerate}
-    \item Based on the text, choose the piece of advice that the author would most likely give to young acoustic architects.
-    \begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=1pt]
-      \item Focus exclusively on achieving a two-second reverberation time regardless of wall geometry.
-      \item Remove all plaster moldings and surface irregularities so sound reflects cleanly without scattering.
-      \item Combine rigorous physical modeling of reflections and frequency balance with sensitivity to how audiences visually and emotionally experience a hall.
-      \item Avoid vineyard-style seating because terraced walls always eliminate lateral reflections.
-      \item Rely solely on stage canopies to amplify low-frequency cello and double-bass notes.
+    \item Based on the passage, which recommendation would the author most likely give to a design team planning a new major concert hall?
+    \begin{enumerate}[label=\arabic*., leftmargin=2.0em, itemsep=3pt, topsep=4pt]
+      \item Prioritize achieving the exact reverberation time of Boston's Symphony Hall before considering seating layout or wall geometry.
+      \item Replicate classical statues and gilded balconies closely, because mathematical diffusers cannot scatter sound across wide frequency ranges.
+      \item Combine physical modeling and early-reflection design with careful attention to visual setting, repertoire demands, and performer feedback.
+      \item Avoid overhead acoustic canopies entirely, since they invariably prevent musicians on stage from hearing one another clearly.
+      \item Rely exclusively on laboratory-measured absorption tables rather than adjusting surfaces once on-site construction is underway.
     \end{enumerate}
   \end{enumerate}
-  \item 以下の1から10の文の中から本文の内容に一致するものを\textbf{3つ}選び，番号で答えよ。
-  \begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=2pt]
-    \item Sabine established his reverberation formula by measuring sound decay with seat cushions, a stopwatch, and an organ pipe.
-    \item Reverberation time increases as the total sound-absorbing surface area of a hall becomes larger.
-    \item Two auditoriums sharing the same reverberation time can still produce very different listening experiences.
-    \item Early lateral reflections are harmful because they arrive at both ears at the exact same instant.
-    \item Spoken lectures generally require clearer acoustic definition than lush Romantic symphonies do.
-    \item Digital auralization can only be used after a concert hall has been physically constructed.
-    \item Visual surroundings and listener expectations never influence how people judge a hall's sound quality.
-    \item Motorized banners and movable panels prevent a single venue from hosting different musical genres.
-    \item Boston Symphony Hall failed on opening night because Sabine ignored the room's ceiling design.
-    \item Low-frequency double-bass notes have shorter wavelengths than high-frequency violin overtones.
+
+  \item 本文の内容と一致するものを次の1から10の中から3つ選び，番号で答えよ。
+  \begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=4pt, topsep=6pt]
+    \item Wallace Sabine formulated his reverberation equation by conducting late-night experiments with simple acoustic tools and theater seat cushions to avoid external street noise.
+    \item According to Sabine's relationship, increasing a room's total sound-absorbing surface area lengthens the time required for sound intensity to decay by sixty decibels.
+    \item Philharmonic Hall at Lincoln Center failed on opening primarily because its architects miscalculated Sabine's reverberation formula and produced a room far too dead for orchestral music.
+    \item Early lateral reflections arriving within roughly twenty to eighty milliseconds of direct sound help listeners feel enveloped by music because the two ears receive slightly different cues.
+    \item Manfred Schroeder invented phase-grating diffusers in the late 1970s primarily to replace reverberation-time calculations with a purely decorative architectural style.
+    \item At the Berlin Philharmonie, the absence of continuous parallel side walls was partly offset by low terraced dividers, though seats behind the orchestra still face balance limitations.
+    \item Heavy porous curtains are particularly effective at damping low-frequency rumble because long acoustic wavelengths are absorbed more readily than short treble waves.
+    \item Modern digital auralization allows engineers to predict a room's low-frequency damping with near-perfect accuracy, eliminating discrepancies caused by real-world construction methods.
+    \item Experimental evidence indicates that listeners' judgments of acoustic warmth and spaciousness remain unaffected by lighting or interior materials once identical recordings are played.
+    \item Because musicians subconsciously adapt their playing to a room's response, expert panels have reached broad consensus on a single universal standard for orchestral excellence.
   \end{enumerate}
 \end{enumerate}
 
+% 大問I 下書き用紙
 \isctdraftpage
 
-% =====================================================
-% 大問 II（約1,550語・10段落・注釈付き・本番同格の超長文）
-% =====================================================
-\noindent{\large\bfseries II}\quad 次の英文を読んで，以下の設問（\textbf{II-1} 〜 \textbf{II-6}）に答えよ。（70点）
+% ============================================================
+% 大問 II (70点・約1,560語)
+% ============================================================
+\probbox{II}{70点}
+
+\noindent 次の英文を読み，下の問い（II-1〜II-6）に答えよ。
+
+\vspace{6pt}
+
+For more than half a century, the defining triumph of synthetic polymers was also their most stubborn ecological flaw: they refused to decay. Engineered to resist moisture, heat, ultraviolet light, and microbial attack, plastics enabled sterile syringes, lightweight automotive components, and food packaging that cut spoilage across global supply chains. Yet those very virtues meant that once a bottle or film was discarded after minutes of use, its molecular chains persisted for decades or centuries. \engblank{A} Microplastic fibers have been recovered from Antarctic snow, deep-sea trenches, agricultural soils, and human bloodstreams, transforming what once looked like a local litter problem into a planetary biogeochemical burden.
+
+Conventional recycling has struggled to stem that tide. Globally, less than a tenth of all plastic ever manufactured has been recycled, and the vast majority of that fraction undergoes mechanical recycling: collected waste is washed, shredded, melted, and remolded. Because every cycle of thermal extrusion breaks a portion of the polymer backbones and introduces trace contaminants from dyes, adhesives, and mixed resins, mechanically recycled plastic steadily loses strength and optical clarity. Rather than returning to food-grade bottles, it is typically ``downcycled'' into lower-value goods such as park benches, carpet backing, or traffic cones—products that are seldom recycled a second time. Mechanical processing thus delays disposal by one or two product lifetimes rather than closing the material loop.
+
+The economics of sorting compound those physical limitations long before waste ever reaches a shredder. Modern food packaging is rarely made of a single, clean polymer; a typical snack pouch or yogurt lid laminates thin layers of polyethylene, polyester, nylon, and aluminum foil together to block oxygen and moisture while keeping shipping weight low. Optical scanners at material-recovery facilities can separate transparent PET water bottles from opaque milk jugs at high speed, yet dark carbon-black dyes absorb the infrared beams used for automated identification, sending otherwise recyclable trays straight to landfills or incinerators. Even when bottles are sorted accurately, residual cooking oils, label adhesives, and paper fibers drive up washing costs and reduce yield, pushing municipal recycling plants to reject contaminated bales whenever commodity markets soften.
+
+Against this backdrop, a 2016 discovery outside a bottle-recycling plant in Sakai, Japan, electrified materials scientists. Screening sediment samples soaked in plastic debris, a Japanese research team isolated a previously unknown bacterium, \textit{Ideonella sakaiensis}, capable of using polyethylene terephthalate (PET)—the ubiquitous resin of beverage bottles and polyester textiles—as its primary source of carbon and energy. The organism accomplishes this feat through a two-enzyme relay: one enzyme, dubbed PETase, latches onto the hydrophobic surface of solid PET and snips its ester bonds$^{*1}$ into soluble intermediates, while a partner enzyme, MHETase, cleaves those fragments into terephthalic acid and ethylene glycol, the exact chemical building blocks from which PET is synthesized.
+
+\underLine{Although the wild bacterium chews through thin plastic film far too slowly to serve as an open-ocean cleanup crew, its existence proved that natural evolution had already begun fashioning biochemical tools against materials invented less than a human lifetime ago.}$_{(2)}$ Within months, structural biologists around the world mapped the atomic architecture of PETase and started redesigning it. By applying directed evolution$^{*2}$ and machine-learning algorithms trained on protein stability, teams engineered mutant enzymes that remain active at sixty to seventy degrees Celsius—the glass-transition temperature$^{*3}$ where rigid PET chains soften and expose their ester links to enzymatic attack.
+
+The performance leap has been striking. While the original wild-type enzyme required weeks to nibble at a thin film, engineered variants can now depolymerize$^{*4}$ finely ground PET waste almost completely within ten to twenty-four hours in industrial bioreactors. \underLine{Unlike mechanical melting, enzymatic recycling separates the recovered monomers from pigments, cotton fibers, and food residues, allowing manufacturers to repolymerize them into virgin-quality resin repeatedly without progressive degradation.}$_{(1)}$ \engblank{B} Pilot facilities in Europe and Japan have already begun processing tens of thousands of tons of colored bottles and mixed polyester-cotton garments that conventional recyclers previously rejected as unusable.
+
+Close inspection of PETase's atomic structure revealed why this modest soil microbe outpaced decades of industrial catalysis under mild conditions. Related enzymes known as cutinases—which evolved in plants and fungi to digest the waxy protective coat of leaves—possess narrow catalytic grooves suited to thin, flexible biological chains. \textit{Ideonella sakaiensis} evolved a subtly widened active-site cleft flanked by aromatic amino-acid rings that grip the bulky, flat benzene rings of synthetic PET like molecular tongs. Even so, enzymatic speed depends critically on the physical ordering of the plastic itself. In commercial beverage bottles, polymer chains are stretched and locked into tightly packed crystalline domains that resist water penetration; if crystallinity exceeds roughly thirty percent, even the fastest engineered enzymes slow to a crawl. Industrial bioreactors must therefore melt-quench or finely mill incoming flakes into an amorphous state beforehand, turning a seemingly effortless biological reaction into a carefully choreographed partnership between thermal engineering and biochemistry.
+
+Yet celebrating enzymatic recycling as a universal cure for plastic pollution would misread both chemistry and economics. First, PET accounts for only about ten to fifteen percent of global plastic production. The far larger share consists of polyolefins—polyethylene and polypropylene—used in grocery bags, packaging films, and rigid containers. Whereas PET's backbone contains ester linkages that enzymes can cleave via hydrolysis$^{*5}$ in water, polyolefin chains are held together by remarkably unreactive carbon–carbon single bonds. Breaking those bonds selectively without high temperatures, harsh solvents, or expensive metal catalysts remains one of the hardest unsolved problems in catalysis, and claims of rapid biological degradation of ordinary polyethylene have repeatedly failed rigorous independent replication.
+
+Second, even for PET, bioreactor chemistry solves only one link in a much longer chain. \engblank{C} Before enzymes can act efficiently, discarded containers must be collected, sorted away from incompatible polymers such as polyvinyl chloride (PVC), washed, and mechanically ground or thermally pretreated so that crystalline regions become accessible. Each preprocessing step consumes electricity, water, and labor, while the bioreactor itself requires pH control—since releasing terephthalic acid acidifies the solution—as well as downstream purification of the monomers.
+
+That brings the enterprise face to face with a harsh economic reality. \engblank{D} Because virgin PET is synthesized from abundant petrochemical feedstocks$^{*6}$ inside fully amortized megaplants, its market price fluctuates with crude oil and frequently undercuts the production cost of enzymatically recycled resin. Unless brands face binding recycled-content mandates, carbon pricing, or extended producer responsibility fees that internalize waste costs, chemically superior recycling technologies risk stalling in the ``valley of death'' between pilot plant and global scale.
+
+Enzymatic bioreactors also compete alongside non-biological chemical recycling methods such as glycolysis and methanolysis, which use heat, pressure, and synthetic catalysts to cleave PET back into monomers or short oligomers. While thermochemical plants can process dense streams rapidly inside established petrochemical infrastructure, they typically demand purer feedstocks and higher operating temperatures, whereas enzymatic plants tolerate mixed textiles and dyes better at the cost of slower reactor throughput and enzyme-production expenses. Neither approach, moreover, captures plastic that escapes collection altogether. Every household wash of a polyester fleece sheds hundreds of thousands of microscopic fibers into municipal wastewater, and vehicle tires abrade millions of tons of synthetic rubber dust onto roadways each year—diffuse emissions that no centralized sorting plant or bioreactor can ever intercept once released into rivers and coastal sediments.
+
+Meanwhile, polymer chemists are pursuing a complementary strategy: redesigning plastics from the outset so that disassembly is built into their molecular architecture rather than forced upon stubborn legacy materials afterward. Rather than relying solely on tougher catalysts to crack indestructible chains, researchers are developing ``chemical zipper'' polymers held together by dynamic covalent bonds$^{*7}$. During everyday service, these plastics match the toughness and barrier properties of conventional packaging; when immersed in a mild acid bath or warmed with a specific trigger catalyst, however, the chains unzip cleanly back into their original monomers with minimal energy input. \underLine{設計の段階から分子レベルで回収と再合成を組み込まないかぎり，どれほど高度な廃棄物処理技術であっても，拡大し続ける世界の消費速度に追いつくことは難しい。}$_{(3)}$
+
+Still, technical elegance at the laboratory bench does not automatically translate into environmental benefit once a material enters real-world waste streams. A widely publicized cautionary tale is the confusion surrounding ``bio-based'' and ``biodegradable'' labels. Bio-PET made from fermented sugarcane is chemically identical to petroleum-derived PET; while it reduces fossil feedstock use, it persists just as stubbornly if leaked into rivers or oceans. Conversely, compostable polymers such as polylactic acid (PLA) break down reliably only inside industrial composting facilities maintained above fifty-five degrees Celsius with controlled humidity—conditions rarely found in backyard compost heaps or coastal waters. Worse still, when consumers toss PLA cups into standard PET recycling bins, even small amounts of cross-contamination can ruin an entire batch of reclaimed resin. \engblank{E}
+
+\underLine{Seen in this broader light, the promise of enzymatic catalysts and circular polymers lies not in absolving modern societies of the need to curb single-use consumption, but in narrowing the gap between the convenience plastics afford and the finite ecological systems that must absorb them.}$_{(4)}$ True circularity will demand an unusual alliance: molecular engineers who design materials for reversible life cycles, municipalities that standardize collection and sorting infrastructure, and regulators who align market prices with long-term environmental reality. Biology has handed chemistry an unexpected blueprint; whether humanity builds a durable system from it remains as much a question of policy and restraint as of science.
+
 \vspace{8pt}
-
-Since the mid-twentieth century, synthetic polymers have quietly remade nearly every domain of industrial civilization. Lightweight, waterproof, chemically inert, and extraordinarily inexpensive to mold into intricate shapes, plastics revolutionized sterile medical packaging, insulated electrical wiring, reduced fuel consumption in aircraft and automobiles, and preserved food across global supply chains. Yet this astonishing engineering triumph rests on the very molecular stability that now haunts terrestrial and marine ecosystems alike. Constructed from long, tightly bonded chains of carbon atoms derived from petroleum, conventional plastics resist water, microbial attack, and enzymatic breakdown for decades—and in deep, cold, sunless environments, potentially for centuries.
-
-Of the billions of metric tons of plastic manufactured since 1950, less than a tenth has ever been recycled. Vast quantities accumulate in landfills, escape through mismanaged municipal waste streams, and travel down rivers into the world's oceans. Once afloat, discarded bottles, fishing nets, and packaging films do not truly biodegrade; instead, relentless wave action and solar ultraviolet radiation embrittle*1 them, fracturing large debris into countless microscopic fragments known as microplastics. Carried by ocean currents and atmospheric winds, these tiny particles have been detected in Arctic sea ice, remote alpine snowpacks, abyssal*2 ocean trenches, and the digestive tracts of marine organisms across every level of the food web. \fbox{\quad A \quad}
-
-For decades, chemists assumed that nature possessed no biological machinery capable of dismantling synthetic petroleum-based polymers. That assumption was dramatically overturned in 2016, when a team of Japanese microbiologists led by Shosuke Yoshida and Kohei Oda isolated an unusual bacterium from sediment outside a plastic bottle recycling facility in Sakai, Osaka. Named \emph{Ideonella sakaiensis}, the microbe had evolved the remarkable ability to use polyethylene terephthalate (PET)—the ubiquitous transparent plastic of beverage bottles and polyester textiles—as its primary source of carbon and energy. Detailed biochemical analysis revealed that the bacterium secretes a specialized two-enzyme toolkit: first, an enzyme called PETase latches onto the solid plastic surface and cleaves its long polymer chains into smaller soluble intermediates; second, a partner enzyme, MHETase, breaks those intermediates down into two benign monomer building blocks—terephthalic acid and ethylene glycol—which the cell then metabolizes cleanly. \underLine{\textsf{(1)} Although the wild strain degrades plastic far too slowly to clear the oceans directly, its discovery proved that evolution had already begun fashioning biochemical tools against synthetic materials.}
-
-The discovery ignited a global race among structural biologists and protein engineers to supercharge nature's prototype. Natural PETase had evolved to function at ambient temperatures around thirty degrees Celsius, where crystalline PET remains rigid and tightly packed, making its chemical bonds difficult for enzymes to reach. Industrial recycling, by contrast, requires speed and high throughput. Using X-ray crystallography to map the enzyme's three-dimensional atomic structure, researchers pinpointed the exact amino-acid pocket where the polymer chain binds. Then, combining machine-learning models with laboratory directed evolution—a process that rapidly generates and screens thousands of genetic variants—scientists engineered thermostable*3 mutants capable of thriving at sixty-five to seventy degrees Celsius. At those elevated temperatures, PET softens past its glass-transition*4 point, loosening its tightly coiled chains so the engineered enzymes can slice through shredded bottle waste within hours rather than months.
-
-This enzymatic breakthrough addresses a fundamental flaw in conventional mechanical recycling. Today, most collected plastic bottles are washed, shredded, melted, and extruded into new products. Each thermal melting cycle, however, inflicts random fractures along the polymer backbone, progressively shortening chain lengths and degrading mechanical strength and optical clarity. As a result, clear beverage bottles are rarely turned back into clear bottles; instead, they are "downcycled" into lower-value carpet fibers, park benches, or fleece garments that eventually end up in landfills or incinerators. Enzymatic depolymerization breaks this downward spiral. \fbox{\quad B \quad} By unzipping PET all the way back to pure chemical monomers—and leaving dyes, glues, and food residues behind in the filtration step—biological recycling allows manufacturers to re-synthesize virgin-grade bottles indefinitely without any loss of material quality.
-
-Nevertheless, translating laboratory triumphs into industrial plants capable of denting global plastic waste faces formidable technical and economic obstacles. Real-world municipal waste is vastly messier than the uniform, clean PET flakes used in academic benchmarks. Most modern food packaging consists not of a single pure resin, but of complex multilayer laminates bonding different plastics, aluminum foils, pigments, and heat-resistant adhesives into thin films engineered to block oxygen and moisture. Such composite layers physically shield polymer chains from enzyme access and contaminate monomer recovery streams. \fbox{\quad C \quad} Furthermore, PET accounts for only about ten to twelve percent of global plastic production. The far larger volumes of discarded packaging—polyethylene (used in shopping bags and milk jugs) and polypropylene (used in bottle caps and food tubs)—are built from pure carbon–carbon single bonds lacking the chemically vulnerable ester links that PETase exploits. Breaking those extraordinarily stubborn backbones biologically remains far slower, less selective, and more energy-intensive.
-
-Economic reality poses an equally stubborn hurdle. As long as crude oil and natural gas remain inexpensive, virgin petroleum-derived plastic is routinely cheaper to produce than recycled resin, whether recovered mechanically or enzymatically. Operating heated bioreactors, synthesizing purified enzyme catalysts at industrial scale, and neutralizing acidic reaction byproducts all add processing costs that thin profit margins in a commodity market. \fbox{\quad D \quad} Environmental scientists also caution against viewing microbial degradation as a license for unchecked consumption. Releasing engineered microbes into open oceans is neither ecologically safe nor practically feasible, and relying solely on downstream cleanup while global plastic output continues to double every two decades would be akin to mopping a flooded floor while leaving the faucet wide open.
-
-Confronted with these limits, materials chemists are increasingly championing a complementary paradigm: redesigning plastics from the ground up for circularity. Rather than forcing future recyclers to dismantle indestructible chains, researchers are synthesizing next-generation polymers equipped with built-in "chemical zippers"—deliberately spaced, mildly labile*5 bonds inserted into the polymer backbone. During everyday service in a grocery bag, electronics casing, or beverage container, these materials match the toughness, flexibility, and moisture resistance of conventional plastics. Yet when exposed to a specific industrial trigger—such as a mild organic catalyst, a shift in pH, or a targeted composting enzyme—the zippers snap open rapidly and cleanly, converting solid waste back into reusable building blocks at low temperatures and minimal energy cost. \underLine{\textsf{(2)} Unless end-of-life recovery is engineered into materials at the molecular level from the outset, even the most sophisticated waste-treatment technologies will struggle to keep pace with global consumption.}
-
-In parallel, bio-based feedstocks—such as agricultural waste, forestry residues, and captured carbon dioxide—are being explored to decouple polymer manufacturing from fossil fuels. Yet chemists are careful to clarify a widespread public misconception: "bio-based" does not automatically mean "biodegradable," nor does "biodegradable" guarantee harmlessness in every environment. Some plant-derived plastics, such as bio-PET, are chemically identical to petroleum PET and persist just as long in the ocean. Conversely, compostable polymers like polylactic acid (PLA) break down cleanly inside high-temperature industrial composting facilities, yet degrade sluggishly in cold seawater or backyard soil. Without clear standards and honest labeling, well-meaning consumers can inadvertently contaminate conventional recycling streams by tossing compostable cups into standard plastic bins. \fbox{\quad E \quad}
-
-Ultimately, confronting the plastic crisis demands tight coordination across chemistry, industrial infrastructure, and public policy. Standardized curbside collection, harmonized packaging design that eliminates unnecessary multilayer composites, mandatory recycled-content targets, and pricing mechanisms that reflect environmental disposal costs are just as indispensable as novel enzymes or clever catalysts. Neither technological optimism nor behavioral restraint alone will suffice. \underLine{\textsf{(3)} プラスチックの利便性を保ちながら環境への負荷を減らすためには、分子設計の革新と社会全体の回収体制を同時に進める必要がある。}
-
-\vspace{4pt}
-\noindent{\footnotesize （注）*1 embrittle：もろくする　*2 abyssal：深海の　*3 thermostable：耐熱性の　*4 glass-transition：ガラス転移　*5 labile：分解しやすい}
+\noindent{\small\textbf{注}}
+\begin{itemize}[leftmargin=2.4em, itemsep=1pt, topsep=2pt]
+  \item[$^{*1}$] ester bond：エステル結合
+  \item[$^{*2}$] directed evolution：指向性進化（人工的に変異と選抜を繰り返して酵素性能を高める手法）
+  \item[$^{*3}$] glass-transition temperature：ガラス転移温度
+  \item[$^{*4}$] depolymerize：解重合する（高分子を単量体へ分解する）
+  \item[$^{*5}$] hydrolysis：加水分解
+  \item[$^{*6}$] petrochemical feedstock：石油化学原料
+  \item[$^{*7}$] dynamic covalent bond：動的共有結合
+\end{itemize}
 
 \newpage
-\begin{enumerate}[label=\textbf{II-\arabic*}, leftmargin=2.8em, itemsep=6pt]
-  \item 筆者が「従来の機械的リサイクルよりも酵素リサイクルの方が優れている」と述べる理由を，\textbf{35字以内の日本語}で説明せよ。
-  \item 下線部 (1) を日本語に訳せ。
-  \item 下線部 (2) を日本語に訳せ。
-  \item 下線部 (3) を英語に訳せ。
-  \item \fbox{\;A\;} から \fbox{\;E\;} のそれぞれに入れるのにもっとも適切な文を選び，1から5の番号で答えよ。ただし，同じ選択肢を2度使うことはない。
-  \begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=2pt]
-    \item In addition, sorting and pre-treating such mixed waste adds substantial cost before enzymes can even act.
-    \item Good intentions, in other words, cannot compensate for confusing material labels.
-    \item No corner of the biosphere, it seems, remains untouched.
-    \item Even brilliant biochemistry struggles when virgin oil remains dirt cheap.
-    \item Instead of merely delaying disposal, it turns waste back into an infinite resource.
+\begin{enumerate}[label=\textbf{II-\arabic*.}, leftmargin=2.8em, itemsep=14pt, topsep=4pt]
+  \item 下線部(1)について，機械的リサイクルと比べた酵素リサイクルの利点は何か。50字以内の日本語で説明せよ。（句読点も文字数に含める。）
+  \item 下線部(2)を日本語に訳せ。
+  \item 下線部(3)を英語に訳せ。
+  \item 下線部(4)を日本語に訳せ。
+  \item \engblank{A} から \engblank{E} のそれぞれに入れるのにもっとも適切な文を選び，1から5の番号で答えよ。ただし，同じ選択肢を2度使うことはない。
+  \begin{enumerate}[label=\arabic*., leftmargin=2.0em, itemsep=4pt, topsep=6pt]
+    \item Without clear labeling and standardized sorting, well-meaning substitutes can actually undermine the recycling systems already in place.
+    \item On paper, the reaction looks effortless; on the factory floor, the upstream logistics are anything but trivial.
+    \item In principle, that shift turns a linear waste stream into an indefinitely renewable reservoir of raw materials.
+    \item Even an ingenious catalyst cannot easily outcompete cheap petroleum when environmental damage carries no price tag.
+    \item Over the past few decades, those resilient fragments have quietly infiltrated nearly every corner of the biosphere.
   \end{enumerate}
-  \item 以下の1から8の文の中から本文の内容に一致するものを\textbf{2つ}選び，番号で答えよ。
-  \begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=2pt]
-    \item Wild \emph{Ideonella sakaiensis} degrades PET rapidly enough to remove ocean microplastics without engineering.
-    \item Protein engineering has produced heat-stable enzymes that can break down shredded PET in hours.
-    \item Polyethylene and polypropylene have carbon backbones that are harder for enzymes to break down than PET.
-    \item Polymers with "chemical zippers" are intended to fall apart immediately during normal everyday use.
-    \item Novel catalysts alone can solve plastic pollution without changes to collection infrastructure or policy.
-    \item Bio-PET derived from plants degrades completely in cold seawater within a few weeks.
-    \item Mechanical recycling preserves the full polymer chain length of PET bottles across unlimited melting cycles.
-    \item More than half of all plastic manufactured since 1950 has already been successfully recycled into new bottles.
+
+  \item 本文の内容と一致するものを次の1から8の中から2つ選び，番号で答えよ。
+  \begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=4pt, topsep=6pt]
+    \item Mechanical recycling accounts for the vast majority of all plastic produced worldwide, though repeated melting gradually shortens polymer chains and limits reuse.
+    \item Engineered variants of PETase operate near PET's glass-transition temperature so that softened polymer chains expose their ester bonds for much faster depolymerization.
+    \item Because polyethylene and polypropylene share the same hydrolyzable ester backbone as PET, pilot enzymatic bioreactors are already scaling up to process grocery bags alongside beverage bottles.
+    \item During enzymatic depolymerization of PET, maintaining pH control is unnecessary because terephthalic acid and ethylene glycol neutralize each other as they form.
+    \item Dynamic covalent ``chemical zipper'' polymers are designed to retain durability during normal use while breaking back down into monomers under mild, targeted chemical triggers.
+    \item Sugarcane-derived bio-PET decomposes rapidly in marine environments because its plant-based origin makes its molecular bonds more vulnerable to microbes than petroleum-based PET.
+    \item Polylactic acid (PLA) can be safely mixed into standard PET recycling bins because industrial heat treatment automatically separates compostable resins from beverage-bottle PET.
+    \item The author concludes that once enzymatic recycling and circular polymers reach commercial scale, societies will no longer need regulatory policies or limits on single-use plastics.
   \end{enumerate}
 \end{enumerate}
 
+% 大問II 下書き用紙（最終ページ）
 \isctdraftpagelast
+
 \end{document}

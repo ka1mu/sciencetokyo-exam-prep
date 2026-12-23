@@ -1,91 +1,101 @@
-\documentclass[9.5pt]{article}
+\documentclass[10pt]{article}
 \usepackage{isct_common}
+\renewcommand{\isctitemfour}{解答はすべて各解答用紙の所定欄（表面）に明瞭に記入すること。裏面は採点の対象としない。}
+\renewcommand{\isctroundheader}{令和9年度前期日程・第1回対策予想問題}
 
 \begin{document}
 
-\renewcommand{\isctitemfour}{解答はすべて解答用紙の枠内に明瞭に記入すること。裏面は採点の対象としない。}
+% p.1 表紙 ＋ p.2 中扉
 \isctcover{数\hspace{3.5em}学}{180\quad 分}{10}{5}{}
 
 % ===== 第1問 (p.1) =====
 \probbox{1}{60点}
-以下の問いに答えよ。
-\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=12pt]
-  \item 正の整数 $n$ に対して $f(n) = n^2 + n + 1$ とおく。$f(n)$ が $3$ 以外の素数 $p$ で割り切れるとき，$p$ を $3$ で割った余りは $1$ であることを証明せよ。
-  \item $f(n) = n^2 + n + 1$ が $9$ の倍数となるような正の整数 $n$ は存在しないことを示せ。
-  \item 方程式
+
+次の問いに答えよ。
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=14pt, topsep=8pt]
+  \item $p$ を $3$ で割った余りが $2$ である素数とする。整数 $x,\ y$ について，$x^2 - xy + y^2$ が $p$ の倍数ならば，$x$ と $y$ はともに $p$ の倍数であることを示せ。
+  \item 正の整数 $x,\ y$ と $0$ 以上の整数 $a,\ b$ が
   \[
-    x^3 - y^3 = 3(x - y)^2 + 14
+    x^3 + y^3 = 2^a \cdot 5^b
   \]
-  を満たす整数の組 $(x, y)$ をすべて求めよ。
+  を満たすとき，組 $(x,\ y,\ a,\ b)$ をすべて求めよ。
 \end{enumerate}
 
+% p.2 下書き用紙
 \isctdraftpage
 
 % ===== 第2問 (p.3) =====
 \probbox{2}{60点}
-座標空間において，原点 $\mathrm{O}(0,0,0)$ を中心とする半径 $1$ の球面 $S : x^2 + y^2 + z^2 = 1$ を考える。$S$ 上に2定点 $\mathrm{A}(1,0,0)$，$\mathrm{B}(0,1,0)$ をとり，動点 $\mathrm{P}(x, y, z)$ が条件 $z > 0$ を満たしながら $S$ 上を動くとする。
 
-\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=12pt]
-  \item 四面体 $\mathrm{OABP}$ の体積 $V$ を $z$ を用いて表し，$V$ の最大値を求めよ。
-  \item $\mathrm{PA}^2 + \mathrm{PB}^2 = 3$ を満たしながら点 $\mathrm{P}$ が $S$ の $z > 0$ の部分を動くとき，点 $\mathrm{P}$ の描く曲線の長さを求めよ。
-  \item (2) の条件のもとで，四面体 $\mathrm{OABP}$ の体積 $V$ の最大値と，そのときの点 $\mathrm{P}$ の座標を求めよ。
+座標空間において，連立不等式
+\[
+  x^2 + y^2 \le 1,\qquad y^2 + z^2 \le 1
+\]
+が表す立体を $K_0$ とし，$K_0$ の点 $(x,\ y,\ z)$ のうち $x + z \le 1$ を満たすもの全体からなる立体を $K$ とする。次の問いに答えよ。
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=14pt, topsep=8pt]
+  \item 立体 $K_0$ と平面 $x + z = 1$ の共通部分の面積を求めよ。
+  \item 立体 $K$ の体積を求めよ。
 \end{enumerate}
 
+% p.4 下書き用紙
 \isctdraftpage
 
 % ===== 第3問 (p.5) =====
 \probbox{3}{60点}
-実数 $t \ge 0$ を媒介変数として，座標平面上の曲線 $C$ を
-\[
-  x(t) = e^{-t}\cos t,\qquad y(t) = e^{-t}\sin t \qquad (t \ge 0)
-\]
-で定める。原点を $\mathrm{O}$，曲線 $C$ 上の点 $\mathrm{P}(t) = (x(t), y(t))$ とする。
 
-\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=12pt]
-  \item 任意の $t > 0$ に対して，位置ベクトル $\overrightarrow{\mathrm{OP}}(t)$ と速度ベクトル $\vec{v}(t) = (x'(t), y'(t))$ のなす角 $\alpha$ は $t$ によらず一定であることを示し，$\alpha$ の値を求めよ。
-  \item 曲線 $C$ の $0 \le t \le T$ の部分の長さ $L(T)$ を求め，極限値 $\lim_{T\to\infty} L(T)$ を求めよ。
-  \item 自然数 $k$ に対して，$2(k-1)\pi \le t \le 2k\pi$ の範囲で動径 $\mathrm{OP}(t)$ が掃く領域の面積 $S_k$ を求め，無限級数 $\displaystyle\sum_{k=1}^{\infty} S_k$ の和を求めよ。
+$xy$ 平面上で，曲線 $C:\; y = \dfrac{e^x + e^{-x}}{2}\ (x \ge 0)$ を考える。原点 $\mathrm{O}$ を通る直線 $y = ax\ (a > 0)$ が曲線 $C$ と接するとき，その接点の $x$ 座標を $\alpha\ (\alpha > 0)$ とする。次の問いに答えよ。ただし，自然対数の底 $e$ の値について必要ならば用いてよい事実は自ら証明すること。
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=14pt, topsep=8pt]
+  \item このような正の実数の組 $(a,\ \alpha)$ がただ $1$ 組存在することを示し，
+  \[
+    a = \frac{1}{\sqrt{\alpha^2 - 1}},\qquad 1 < \alpha < \frac{5}{4}
+  \]
+  が成り立つことを示せ。
+  \item 曲線 $C$，接線 $y = ax$，および $y$ 軸で囲まれた図形の面積を $S$ とし，この図形を $x$ 軸のまわりに $1$ 回転してできる立体の体積を $V$ とする。$S$ および $V$ をそれぞれ $\alpha$ のみを用いて表し，さらに
+  \[
+    \frac{V}{\pi S} > \frac{\sqrt{6}}{2}
+  \]
+  が成り立つことを示せ。
 \end{enumerate}
 
+% p.6 下書き用紙
 \isctdraftpage
 
 % ===== 第4問 (p.7) =====
 \probbox{4}{60点}
-複素数平面において，虚数単位を $i$ とする。$z \neq -i$ を満たす複素数 $z$ に対して，複素数 $w$ を
-\[
-  w = f(z) = \frac{z - i}{z + i}
-\]
-により定める。
 
-\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=12pt]
-  \item $z$ が実軸上を動くとき，点 $w = f(z)$ が描く図形を求めよ。また，$z$ の虚部が正（$\operatorname{Im}(z) > 0$）であることと $|w| < 1$ が同値であることを示せ。
-  \item $z$ が中心 $2i$，半径 $1$ の円周上を動くとき，点 $w = f(z)$ が描く図形を求めよ。
-  \item 複素数の数列 $\{z_n\}$ を $z_1 = 2i$，$z_{n+1} = \dfrac{2i z_n - 1}{z_n + 2i}$（$n = 1, 2, 3, \dots$）で定める。$w_n = f(z_n)$ とおくことにより，$w_n$ および $z_n$ の一般項を求めよ。
+複素数平面上の点 $z$ が単位円周 $|z| = 1$ 上を動くとき，複素数
+\[
+  w = z^2 + 2\overline{z}
+\]
+が描く曲線を $C$ とする。ただし，$\overline{z}$ は $z$ と共役な複素数を表す。次の問いに答えよ。
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=12pt, topsep=8pt]
+  \item 原点と曲線 $C$ 上の点との距離の最大値および最小値を求めよ。
+  \item 曲線 $C$ の長さを求めよ。
+  \item 曲線 $C$ で囲まれた図形の面積を求めよ。
 \end{enumerate}
 
+% p.8 下書き用紙
 \isctdraftpage
 
 % ===== 第5問 (p.9) =====
 \probbox{5}{60点}
-非負整数 $n$ に対して，定積分
-\[
-  I_n = \int_{0}^{\frac{\pi}{2}} \frac{\cos^{2n} x \sin x}{1 + \cos x}\,dx
-\]
-を考える。
 
-\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=12pt]
-  \item $I_0$ および $I_1$ の値を求めよ。
-  \item 任意の正の整数 $n$ に対して，
-  \[
-    I_{n-1} - I_n = \frac{1}{2n-1} - \frac{1}{2n}
-  \]
-  が成り立つことを示せ。
-  \item 任意の正の整数 $n$ に対して，
-  \[
-    \frac{1}{2(2n+1)} \le I_n \le \frac{1}{2(2n+1)} + \frac{1}{2(2n+1)(2n+2)}
-  \]
-  が成り立つことを示し，極限値 $\lim_{n\to\infty} n I_n$ を求めよ。
+自然数 $n$ に対して，定積分 $I_n$ を
+\[
+  I_n = \int_0^1 \frac{x^n}{1 + x^2}\,dx
+\]
+と定める。次の問いに答えよ。
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=14pt, topsep=8pt]
+  \item 極限 $\displaystyle\lim_{n\to\infty} n I_n$ および $\displaystyle\lim_{n\to\infty} n\left(n I_n - \frac{1}{2}\right)$ を求めよ。
+  \item 極限 $\displaystyle\lim_{n\to\infty} n^2\left(n I_n - \frac{1}{2}\right)$ を求めよ。
 \end{enumerate}
 
+% p.10 下書き用紙（最終ページ）
 \isctdraftpagelast
+
 \end{document}

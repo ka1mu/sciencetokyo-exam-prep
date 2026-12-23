@@ -83,6 +83,18 @@
 % 注意事項4番のデフォルト文言（物理・化学・英語の本番文言。数学のみ各texで上書き可）
 \newcommand{\isctitemfour}{解答はすべて各解答用紙の所定欄に明瞭に記入すること。}
 
+% 表紙右上の年度・回次表記（各texで上書き可）
+\newcommand{\isctroundheader}{令和9年度前期日程・対策予想問題}
+
+% 英語の本文空所・設問用 本番準拠ワイド矩形ボックス（2026実物準拠）
+\newcommand{\engblank}[1]{%
+  \begingroup
+  \setlength{\fboxrule}{0.65pt}%
+  \setlength{\fboxsep}{2.2pt}%
+  \fbox{\makebox[2.0em][c]{#1}}%
+  \endgroup
+}
+
 % 公式表紙マクロ（p.1）＋ 開始案内ページ（p.2）
 % #1: 科目タイトル（例：物\hspace{3.5em}理）
 % #2: 試験時間（例：120\quad 分）
@@ -93,7 +105,7 @@
   \newgeometry{top=25mm, bottom=16mm, left=31mm, right=31mm}
   \thispagestyle{empty}
   \begin{flushright}
-    {\normalsize （令和9年度前期日程・対策予想問題）}
+    {\normalsize （\isctroundheader）}
   \end{flushright}
   \vspace{14mm}
   \begin{center}
