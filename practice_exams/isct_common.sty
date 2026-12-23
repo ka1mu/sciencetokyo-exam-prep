@@ -271,23 +271,38 @@
     \draw[line width=1.0pt] (0,0) rectangle (11.0mm, 11.0mm);
   \end{tikzpicture}%
 }
-% 化学 2連空枠（22mm×11mm・中央細線0.5pt）
+% 化学 2連空枠（22mm×11mm・中央細線0.5pt）※本番は基本すべて2枠（3桁枠は不使用）
 \newcommand{\chemtwobox}{%
   \begin{tikzpicture}[baseline=0mm]
     \draw[line width=0.5pt] (11.0mm,0) -- (11.0mm,11.0mm);
     \draw[line width=1.0pt] (0,0) rectangle (22.0mm, 11.0mm);
   \end{tikzpicture}%
 }
-% 化学 3連空枠（33mm×11mm・中央細線0.5pt）
-\newcommand{\chemthreebox}{%
-  \begin{tikzpicture}[baseline=0mm]
-    \draw[line width=0.5pt] (11.0mm,0) -- (11.0mm,11.0mm);
-    \draw[line width=0.5pt] (22.0mm,0) -- (22.0mm,11.0mm);
-    \draw[line width=1.0pt] (0,0) rectangle (33.0mm, 11.0mm);
-  \end{tikzpicture}%
-}
 % 化学 小数点付き2枠（□.□）
 \newcommand{\chemdecbox}{\chemdigitbox\hspace{0.8mm}\raisebox{0.2mm}{\textbf{.}}\hspace{0.8mm}\chemdigitbox}
+% 化学 問題10用 文字式記入の大きな横長空枠（2024-2026本番準拠：56mm×15mm・太線1.0pt）
+\newcommand{\chemformulabox}{%
+  \begin{tikzpicture}[baseline=5.5mm]
+    \draw[line width=1.0pt] (0,0) rectangle (56.0mm, 15.0mm);
+  \end{tikzpicture}%
+}
+% 化学 分子式決定の記入例（#1:元素, #2:1桁目, #3:2桁目; 2桁枠）と1桁枠
+\newcommand{\chemmolexampletwo}[3]{%
+  \raisebox{0.8mm}{\rmfamily #1}\hspace{1mm}%
+  \begin{tikzpicture}[baseline=0mm]
+    \draw[line width=0.5pt] (9.0mm,0) -- (9.0mm,9.0mm);
+    \draw[line width=1.0pt] (0,0) rectangle (18.0mm, 9.0mm);
+    \node at (4.5mm,4.5mm) {\sffamily #2};
+    \node at (13.5mm,4.5mm) {\sffamily #3};
+  \end{tikzpicture}%
+}
+\newcommand{\chemmolexampleone}[2]{%
+  \raisebox{0.8mm}{\rmfamily #1}\hspace{1mm}%
+  \begin{tikzpicture}[baseline=0mm]
+    \draw[line width=1.0pt] (0,0) rectangle (9.0mm, 9.0mm);
+    \node at (4.5mm,4.5mm) {\sffamily #2};
+  \end{tikzpicture}%
+}
 
 % 化学 裏表紙（p.33）の公式「注意Ⅰ〜Ⅲ（解答例1〜4付き）」
 \newcommand{\chembackcover}{%
