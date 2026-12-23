@@ -24,31 +24,7 @@
 \probbox{2}{60点}
 座標空間において，原点 $\mathrm{O}(0,0,0)$ を中心とする半径 $1$ の球面 $S : x^2 + y^2 + z^2 = 1$ を考える。$S$ 上に2定点 $\mathrm{A}(1,0,0)$，$\mathrm{B}(0,1,0)$ をとり，動点 $\mathrm{P}(x, y, z)$ が条件 $z > 0$ を満たしながら $S$ 上を動くとする。
 
-\begin{center}
-\begin{tikzpicture}[scale=1.05, >=Stealth]
-  \draw[->] (0,0) -- (3.0,0) node[right] {$y$};
-  \draw[->] (0,0) -- (0,2.8) node[above] {$z$};
-  \draw[->] (0,0) -- (-1.8,-1.25) node[below left] {$x$};
-  % Sphere outline & equator (monochrome)
-  \draw[thick] (0,0) circle (2.0);
-  \draw[dashed] (2.0,0) arc[start angle=0, end angle=180, x radius=2.0, y radius=0.65];
-  \draw[thick] (-2.0,0) arc[start angle=180, end angle=360, x radius=2.0, y radius=0.65];
-  \coordinate (O) at (0,0);
-  \coordinate (A) at (-1.15,-0.53);
-  \coordinate (B) at (2.0,0);
-  \coordinate (P) at (0.65,1.55);
-  \draw[thick] (A) -- (B) -- (P) -- cycle;
-  \draw[dashed] (O) -- (P);
-  \draw[dashed] (O) -- (A);
-  \draw[dashed] (O) -- (B);
-  \fill (O) circle (1.6pt) node[below right] {$\mathrm{O}$};
-  \fill (A) circle (1.8pt) node[below left] {$\mathrm{A}$};
-  \fill (B) circle (1.8pt) node[below right] {$\mathrm{B}$};
-  \fill (P) circle (2.0pt) node[above right] {$\mathrm{P}$};
-\end{tikzpicture}
-\end{center}
-
-\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=10pt]
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=12pt]
   \item 四面体 $\mathrm{OABP}$ の体積 $V$ を $z$ を用いて表し，$V$ の最大値を求めよ。
   \item $\mathrm{PA}^2 + \mathrm{PB}^2 = 3$ を満たしながら点 $\mathrm{P}$ が $S$ の $z > 0$ の部分を動くとき，点 $\mathrm{P}$ の描く曲線の長さを求めよ。
   \item (2) の条件のもとで，四面体 $\mathrm{OABP}$ の体積 $V$ の最大値と，そのときの点 $\mathrm{P}$ の座標を求めよ。
@@ -64,21 +40,7 @@
 \]
 で定める。原点を $\mathrm{O}$，曲線 $C$ 上の点 $\mathrm{P}(t) = (x(t), y(t))$ とする。
 
-\begin{center}
-\begin{tikzpicture}[scale=1.25, >=Stealth]
-  \draw[->] (-1.2,0) -- (2.5,0) node[right] {$x$};
-  \draw[->] (0,-1.0) -- (0,1.6) node[above] {$y$};
-  \draw[thick, domain=0:9.42, samples=180, smooth] plot ({2.0*exp(-0.25*\x)*cos(\x r)}, {2.0*exp(-0.25*\x)*sin(\x r)});
-  \coordinate (P0) at (2.0,0);
-  \coordinate (P1) at ({2.0*exp(-0.25*1.1)*cos(1.1 r)}, {2.0*exp(-0.25*1.1)*sin(1.1 r)});
-  \draw[dashed] (0,0) -- (P1);
-  \fill (0,0) circle (1.4pt) node[below left] {$\mathrm{O}$};
-  \fill (P0) circle (1.6pt) node[below] {$(1,0)$};
-  \fill (P1) circle (1.8pt) node[above right] {$\mathrm{P}(t)$};
-\end{tikzpicture}
-\end{center}
-
-\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=10pt]
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=12pt]
   \item 任意の $t > 0$ に対して，位置ベクトル $\overrightarrow{\mathrm{OP}}(t)$ と速度ベクトル $\vec{v}(t) = (x'(t), y'(t))$ のなす角 $\alpha$ は $t$ によらず一定であることを示し，$\alpha$ の値を求めよ。
   \item 曲線 $C$ の $0 \le t \le T$ の部分の長さ $L(T)$ を求め，極限値 $\lim_{T\to\infty} L(T)$ を求めよ。
   \item 自然数 $k$ に対して，$2(k-1)\pi \le t \le 2k\pi$ の範囲で動径 $\mathrm{OP}(t)$ が掃く領域の面積 $S_k$ を求め，無限級数 $\displaystyle\sum_{k=1}^{\infty} S_k$ の和を求めよ。
@@ -94,32 +56,7 @@
 \]
 により定める。
 
-\begin{center}
-\begin{tikzpicture}[scale=1.05, >=Stealth]
-  % Left: z-plane
-  \begin{scope}
-    \draw[->] (-1.6,0) -- (1.8,0) node[right] {\small 実軸};
-    \draw[->] (0,-1.3) -- (0,1.6) node[above] {\small 虚軸};
-    \fill[pattern=north east lines, opacity=0.35] (-1.5,0) rectangle (1.6,1.45);
-    \draw[very thick] (-1.5,0) -- (1.6,0);
-    \fill (0,0.8) circle (1.8pt) node[right] {\small $i$};
-    \fill (0,-0.8) circle (1.8pt) node[right] {\small $-i$};
-    \node[below] at (0,-1.45) {\small $z$ 平面};
-  \end{scope}
-  \draw[->, thick] (2.2,0.2) -- (3.3,0.2) node[midway, above] {\small $w=f(z)$};
-  % Right: w-plane
-  \begin{scope}[xshift=5.3cm]
-    \draw[->] (-1.6,0) -- (1.8,0) node[right] {\small 実軸};
-    \draw[->] (0,-1.3) -- (0,1.6) node[above] {\small 虚軸};
-    \draw[thick, pattern=north east lines, opacity=0.35] (0,0) circle (1.0);
-    \draw[very thick] (0,0) circle (1.0);
-    \node[below right] at (1.0,0) {\small $1$};
-    \node[below] at (0,-1.45) {\small $w$ 平面};
-  \end{scope}
-\end{tikzpicture}
-\end{center}
-
-\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=10pt]
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=12pt]
   \item $z$ が実軸上を動くとき，点 $w = f(z)$ が描く図形を求めよ。また，$z$ の虚部が正（$\operatorname{Im}(z) > 0$）であることと $|w| < 1$ が同値であることを示せ。
   \item $z$ が中心 $2i$，半径 $1$ の円周上を動くとき，点 $w = f(z)$ が描く図形を求めよ。
   \item 複素数の数列 $\{z_n\}$ を $z_1 = 2i$，$z_{n+1} = \dfrac{2i z_n - 1}{z_n + 2i}$（$n = 1, 2, 3, \dots$）で定める。$w_n = f(z_n)$ とおくことにより，$w_n$ および $z_n$ の一般項を求めよ。

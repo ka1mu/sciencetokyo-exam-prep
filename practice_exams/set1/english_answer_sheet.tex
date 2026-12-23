@@ -7,73 +7,80 @@
   \noindent
   \begin{tikzpicture}
     \draw[line width=0.8pt] (0,0) rectangle (\textwidth, #3);
-    \pgfmathsetmacro{\step}{0.76}
+    \pgfmathsetmacro{\step}{0.74}
     \pgfmathsetmacro{\nlines}{int(floor(#3/\step)-1)}
     \foreach \i in {1,...,\nlines} {
       \draw[line width=0.35pt, gray!70] (0.12, \i*\step) -- (\textwidth-0.12, \i*\step);
     }
-  \end{tikzpicture}\par\vspace{5pt}
+  \end{tikzpicture}\par\vspace{4pt}
 }
 
 \begin{document}
 
 % ===== 大問 I 解答用紙 =====
-\anssheetheader{英\quad 語}{大問 I　1枚目 / 全2枚}
+\anssheetheader{英\quad 語（第1回）}{大問 I　1枚目 / 全2枚}
 
-\noindent\textbf{I-1}（65字以内の日本語・句読点も1字）\par\vspace{3pt}
+\noindent\textbf{I-1}（65字以内の日本語・句読点も1字）\par\vspace{2pt}
 \noindent\genkoyoshi{13}{5}
-\par\vspace{6pt}
+\par\vspace{5pt}
 
-\ruledbox{I-2}{（下線部 (1) の和訳）}{2.5}
-\ruledbox{I-3}{（下線部 (2) の和訳）}{2.5}
-\ruledbox{I-4}{（下線部 (3) の英訳）}{2.3}
-
-\noindent
-\begin{tabular}{|c|p{14mm}|}
-  \hline
-  \textbf{I-5} & \rule{0pt}{12pt} \\
-  \hline
-\end{tabular}
-\quad
-\begin{tabular}{|c|p{10mm}|p{10mm}|p{10mm}|}
-  \hline
-  \textbf{I-6}（3つ） & \rule{0pt}{12pt} & & \\
-  \hline
-\end{tabular}
-\quad
-\begin{tabular}{|c|p{14mm}|}
-  \hline
-  \textbf{I-7} & \rule{0pt}{12pt} \\
-  \hline
-\end{tabular}
-
-\anssheetfooter{英語 1/2}
-
-\newpage
-% ===== 大問 II 解答用紙 =====
-\anssheetheader{英\quad 語}{大問 II　2枚目 / 全2枚}
-
-\noindent\textbf{II-1}（35字以内の日本語・句読点も1字）\par\vspace{3pt}
-\noindent\genkoyoshi{12}{3}
-\par\vspace{8pt}
-
-\ruledbox{II-2}{（下線部 (1) の和訳）}{2.6}
-\ruledbox{II-3}{（下線部 (2) の和訳）}{2.6}
-\ruledbox{II-4}{（下線部 (3) の英訳）}{2.4}
+\ruledbox{I-2}{（下線部 (1) の和訳）}{2.35}
+\ruledbox{I-3}{（下線部 (2) の和訳）}{2.35}
+\ruledbox{I-4}{（下線部 (3) の英訳）}{2.15}
 
 \noindent
-\begin{tabular}{|c|p{18mm}|}
+\begin{tabular}{|c|c|c|c|c|c|}
   \hline
-  \textbf{II-5} & \rule{0pt}{12pt} \\
+  \textbf{I-5} & A & B & C & D & E \\
+  \hline
+  番号 & \rule{0pt}{11pt}\hspace{7mm} & \hspace{7mm} & \hspace{7mm} & \hspace{7mm} & \hspace{7mm} \\
+  \hline
+\end{tabular}
+\par\vspace{4pt}
+\noindent
+\begin{tabular}{|c|c|c|}
+  \hline
+  \textbf{I-6} & ① & ② \\
+  \hline
+  番号 & \rule{0pt}{11pt}\hspace{9mm} & \hspace{9mm} \\
   \hline
 \end{tabular}
 \qquad
-\begin{tabular}{|c|p{14mm}|p{14mm}|}
+\begin{tabular}{|c|p{11mm}|p{11mm}|p{11mm}|}
   \hline
-  \textbf{II-6}（2つ） & \rule{0pt}{12pt} & \\
+  \textbf{I-7}（3つ） & \rule{0pt}{11pt} & & \\
   \hline
 \end{tabular}
 
-\anssheetfooter{英語 2/2}
+\anssheetfooter{英語・第1回 1/2}
+
+\newpage
+% ===== 大問 II 解答用紙 =====
+\anssheetheader{英\quad 語（第1回）}{大問 II　2枚目 / 全2枚}
+
+\noindent\textbf{II-1}（35字以内の日本語・句読点も1字）\par\vspace{2pt}
+\noindent\genkoyoshi{12}{3}
+\par\vspace{6pt}
+
+\ruledbox{II-2}{（下線部 (1) の和訳）}{2.5}
+\ruledbox{II-3}{（下線部 (2) の和訳）}{2.5}
+\ruledbox{II-4}{（下線部 (3) の英訳）}{2.3}
+
+\noindent
+\begin{tabular}{|c|c|c|c|c|c|}
+  \hline
+  \textbf{II-5} & A & B & C & D & E \\
+  \hline
+  番号 & \rule{0pt}{11pt}\hspace{7mm} & \hspace{7mm} & \hspace{7mm} & \hspace{7mm} & \hspace{7mm} \\
+  \hline
+\end{tabular}
+\qquad
+\begin{tabular}{|c|p{12mm}|p{12mm}|}
+  \hline
+  \textbf{II-6}（2つ） & \rule{0pt}{11pt} & \\
+  \hline
+\end{tabular}
+
+\anssheetfooter{英語・第1回 2/2}
 
 \end{document}
