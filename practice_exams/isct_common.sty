@@ -80,6 +80,9 @@
   \end{tikzpicture}%
 }
 
+% 注意事項4番のデフォルト文言（物理・化学・英語の本番文言。数学のみ各texで上書き可）
+\newcommand{\isctitemfour}{解答はすべて各解答用紙の所定欄に明瞭に記入すること。}
+
 % 公式表紙マクロ（p.1）＋ 開始案内ページ（p.2）
 % #1: 科目タイトル（例：物\hspace{3.5em}理）
 % #2: 試験時間（例：120\quad 分）
@@ -94,7 +97,7 @@
   \end{flushright}
   \vspace{14mm}
   \begin{center}
-    {\fontsize{26}{30}\selectfont #1}\\[12mm]
+    {\fontsize{21.5}{26}\selectfont #1}\\[12mm]
     {\fontsize{14.5}{18}\selectfont #2}
   \end{center}
   \vspace{20mm}
@@ -103,7 +106,7 @@
     \item 試験開始の合図までこの冊子を開かないこと。
     \item 問題冊子は #3 ページ，解答用紙は #4 ページである。
     \item 各解答用紙の上の枠内には，{\sffamily\bfseries 受験番号}を記入し，下の枠内には，受験番号の{\sffamily\bfseries 下2桁}の数字を忘れずに記入すること。
-    \item 解答はすべて各解答用紙の所定欄に明瞭に記入すること。裏面は採点の対象としない。
+    \item \isctitemfour
     #5
     \item 問題冊子および解答用紙は切りはなさないこと。
     \item 解答用紙に記入する受験番号の数字の字体は，下記の例にならい，明瞭に記入すること。
