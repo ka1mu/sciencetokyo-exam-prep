@@ -3,20 +3,23 @@
 \geometry{top=18mm, bottom=18mm, left=19mm, right=19mm}
 \pagestyle{empty}
 
-\newcommand{\digitbox}[1]{%
-  \begin{tabular}{|c|}
-    \hline
-    \scriptsize #1 \\
-    \hline
-    \rule{0pt}{12pt}\hspace{6.2mm} \\
-    \hline
-  \end{tabular}%
+% 本番準拠：カタカナなしの空枠正方形（解答用紙サイズ 7.5mm角）
+\newcommand{\ansbox}{%
+  \begin{tikzpicture}[baseline=0mm]
+    \draw[line width=0.85pt] (0,0) rectangle (7.5mm, 7.5mm);
+  \end{tikzpicture}%
 }
-
+\newcommand{\anstwobox}{%
+  \begin{tikzpicture}[baseline=0mm]
+    \draw[line width=0.45pt] (7.5mm,0) -- (7.5mm,7.5mm);
+    \draw[line width=0.85pt] (0,0) rectangle (15.0mm, 7.5mm);
+  \end{tikzpicture}%
+}
+\newcommand{\ansdecbox}{\ansbox\hspace{0.5mm}\textbf{.}\hspace{0.5mm}\ansbox}
 \newcommand{\choicebox}[1]{%
-  \begin{tabular}{|c|p{9mm}|p{9mm}|}
+  \begin{tabular}{|c|p{8.5mm}|p{8.5mm}|}
     \hline
-    \small\textbf{問題 #1} & \rule{0pt}{12pt} & \\
+    \small{\sffamily\bfseries 問題 #1} & \rule{0pt}{12pt} & \\
     \hline
   \end{tabular}%
 }
@@ -24,52 +27,52 @@
 \begin{document}
 \anssheetheader{化\quad 学}{1枚目 / 全1枚}
 
-\noindent\textbf{第Ⅰ問}（50点満点）
+\noindent{\sffamily\bfseries 第\,}{\rmfamily\bfseries I}{\sffamily\bfseries \,問}（50点満点）
 \par\vspace{4pt}
 \noindent
 \choicebox{1}\quad\choicebox{2}\quad\choicebox{5}
-\par\vspace{5pt}
+\par\vspace{6pt}
 \noindent
-\textbf{問題 3：}\; 問i \digitbox{ア}\,\textbf{.}\,\digitbox{イ}\;$\mathrm{g}$ \quad 問ii \digitbox{ウ}\,\textbf{.}\,\digitbox{エ}\;$\mathrm{g}$
-\par\vspace{5pt}
+{\sffamily\bfseries 問題 3：}\; {\sffamily\bfseries 問}{\rmfamily\bfseries i}\;\ansdecbox\;$\mathrm{g}$ \qquad {\sffamily\bfseries 問}{\rmfamily\bfseries ii}\;\ansdecbox\;$\mathrm{g}$
+\par\vspace{6pt}
 \noindent
-\textbf{問題 4：}\; \digitbox{オ}\,\textbf{.}\,\digitbox{カ}\;$\times 10^{-}$\textsuperscript{\digitbox{キ}}\;$\mathrm{mol/L}$
+{\sffamily\bfseries 問題 4：}\; $[\mathrm{Cl^-}] = \;$\ansdecbox\;$\times 10^{-5}\;\mathrm{mol/L}$
 
-\vspace{8pt}\hrule\vspace{8pt}
+\vspace{7pt}\hrule\vspace{7pt}
 
-\noindent\textbf{第Ⅱ問}（50点満点）
+\noindent{\sffamily\bfseries 第\,}{\rmfamily\bfseries II}{\sffamily\bfseries \,問}（50点満点）
 \par\vspace{4pt}
 \noindent
 \choicebox{6}\quad\choicebox{7}
-\par\vspace{5pt}
+\par\vspace{6pt}
 \noindent
-\textbf{問題 8：}\; \digitbox{ク}\,\textbf{.}\,\digitbox{ケ}\;$\times 10$\textsuperscript{\digitbox{コ}}
+{\sffamily\bfseries 問題 8：}\; \ansdecbox\;$\times 10^{3}\;\mathrm{L^2/(mol^2\cdot s)}$
 \qquad
-\textbf{問題 9：}\; \digitbox{サ}\,\textbf{.}\,\digitbox{シ}\;$\times 10$\textsuperscript{\digitbox{ス}}
-\par\vspace{5pt}
+{\sffamily\bfseries 問題 9：}\; \ansdecbox\;$\times 10^{5}\;\mathrm{Pa}$
+\par\vspace{6pt}
 \noindent
 \begin{tabular}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}
   \hline
-  \small\textbf{問題 10}（凝縮の判定理由・計算過程と全圧［有効数字2桁］） \\
-  \rule{0pt}{24mm} \\
+  \small{\sffamily\bfseries 問題 10}（凝縮の判定理由・計算過程と全圧［有効数字2桁］） \\
+  \rule{0pt}{27mm} \\
   \hline
 \end{tabular}
 
-\vspace{8pt}\hrule\vspace{8pt}
+\vspace{7pt}\hrule\vspace{7pt}
 
-\noindent\textbf{第Ⅲ問}（50点満点）
+\noindent{\sffamily\bfseries 第\,}{\rmfamily\bfseries III}{\sffamily\bfseries \,問}（50点満点）
 \par\vspace{4pt}
 \noindent
-\textbf{問題 11：}\; 全異性体 \digitbox{セ} 種類　／　不斉炭素あり \digitbox{ソ} 種類
-\par\vspace{5pt}
+{\sffamily\bfseries 問題 11：}\; {\sffamily\bfseries 問}{\rmfamily\bfseries i}\;\anstwobox\;種類 \qquad {\sffamily\bfseries 問}{\rmfamily\bfseries ii}\;\ansbox\;種類
+\par\vspace{6pt}
 \noindent
 \choicebox{12}\quad\choicebox{13}\quad\choicebox{14}
-\par\vspace{5pt}
+\par\vspace{6pt}
 \noindent
 \begin{tabular}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}
   \hline
-  \small\textbf{問題 15}（芳香族エステル $\mathrm{X}$ の構造式） \\
-  \rule{0pt}{22mm} \\
+  \small{\sffamily\bfseries 問題 15}（芳香族エステル $\mathrm{X}$ の構造式） \\
+  \rule{0pt}{25mm} \\
   \hline
 \end{tabular}
 

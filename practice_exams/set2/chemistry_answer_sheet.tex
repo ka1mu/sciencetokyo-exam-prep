@@ -3,20 +3,29 @@
 \geometry{top=18mm, bottom=18mm, left=19mm, right=19mm}
 \pagestyle{empty}
 
-\newcommand{\digitbox}[1]{%
-  \begin{tabular}{|c|}
-    \hline
-    \scriptsize #1 \\
-    \hline
-    \rule{0pt}{12pt}\hspace{6.2mm} \\
-    \hline
-  \end{tabular}%
+\newcommand{\ansbox}{%
+  \begin{tikzpicture}[baseline=0mm]
+    \draw[line width=0.85pt] (0,0) rectangle (7.5mm, 7.5mm);
+  \end{tikzpicture}%
 }
-
+\newcommand{\anstwobox}{%
+  \begin{tikzpicture}[baseline=0mm]
+    \draw[line width=0.45pt] (7.5mm,0) -- (7.5mm,7.5mm);
+    \draw[line width=0.85pt] (0,0) rectangle (15.0mm, 7.5mm);
+  \end{tikzpicture}%
+}
+\newcommand{\ansthreebox}{%
+  \begin{tikzpicture}[baseline=0mm]
+    \draw[line width=0.45pt] (7.5mm,0) -- (7.5mm,7.5mm);
+    \draw[line width=0.45pt] (15.0mm,0) -- (15.0mm,7.5mm);
+    \draw[line width=0.85pt] (0,0) rectangle (22.5mm, 7.5mm);
+  \end{tikzpicture}%
+}
+\newcommand{\ansdecbox}{\ansbox\hspace{0.5mm}\textbf{.}\hspace{0.5mm}\ansbox}
 \newcommand{\choicebox}[1]{%
-  \begin{tabular}{|c|p{9mm}|p{9mm}|}
+  \begin{tabular}{|c|p{8.5mm}|p{8.5mm}|}
     \hline
-    \small\textbf{問題 #1} & \rule{0pt}{12pt} & \\
+    \small{\sffamily\bfseries 問題 #1} & \rule{0pt}{12pt} & \\
     \hline
   \end{tabular}%
 }
@@ -24,52 +33,52 @@
 \begin{document}
 \anssheetheader{化\quad 学（第2回）}{1枚目 / 全1枚}
 
-\noindent\textbf{第Ⅰ問}（50点満点）
+\noindent{\sffamily\bfseries 第\,}{\rmfamily\bfseries I}{\sffamily\bfseries \,問}（50点満点）
 \par\vspace{4pt}
 \noindent
 \choicebox{1}\quad\choicebox{2}\quad\choicebox{5}
-\par\vspace{5pt}
+\par\vspace{6pt}
 \noindent
-\textbf{問題 3：}\; \digitbox{ア}\,\textbf{.}\,\digitbox{イ}\digitbox{ウ}\;$\mathrm{mol/L}$
-\par\vspace{5pt}
+{\sffamily\bfseries 問題 3：}\; \ansdecbox\;$\times 10^{-1}\;\mathrm{mol/L}$
+\par\vspace{6pt}
 \noindent
-\textbf{問題 4：}\; 問i \digitbox{エ}\digitbox{オ}\;$\mathrm{mL}$ \quad 問ii $0.0$\digitbox{カ}\digitbox{キ}\;$\mathrm{mol/L}$
+{\sffamily\bfseries 問題 4：}\; {\sffamily\bfseries 問}{\rmfamily\bfseries i}\;\anstwobox\;$\mathrm{mL}$ \qquad {\sffamily\bfseries 問}{\rmfamily\bfseries ii}\;\ansdecbox\;$\times 10^{-2}\;\mathrm{mol/L}$
 
-\vspace{8pt}\hrule\vspace{8pt}
+\vspace{7pt}\hrule\vspace{7pt}
 
-\noindent\textbf{第Ⅱ問}（50点満点）
+\noindent{\sffamily\bfseries 第\,}{\rmfamily\bfseries II}{\sffamily\bfseries \,問}（50点満点）
 \par\vspace{4pt}
 \noindent
 \choicebox{6}\quad\choicebox{7}
-\par\vspace{5pt}
+\par\vspace{6pt}
 \noindent
-\textbf{問題 8：}\; $-$\digitbox{ク}\digitbox{ケ}\digitbox{コ}\;$\mathrm{kJ}$
+{\sffamily\bfseries 問題 8：}\; $\Delta H = -\;$\ansthreebox\;$\mathrm{kJ}$
 \qquad
-\textbf{問題 9：}\; \digitbox{サ}\digitbox{シ}\digitbox{ス}\;$\mathrm{mL}$
-\par\vspace{5pt}
+{\sffamily\bfseries 問題 9：}\; \ansdecbox\;$\times 10^{2}\;\mathrm{mL}$
+\par\vspace{6pt}
 \noindent
 \begin{tabular}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}
   \hline
-  \small\textbf{問題 10}（計算過程と分子量［有効数字3桁］） \\
-  \rule{0pt}{30mm} \\
+  \small{\sffamily\bfseries 問題 10}（計算過程と分子量［有効数字3桁］） \\
+  \rule{0pt}{27mm} \\
   \hline
 \end{tabular}
 
-\vspace{8pt}\hrule\vspace{8pt}
+\vspace{7pt}\hrule\vspace{7pt}
 
-\noindent\textbf{第Ⅲ問}（50点満点）
+\noindent{\sffamily\bfseries 第\,}{\rmfamily\bfseries III}{\sffamily\bfseries \,問}（50点満点）
 \par\vspace{4pt}
 \noindent
-\textbf{問題 11：}\; 全異性体 \digitbox{セ} 種類　／　鎖式アルケン \digitbox{ソ} 種類
-\par\vspace{5pt}
+{\sffamily\bfseries 問題 11：}\; {\sffamily\bfseries 問}{\rmfamily\bfseries i}\;\anstwobox\;種類 \qquad {\sffamily\bfseries 問}{\rmfamily\bfseries ii}\;\ansbox\;種類
+\par\vspace{6pt}
 \noindent
 \choicebox{12}\quad\choicebox{13}\quad\choicebox{14}
-\par\vspace{5pt}
+\par\vspace{6pt}
 \noindent
 \begin{tabular}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}
   \hline
-  \small\textbf{問題 15}（芳香族化合物 $\mathrm{X}$ の構造式） \\
-  \rule{0pt}{28mm} \\
+  \small{\sffamily\bfseries 問題 15}（芳香族化合物 $\mathrm{X}$ の構造式） \\
+  \rule{0pt}{25mm} \\
   \hline
 \end{tabular}
 

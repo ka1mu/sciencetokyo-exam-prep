@@ -202,3 +202,183 @@
     \fbox{\parbox[c][5.4mm][c]{13.5mm}{\centering\scriptsize （#1）}}%
   }%
 }
+
+% =====================================================
+% 化学専用の公式マクロ群（2025-2026 化学冊子完全準拠）
+% =====================================================
+
+% 化学専用表紙マクロ（#1: 年度表記, #2: 本文ページ数）
+\newcommand{\isctchemcover}[2]{%
+  \newgeometry{top=25mm, bottom=16mm, left=31mm, right=31mm}
+  \thispagestyle{empty}
+  \begin{flushright}
+    {\normalsize （#1）}
+  \end{flushright}
+  \vspace{14mm}
+  \begin{center}
+    {\fontsize{21.5}{26}\selectfont 化\hspace{3.5em}学}\\[12mm]
+    {\fontsize{14.5}{18}\selectfont 120\quad 分}
+  \end{center}
+  \vspace{18mm}
+  \noindent{\sffamily\bfseries\normalsize 注\hspace{0.9em}意\hspace{0.9em}事\hspace{0.9em}項}
+  \begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=3.5pt, topsep=5pt]
+    \item 試験開始の合図までこの問題冊子を開かないこと。
+    \item 本問題冊子は #2 ページ，解答用紙は 1 ページである。
+    \item 各解答用紙の右上枠内には，{\sffamily\bfseries 受験番号}を記入し，左上段の枠内には，受験番号の{\sffamily\bfseries 下2桁}の数字を忘れずに記入すること。
+    \item 解答はすべて解答用紙の所定欄に明瞭に記入すること。
+    \item 問題冊子は切りはなさないこと。
+    \item 解答用紙に記入する受験番号および解答の数字の字体は，下記の例にならい，明瞭に記入すること。
+  \end{enumerate}
+  \vspace{3mm}
+  \begin{center}
+    \isctdigitsample
+  \end{center}
+  \vspace{2mm}
+  \begin{enumerate}[label=\arabic*., start=7, leftmargin=2.2em, itemsep=3.5pt, topsep=2pt]
+    \item 解答上の注意は，裏表紙に記載してあるので，この問題冊子を裏返して必ず読むこと。ただし，問題冊子を開いてはいけない。
+  \end{enumerate}
+  \vfill
+  \begin{center}
+    {\footnotesize \copyright\ 2026 Kazusa Kondo — Science Tokyo Exam Prep}
+  \end{center}
+  \restoregeometry
+  \newpage
+  % p.2: 公式中扉
+  \thispagestyle{empty}
+  \vspace*{18mm}
+  \begin{center}
+    {\normalsize 試験問題は，つぎのページより始まります。}
+  \end{center}
+  \newpage
+  \setcounter{page}{1}
+}
+
+% 化学 大問見出し（第I問・第II問・第III問：ゴシック太字の「第」「問」＋セリフ太字ローマ数字）
+\newcommand{\chemsec}[1]{%
+  \noindent{\sffamily\bfseries\fontsize{13.5}{16}\selectfont 第\,}{\rmfamily\bfseries\fontsize{13.5}{16}\selectfont #1}{\sffamily\bfseries\fontsize{13.5}{16}\selectfont \,問}\quad（50点満点）\par\vspace{8pt}%
+}
+
+% 化学 問題番号（ゴシック太字数字）
+\newcommand{\chemq}[1]{\noindent{\sffamily\bfseries\fontsize{11.5}{14}\selectfont #1}\quad}
+
+% 化学 問 / 問i / 問ii 見出し
+\newcommand{\chemtoi}{\noindent{\sffamily\bfseries 問}\quad}
+\newcommand{\chemtoii}[1]{\noindent{\sffamily\bfseries 問}{\rmfamily\bfseries #1}\quad}
+
+% 化学 本番準拠の大きな空枠正方形（カタカナなし・11mm角・太線1.0pt）
+\newcommand{\chemdigitbox}{%
+  \begin{tikzpicture}[baseline=0mm]
+    \draw[line width=1.0pt] (0,0) rectangle (11.0mm, 11.0mm);
+  \end{tikzpicture}%
+}
+% 化学 2連空枠（22mm×11mm・中央細線0.5pt）
+\newcommand{\chemtwobox}{%
+  \begin{tikzpicture}[baseline=0mm]
+    \draw[line width=0.5pt] (11.0mm,0) -- (11.0mm,11.0mm);
+    \draw[line width=1.0pt] (0,0) rectangle (22.0mm, 11.0mm);
+  \end{tikzpicture}%
+}
+% 化学 3連空枠（33mm×11mm・中央細線0.5pt）
+\newcommand{\chemthreebox}{%
+  \begin{tikzpicture}[baseline=0mm]
+    \draw[line width=0.5pt] (11.0mm,0) -- (11.0mm,11.0mm);
+    \draw[line width=0.5pt] (22.0mm,0) -- (22.0mm,11.0mm);
+    \draw[line width=1.0pt] (0,0) rectangle (33.0mm, 11.0mm);
+  \end{tikzpicture}%
+}
+% 化学 小数点付き2枠（□.□）
+\newcommand{\chemdecbox}{\chemdigitbox\hspace{0.8mm}\raisebox{0.2mm}{\textbf{.}}\hspace{0.8mm}\chemdigitbox}
+
+% 化学 裏表紙（p.33）の公式「注意Ⅰ〜Ⅲ（解答例1〜4付き）」
+\newcommand{\chembackcover}{%
+  \thispagestyle{empty}
+  \noindent 化学の問題は大きな3つのグループ，{\sffamily\bfseries 第\,}{\rmfamily\bfseries I}{\sffamily\bfseries \,問}（問題1〜5），{\sffamily\bfseries 第\,}{\rmfamily\bfseries II}{\sffamily\bfseries \,問}（問題6〜10），{\sffamily\bfseries 第\,}{\rmfamily\bfseries III}{\sffamily\bfseries \,問}（問題11〜15）から構成されている。
+
+  \vspace{10pt}
+  \noindent{\sffamily\bfseries 注意}{\rmfamily\bfseries I}\quad 問題1，問題2，問題5，問題6，問題7，問題12，問題13，問題14については，\underLine{1つまたは2つの正答}がある。解答用紙の所定の枠の中に，正答の\underLine{番号}を記入せよ。
+
+  \vspace{5pt}
+  \noindent 解答例：{\sffamily\bfseries 1}\quad 水はどんな元素からできているか。\\[4pt]
+  \begin{minipage}[c]{0.40\textwidth}
+    \hspace*{2.2em}1.\ 水素と窒素\\
+    \hspace*{2.2em}2.\ 炭素と酸素\\
+    \hspace*{2.2em}3.\ 水素と酸素\\
+    \hspace*{2.2em}4.\ 窒素と酸素
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.56\textwidth}
+    \centering
+    \begin{tikzpicture}[x=10mm, y=10mm]
+      \node at (1, 1.38) {\sffamily\bfseries 1};
+      \draw[line width=0.5pt] (1,0) -- (1,1);
+      \draw[line width=1.0pt] (0,0) rectangle (2,1);
+      \node at (1.5,0.5) {\sffamily 3};
+      \node at (2.8,0.5) {\small または};
+      \node at (4.6, 1.38) {\sffamily\bfseries 1};
+      \draw[line width=0.5pt] (4.6,0) -- (4.6,1);
+      \draw[line width=1.0pt] (3.6,0) rectangle (5.6,1);
+      \node at (4.1,0.5) {\sffamily 3};
+    \end{tikzpicture}
+  \end{minipage}
+
+  \vspace{6pt}
+  \noindent 解答例：{\sffamily\bfseries 2}\quad 水を構成している元素は，つぎのうちどれか。\\[4pt]
+  \begin{minipage}[c]{0.40\textwidth}
+    \hspace*{2.2em}1.\ 水素\\
+    \hspace*{2.2em}2.\ 炭素\\
+    \hspace*{2.2em}3.\ 窒素\\
+    \hspace*{2.2em}4.\ 酸素
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.56\textwidth}
+    \centering
+    \begin{tikzpicture}[x=10mm, y=10mm]
+      \node at (1, 1.38) {\sffamily\bfseries 2};
+      \draw[line width=0.5pt] (1,0) -- (1,1);
+      \draw[line width=1.0pt] (0,0) rectangle (2,1);
+      \node at (0.5,0.5) {\sffamily 1};
+      \node at (1.5,0.5) {\sffamily 4};
+      \node at (2.8,0.5) {\small または};
+      \node at (4.6, 1.38) {\sffamily\bfseries 2};
+      \draw[line width=0.5pt] (4.6,0) -- (4.6,1);
+      \draw[line width=1.0pt] (3.6,0) rectangle (5.6,1);
+      \node at (4.1,0.5) {\sffamily 4};
+      \node at (5.1,0.5) {\sffamily 1};
+    \end{tikzpicture}
+  \end{minipage}
+
+  \vspace{9pt}
+  \noindent{\sffamily\bfseries 注意}{\rmfamily\bfseries II}\quad 問題10，問題15については，指示にしたがって解答用紙の所定の枠の中に適切な数値や式あるいは構造を記せ。
+
+  \vspace{9pt}
+  \noindent{\sffamily\bfseries 注意}{\rmfamily\bfseries III}\quad その他の問については，解答用紙の所定の枠の中に，0から9までの適当な数字を1枠に1つ記入せよ。
+
+  \vspace{5pt}
+  \noindent 解答例：{\sffamily\bfseries 3}\quad ベンゼン分子は何個の炭素原子で構成されているか。
+  \begin{center}
+    \begin{tikzpicture}[x=10mm, y=10mm]
+      \node at (1, 1.38) {\sffamily\bfseries 3};
+      \draw[line width=0.5pt] (1,0) -- (1,1);
+      \draw[line width=1.0pt] (0,0) rectangle (2,1);
+      \node at (0.5,0.5) {\sffamily 0};
+      \node at (1.5,0.5) {\sffamily 6};
+    \end{tikzpicture}
+  \end{center}
+
+  \noindent 解答例：{\sffamily\bfseries 4}\quad つぎの問に答えよ。\\
+  \hspace*{2.2em}{\sffamily\bfseries 問}{\rmfamily\bfseries i}\quad 水分子には何個の水素原子が含まれているか。\\
+  \hspace*{2.2em}{\sffamily\bfseries 問}{\rmfamily\bfseries ii}\quad 水分子には何個の酸素原子が含まれているか。
+  \begin{center}
+    \begin{tikzpicture}[x=10mm, y=10mm]
+      \draw[line width=0.5pt] (0.5,1.45) -- (0.5,1.82) -- (1.45,1.82);
+      \node at (1.75,1.82) {\sffamily\bfseries 4};
+      \draw[line width=0.5pt] (2.05,1.82) -- (3.0,1.82) -- (3.0,1.45);
+      \node at (0.5,1.25) {\rmfamily\bfseries i};
+      \node at (3.0,1.25) {\rmfamily\bfseries ii};
+      \draw[line width=1.0pt] (0,0) rectangle (1,1);
+      \node at (0.5,0.5) {\sffamily 2};
+      \node[right] at (1.05,0.12) {\small 個};
+      \draw[line width=1.0pt] (2.5,0) rectangle (3.5,1);
+      \node at (3.0,0.5) {\sffamily 1};
+      \node[right] at (3.55,0.12) {\small 個};
+    \end{tikzpicture}
+  \end{center}
+}
