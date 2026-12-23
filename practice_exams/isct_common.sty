@@ -86,14 +86,24 @@
 % 表紙右上の年度・回次表記（各texで上書き可）
 \newcommand{\isctroundheader}{令和9年度前期日程・対策予想問題}
 
-% 英語の本文空所・設問用 本番準拠ワイド矩形ボックス（2026実物準拠）
+% 英語の本文空所・設問用 本番準拠ワイド矩形ボックス（2026実物準拠：幅14mm×高5.3mm）
 \newcommand{\engblank}[1]{%
   \begingroup
-  \setlength{\fboxrule}{0.65pt}%
-  \setlength{\fboxsep}{2.2pt}%
-  \fbox{\makebox[2.0em][c]{#1}}%
+  \setlength{\fboxrule}{0.75pt}%
+  \setlength{\fboxsep}{0pt}%
+  \raisebox{-0.35mm}{\fbox{\parbox[c][5.3mm][c]{14.0mm}{\centering\rmfamily\normalsize #1}}}%
   \endgroup
 }
+
+% 英語 大問見出し（2026実物準拠：枠なしセリフ太字ローマ数字＋「次の英文を読んで，以下の設問に答えよ。（80点）」）
+\newcommand{\engsec}[2]{%
+  \noindent{\rmfamily\bfseries\fontsize{12.5}{15}\selectfont #1}\hspace{1.3em}{\small 次の英文を読んで，以下の設問に答えよ。（#2）}\par\vspace{16pt}%
+}
+
+% 英語 本文下線部マクロ（2026実物準拠：先頭左下に (1) を配置）
+\newcommand{\engul}[2]{{\raisebox{-0.75ex}{\fontsize{7.5}{8}\selectfont (#1)}}\hspace{0.15em}\underLine{#2}}
+% 英語 本文中の日本語下線部（2026実物準拠：英文の高さに揃えたやや小さめ明朝）
+\newcommand{\enguljp}[2]{{\raisebox{-0.75ex}{\fontsize{7.5}{8}\selectfont (#1)}}\hspace{0.15em}\underLine{{\fontsize{8.8}{13}\selectfont #2}}}
 
 % 公式表紙マクロ（p.1）＋ 開始案内ページ（p.2）
 % #1: 科目タイトル（例：物\hspace{3.5em}理）
