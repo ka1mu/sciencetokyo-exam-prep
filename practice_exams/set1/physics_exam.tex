@@ -224,7 +224,29 @@
 
 \textbf{〔D〕} 〔C〕の運動において，十分に時間が経過した後の極限状態を考える。
 \begin{enumerate}[label=(\alph*), start=8, leftmargin=2.2em, itemsep=6pt]
-  \item 相対速度 $u(t) = v_{\mathrm{P}}(t) - v_{\mathrm{Q}}(t)$ の満たす運動方程式を記し，十分に時間が経過した後の $u(\infty)$ と総ジュール熱 $Q_{\text{total}}$ を求めよ。また，横軸を時刻 $t$，縦軸を相対速度 $u(t)$ として，$t \ge 0$ における $u(t)$ のグラフの概形を導出過程欄に描け。
+  \item 相対速度 $u(t) = v_{\mathrm{P}}(t) - v_{\mathrm{Q}}(t)$ の満たす運動方程式を記し，十分に時間が経過した後の $u(\infty)$ と総ジュール熱 $Q_{\text{total}}$ を求めよ。また，$t \ge 0$ における $u(t)$ の時間変化を表すグラフの概形として最も適切なものを，図4の選択肢 ①〜⑧ の中から選び，番号で答えよ。
+
+  \begin{center}
+  \begin{tikzpicture}[scale=0.62, >=Stealth]
+    \foreach \idx/\gx/\gy in {1/0/2.6, 2/3.8/2.6, 3/7.6/2.6, 4/11.4/2.6, 5/0/0, 6/3.8/0, 7/7.6/0, 8/11.4/0} {
+      \begin{scope}[xshift=\gx cm, yshift=\gy cm]
+        \draw[->] (0,0) -- (2.7,0) node[right] {\tiny $t$};
+        \draw[->] (0,-0.2) -- (0,1.75) node[above] {\tiny $u$};
+        \node[below left] at (0,0) {\tiny $O$};
+        \node[above right] at (0.05,1.35) {\scriptsize \textcircled{\tiny\idx}};
+        \ifnum\idx=1 \draw[thick] (0,1.3) .. controls (0.5,0.4) and (1.2,0.08) .. (2.5,0.03); \fi % exp decay (CORRECT)
+        \ifnum\idx=2 \draw[thick] (0,1.3) -- (2.2,0); \fi % linear to 0
+        \ifnum\idx=3 \draw[thick] (0,1.3) .. controls (1.2,1.25) and (1.8,0.8) .. (2.3,0); \fi % concave down to 0
+        \ifnum\idx=4 \draw[thick] (0,0.0) .. controls (0.6,1.1) and (1.4,1.3) .. (2.5,1.35); \fi % rising saturation
+        \ifnum\idx=5 \draw[thick] (0,1.3) .. controls (0.5,0.55) and (1.2,0.42) .. (2.5,0.4); \fi % decay to nonzero const
+        \ifnum\idx=6 \draw[thick, domain=0:2.5, samples=60] plot (\x, {0.65 + 0.65*cos(220*\x)}); \fi % undamped oscillation
+        \ifnum\idx=7 \draw[thick, domain=0:2.5, samples=60] plot (\x, {1.3*exp(-0.7*\x)*cos(280*\x)}); \fi % damped oscillation
+        \ifnum\idx=8 \draw[thick] (0,1.3) -- (2.5,1.3); \fi % constant
+      \end{scope}
+    }
+  \end{tikzpicture}
+  \\[-2pt]{\small 図4}
+  \end{center}
   \item 十分に時間が経過した後の2本の導体棒の間隔 $d_{\infty}$ を $d_0,\ m,\ R,\ B,\ \ell,\ \theta,\ v_0$ を用いて表せ。ただし，2本の導体棒が衝突しないための $d_0$ の条件もあわせて求めよ。
 \end{enumerate}
 
