@@ -77,14 +77,14 @@
 \end{enumerate}
 
 \newpage
-\textbf{〔C〕} さらに図3のように，小球 $\mathrm{B}$（質量 $m$）を台とばねの間の水平面上に静止させておく。$M = 3m$ とし，小球 $\mathrm{A}$ を左向きに速さ $v_0$（ただし $v_0 < v_{\max}$）で台に進入させた。台から跳ね返されて右向きに進む小球 $\mathrm{A}$ は，静止していた小球 $\mathrm{B}$ と正面衝突する。小球 $\mathrm{A}$ と $\mathrm{B}$ の間の反発係数を $e$（$0 \le e \le 1$）とする。
+\textbf{〔C〕} さらに図3のように，小球 $\mathrm{B}$（質量 $m$）を台とばねの間の水平面上に静止させておく。$M = 5m$ とし，小球 $\mathrm{A}$ を左向きに速さ $v_0$（ただし $v_0 < v_{\max}$）で台に進入させた。台から跳ね返されて右向きに進む小球 $\mathrm{A}$ は，静止していた小球 $\mathrm{B}$ と正面衝突する。小球 $\mathrm{A}$ と $\mathrm{B}$ の間の反発係数を $e$（$0 < e \le 1$）とし，小球 $\mathrm{B}$ がばねから離れるまでは，小球 $\mathrm{A}$ と小球 $\mathrm{B}$ は再び衝突しないものとする。
 
 \begin{center}
 \begin{tikzpicture}[scale=1.16, >=Stealth]
   \draw[thick] (-4.5,0) -- (5.5,0);
   \fill[pattern=north east lines] (-4.5,-0.25) rectangle (5.5,0);
   \draw[thick] (-3.5,0) -- (-1.6,0) arc[start angle=270, end angle=180, radius=1.9] -- (-3.5,0);
-  \node at (-2.88,0.25) {\scriptsize 台 ($3m$)};
+  \node at (-2.88,0.25) {\scriptsize 台 ($5m$)};
   \draw[->, thick] (-3.5,1.0) -- (-4.2,1.0) node[left] {$V_2$};
   \draw[thick, fill=white] (0.0,0.22) circle (0.22);
   \node[above] at (0.0,0.48) {$\mathrm{A}\ (m)$};
@@ -106,7 +106,7 @@
   \item ばねから離れた小球 $\mathrm{B}$ は左向きに進み，小球 $\mathrm{A}$ と再び衝突する。完全弾性衝突（$e = 1$）の場合，この2回目の衝突後に左向きに進む小球 $\mathrm{A}$ と台の運動に関する記述として最も適切なものを次の 1〜4 から選び，番号で答えよ。また，その理由を速度の比較によって導出過程欄に示せ。\\
   \quad 1. 小球 $\mathrm{A}$ は台に追いついて再び曲面に進入する。\qquad 2. 小球 $\mathrm{A}$ は台と同じ速さで左向きに進み，追いつかない。\\
   \quad 3. 小球 $\mathrm{A}$ は静止する。\qquad\qquad\qquad\qquad\qquad\qquad 4. 小球 $\mathrm{A}$ は再び右向きに跳ね返る。
-  \item 一般の反発係数 $e$（$0 \le e \le 1$）の場合において，2回目の衝突後に小球 $\mathrm{A}$ が台に再び追いつくための $e$ の条件を求めよ。
+  \item 一般の反発係数 $e$（$0 < e \le 1$）の場合において，2回目の衝突後に小球 $\mathrm{A}$ が台に再び追いつくための $e$ の条件を求めよ。
 \end{enumerate}
 
 \isctdraftpage
@@ -252,7 +252,7 @@
   \\[2pt]{\small 図4}
   \end{center}
   \vspace{2pt}
-  \item 十分に時間が経過した後の2本の導体棒の間隔 $d_{\infty}$ を $d_0,\ m,\ R,\ B,\ \ell,\ \theta,\ v_0$ を用いて表せ。ただし，2本の導体棒が衝突しないための $d_0$ の条件もあわせて求めよ。
+  \item 十分に時間が経過した後の2本の導体棒の間隔 $d_{\infty}$ を $d_0,\ m,\ R,\ B,\ \ell,\ \theta,\ v_0$ を用いて表せ。また，十分に時間が経過した極限においても2本の導体棒が互いに接触しない（$d_{\infty} > 0$ を保つ）ための $d_0$ の条件を求めよ。
 \end{enumerate}
 
 \isctdraftpage
@@ -300,7 +300,7 @@
 \end{enumerate}
 
 \newpage
-\textbf{〔B〕} 次に，ピストン $\mathrm{P}$ を取り除いて断熱容器全体を熱機関のシリンダーとし，物質量 $n$ の単原子分子理想気体に図2のような $P$-$V$ サイクル（$\mathrm{a} \to \mathrm{b} \to \mathrm{c} \to \mathrm{d} \to \mathrm{a}$）を行わせる。ここで $\mathrm{a} \to \mathrm{b}$ と $\mathrm{c} \to \mathrm{d}$ は断熱変化，$\mathrm{b} \to \mathrm{c}$ と $\mathrm{d} \to \mathrm{a}$ は定積変化であり，体積は $V_{\mathrm{a}} = V_{\mathrm{d}} = 8V_1$，$V_{\mathrm{b}} = V_{\mathrm{c}} = V_1$ である。状態 $\mathrm{a}$ の温度を $T_{\mathrm{a}}$，状態 $\mathrm{c}$ の温度を $T_{\mathrm{c}}$ とする。
+\textbf{〔B〕} 次に，〔A〕とは別の，右端に滑らかに動く可動ピストンを備え，壁を通して外部と熱のやり取りができるシリンダーを用い，物質量 $n$ の単原子分子理想気体に図2のような $P$-$V$ サイクル（$\mathrm{a} \to \mathrm{b} \to \mathrm{c} \to \mathrm{d} \to \mathrm{a}$）を行わせる。ここで $\mathrm{a} \to \mathrm{b}$ と $\mathrm{c} \to \mathrm{d}$ は断熱変化，$\mathrm{b} \to \mathrm{c}$ と $\mathrm{d} \to \mathrm{a}$ は定積変化であり，体積は $V_{\mathrm{a}} = V_{\mathrm{d}} = 8V_1$，$V_{\mathrm{b}} = V_{\mathrm{c}} = V_1$ である。状態 $\mathrm{a}$ の温度を $T_{\mathrm{a}}$，状態 $\mathrm{c}$ の温度を $T_{\mathrm{c}}$ とする。
 
 \begin{center}
 \begin{tikzpicture}[scale=1.22, >=Stealth]
