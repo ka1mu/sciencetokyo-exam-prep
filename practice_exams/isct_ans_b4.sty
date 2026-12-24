@@ -3,6 +3,8 @@
 
 \RequirePackage{luatexja}
 \RequirePackage[hiragino-pron, scale=1.02]{luatexja-preset}
+\RequirePackage{fontspec}
+\newfontfamily\chemnumfont{Hiragino Kaku Gothic ProN W6}
 \RequirePackage[paperwidth=257mm, paperheight=364mm, top=12mm, bottom=11mm, left=21mm, right=21mm]{geometry}
 \RequirePackage{amsmath,amssymb}
 \RequirePackage{tikz}
@@ -97,16 +99,33 @@
   \draw[line width=1.0pt] (#1, #2) rectangle (#1+25, #2+13);
   \draw[line width=0.5pt] (#1+12.5, #2) -- (#1+12.5, #2+13);
 }
-% 化学用：枝分かれ番号ヘッダー（#1=問題番号, #2=左x, #3=右x, #4=基準y）
+% 化学用：枝分かれ番号ヘッダー（#1=問題番号, #2=左中心x, #3=右中心x, #4=基準y）
+% 枠上端は y = #4 - 9.0 に配置し、縦線が枠上端の 1.8mm 上でピタリと止まる本番準拠設計
 \newcommand{\chemAnsBranch}[4]{%
   \pgfmathsetmacro{\midx}{(#2+#3)/2}
-  \draw[line width=0.5pt] (#2, #4) -- (#2, #4+4.5) -- (\midx-4.5, #4+4.5);
-  \draw[line width=0.5pt] (\midx+4.5, #4+4.5) -- (#3, #4+4.5) -- (#3, #4);
-  \node[font=\sffamily\bfseries\large] at (\midx, #4+4.5) {#1};
+  \draw[line width=0.5pt] (#2, #4) -- (#2, #4+4.5) -- (\midx-5.0, #4+4.5);
+  \draw[line width=0.5pt] (\midx+5.0, #4+4.5) -- (#3, #4+4.5) -- (#3, #4);
+  \node[font=\chemnumfont\large] at (\midx, #4+4.5) {#1};
   \node[font=\rmfamily\small] at (#2, #4-2.2) {i};
   \node[font=\rmfamily\small] at (#3, #4-2.2) {ii};
-  \draw[line width=0.45pt] (#2, #4-4.2) -- (#2, #4-7.0);
-  \draw[line width=0.45pt] (#3, #4-4.2) -- (#3, #4-7.0);
+  \draw[line width=0.45pt] (#2, #4-4.2) -- (#2, #4-7.2);
+  \draw[line width=0.45pt] (#3, #4-4.2) -- (#3, #4-7.2);
+}
+% 化学用：左枝にさらに2枠サブ枝分かれがある型（2026 Q8 / 2025 Q5 型）
+% #1=問題番号, #2=左サブ左端x, #3=左サブ右端x, #4=右中心x, #5=基準y
+\newcommand{\chemAnsBranchSubLeft}[5]{%
+  \pgfmathsetmacro{\lmid}{(#2+#3)/2}
+  \pgfmathsetmacro{\midx}{(\lmid+#4)/2}
+  \draw[line width=0.5pt] (\lmid, #5) -- (\lmid, #5+4.5) -- (\midx-5.0, #5+4.5);
+  \draw[line width=0.5pt] (\midx+5.0, #5+4.5) -- (#4, #5+4.5) -- (#4, #5);
+  \node[font=\chemnumfont\large] at (\midx, #5+4.5) {#1};
+  \node[font=\rmfamily\small] at (\lmid, #5-2.2) {i};
+  \node[font=\rmfamily\small] at (#4, #5-2.2) {ii};
+  % 左サブブラケット（i の左右から下へ）
+  \draw[line width=0.45pt] (#2, #5-6.8) -- (#2, #5-2.2) -- (\lmid-2.8, #5-2.2);
+  \draw[line width=0.45pt] (\lmid+2.8, #5-2.2) -- (#3, #5-2.2) -- (#3, #5-6.8);
+  % 右縦線
+  \draw[line width=0.45pt] (#4, #5-4.2) -- (#4, #5-7.2);
 }
 % 化学用：*何も記入しないこと 採点欄（左下=(#1,#2)）
 \newcommand{\chemAnsScoreBox}[2]{%

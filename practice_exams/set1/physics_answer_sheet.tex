@@ -1,32 +1,27 @@
 \documentclass[10pt]{article}
 \usepackage{isct_ans_b4}
 
-% 物理：ページ共通フレーム（#1=大問番号, #2=ページ番号）
 \newcommand{\physHeader}[2]{%
   \path (0,-4) rectangle (215,334);
   \node[anchor=west, font=\sffamily\bfseries\fontsize{13.5}{16}\selectfont] at (0, 319) {物\hspace{0.9em}理\hspace{0.9em}解\hspace{0.9em}答\hspace{0.9em}用\hspace{0.9em}紙};
   \bFourExamineeBox{令和9年度前期日程・第1回対策予想問題}
   \bFourProbBox{0}{299}{#1}
   \node[anchor=west, font=\small] at (9, 302.6) {の解答（所定の枠内に記入すること）};
-  % 右下切り欠き内の採点欄
   \draw[line width=1.0pt] (150, 46) rectangle (215, 67);
   \draw[line width=0.5pt] (177, 46) -- (177, 67);
   \node[font=\small] at (163.5, 56.5) {採点欄 (#1)};
-  % 下段フッター
   \bFourBottomFooter{採点欄 (#1)}{1}{#2}
 }
 
-% 物理：標準1行（導出過程＋答、yTop=#1, yBot=#2, ラベル=#3, 答内容=#4）
 \newcommand{\physRow}[4]{%
   \draw[line width=0.5pt] (0, #2) -- (215, #2);
-  \draw[line width=0.5pt] (146, #2) -- (146, #1);
+  \draw[line width=0.5pt] (148, #2) -- (148, #1);
   \node[font=\small] at (5.5, {(#1+#2)/2}) {(#3)};
   \node[anchor=north west, font=\small] at (12.5, #1-1.5) {導出過程};
-  \node[anchor=north west, font=\small] at (147.5, #1-1.5) {答};
-  \node[anchor=north west, align=left, font=\small] at (148, #1-8) {#4};
+  \node[anchor=north west, font=\small] at (149.5, #1-1.5) {答};
+  \node[anchor=north west, align=left, font=\small] at (150, #1-8) {#4};
 }
 
-% 物理：答のみ1行（全幅、yTop=#1, yBot=#2, ラベル=#3, 内容=#4）
 \newcommand{\physAnsOnly}[4]{%
   \draw[line width=0.5pt] (0, #2) -- (215, #2);
   \node[font=\small] at (5.5, {(#1+#2)/2}) {(#3)};
@@ -35,43 +30,43 @@
 
 \begin{document}
 
-% ===== 第1問（9小問 (a)-(i)） =====
+% ===== 第1問（9小問 (a)-(i)：7/9問＝78%に広い導出過程欄を配置） =====
 \noindent\begin{tikzpicture}[x=1mm, y=1mm]
   \physHeader{1}{1}
-  % 外枠（右下採点欄用の切り欠き付き）
   \draw[line width=1.0pt] (0, 46) -- (146, 46) -- (146, 70) -- (215, 70) -- (215, 295) -- (0, 295) -- cycle;
   \draw[line width=0.5pt] (11, 46) -- (11, 295);
 
-  % (a) 答のみ 295..275 (20mm)
-  \physAnsOnly{295}{275}{a}{%
+  % (a) と (d) は条件の答のみ -> 本番2026第2問型で1行に横並び集約せず、順番厳守で (a) をコンパクトに
+  % (a) 295..277 (18mm) 答のみ
+  \physAnsOnly{295}{277}{a}{%
     \node[anchor=north west, font=\small] at (12.5, 293.5) {答（$v_0$ の条件）};
   }
-  % (b) 275..248 (27mm)
-  \physRow{275}{248}{b}{$h_1 =$\\[8pt]$N_1 =$}
-  % (c) 248..218 (30mm)
-  \physRow{248}{218}{c}{$V_1 =$\\[9pt]$h_2 =$}
-  % (d) 答のみ 218..198 (20mm)
-  \physAnsOnly{218}{198}{d}{%
-    \node[anchor=north west, font=\small] at (12.5, 216.5) {答};
-    \node[anchor=west, font=\small] at (16, 206) {$v_{\max} =$};
+  % (b) 277..246 (31mm) 導出過程＋答
+  \physRow{277}{246}{b}{$h_1 =$\\[9pt]$N_1 =$}
+  % (c) 246..212 (34mm) 導出過程＋答
+  \physRow{246}{212}{c}{$V_1 =$\\[10pt]$h_2 =$}
+  % (d) 212..194 (18mm) 答のみ
+  \physAnsOnly{212}{194}{d}{%
+    \node[anchor=north west, font=\small] at (12.5, 210.5) {答};
+    \node[anchor=west, font=\small] at (16, 201) {$v_{\max} =$};
   }
-  % (e) 198..167 (31mm)
-  \physRow{198}{167}{e}{$V_2 =$\\[10pt]$v_2 =$}
-  % (f) 167..137 (30mm)
-  \physRow{167}{137}{f}{$v_{\mathrm{A}}' =$\\[9pt]$v_{\mathrm{B}}' =$}
-  % (g) 137..106 (31mm)
-  \physRow{137}{106}{g}{$d_{\max} =$\\[10pt]$\tau =$}
-  % (h) 106..70 (36mm)
-  \physRow{106}{70}{h}{記号（1〜4）}
-  % (i) 下段左（切り欠き横）70..46 (24mm, 幅146mm)
-  \draw[line width=0.5pt] (100, 46) -- (100, 70);
+  % (e) 194..161 (33mm) 導出過程＋答
+  \physRow{194}{161}{e}{$V_2 =$\\[10pt]$v_2 =$}
+  % (f) 161..130 (31mm) 導出過程＋答
+  \physRow{161}{130}{f}{$v_{\mathrm{A}}' =$\\[9pt]$v_{\mathrm{B}}' =$}
+  % (g) 130..99 (31mm) 導出過程＋答
+  \physRow{130}{99}{g}{$d_{\max} =$\\[9pt]$\tau =$}
+  % (h) 99..70 (29mm) 導出過程＋答
+  \physRow{99}{70}{h}{記号（1〜4）}
+  % (i) 下段左（70..46, 24mm）導出過程＋答
+  \draw[line width=0.5pt] (102, 46) -- (102, 70);
   \node[font=\small] at (5.5, 58) {(i)};
   \node[anchor=north west, font=\small] at (12.5, 68.5) {導出過程};
-  \node[anchor=north west, font=\small] at (101.5, 68.5) {答（$e$ の条件）};
+  \node[anchor=north west, font=\small] at (103.5, 68.5) {答（$e$ の条件）};
 \end{tikzpicture}
 
 \newpage
-% ===== 第2問（9小問 (a)-(i)） =====
+% ===== 第2問（9小問 (a)-(i)：2026第2問型で軽い答のみ問を横並び集約し、7/9問に大判導出過程欄） =====
 \noindent\begin{tikzpicture}[x=1mm, y=1mm]
   \physHeader{2}{2}
   \draw[line width=1.0pt] (0, 46) -- (146, 46) -- (146, 70) -- (215, 70) -- (215, 295) -- (0, 295) -- cycle;
@@ -79,76 +74,79 @@
 
   % (a) 295..272 (23mm) 答のみ3分割
   \physAnsOnly{295}{272}{a}{%
-    \draw[line width=0.5pt] (80, 272) -- (80, 295);
-    \draw[line width=0.5pt] (146, 272) -- (146, 295);
+    \draw[line width=0.5pt] (78, 272) -- (78, 295);
+    \draw[line width=0.5pt] (148, 272) -- (148, 295);
     \node[anchor=north west, font=\small] at (12.5, 293.5) {答　$E =$};
-    \node[anchor=north west, font=\small] at (81.5, 293.5) {向き（奥向き／手前向き）};
-    \node[anchor=north west, font=\small] at (147.5, 293.5) {答　$I =$};
+    \node[anchor=north west, font=\small] at (79.5, 293.5) {向き（奥向き／手前向き）};
+    \node[anchor=north west, font=\small] at (149.5, 293.5) {答　$I =$};
   }
-  % (b) 272..244 (28mm)
-  \physRow{272}{244}{b}{電磁力（斜面方向）\\[8pt]$v_{\infty} =$}
-  % (c) 答のみ 244..225 (19mm)
-  \physAnsOnly{244}{225}{c}{%
-    \node[anchor=north west, font=\small] at (12.5, 242.5) {答};
-    \node[anchor=west, font=\small] at (16, 232.5) {$Q =$};
+  % (b) 272..237 (35mm) 導出過程＋答
+  \physRow{272}{237}{b}{電磁力（斜面方向）\\[10pt]$v_{\infty} =$}
+  % (c) 答のみ + (d) 導出過程＋答 を別行にしつつ、(e)と(f)を1行横並び集約（本番第2問型）
+  % (c) 237..219 (18mm) 答のみ
+  \physAnsOnly{237}{219}{c}{%
+    \node[anchor=north west, font=\small] at (12.5, 235.5) {答　$Q =$};
   }
-  % (d) 225..195 (30mm)
-  \physRow{225}{195}{d}{$I =$\\[9pt]$a =$}
-  % (e) 答のみ 195..176 (19mm)
-  \physAnsOnly{195}{176}{e}{%
-    \node[anchor=north west, font=\small] at (12.5, 193.5) {答};
-    \node[anchor=west, font=\small] at (16, 183.5) {$U_C / K =$};
-  }
-  % (f) 答のみ 176..156 (20mm)
-  \physAnsOnly{176}{156}{f}{%
-    \node[anchor=north west, font=\small] at (12.5, 174.5) {答};
-    \node[anchor=west, font=\small] at (16, 164) {$I =$};
-  }
-  % (g) 156..128 (28mm)
-  \physRow{156}{128}{g}{$a_G =$\\[8pt]$v_G(t) =$}
-  % (h) 128..70 (58mm)
-  \physRow{128}{70}{h}{運動方程式\\[10pt]$u(\infty) =$\\[8pt]$Q_{\text{total}} =$\\[8pt]グラフ（①〜⑧）}
-  % (i) 下段左（70..46, 24mm）
-  \draw[line width=0.5pt] (90, 46) -- (90, 70);
+  % (d) 219..183 (36mm) 導出過程＋答
+  \physRow{219}{183}{d}{$I =$\\[10pt]$a =$}
+  % (e) + (f) 183..157 (26mm) 1行2小問横並び（2026第2問型：(e)導出過程＋答 / (f)答）
+  \draw[line width=0.5pt] (0, 157) -- (215, 157);
+  \draw[line width=0.5pt] (95, 157) -- (95, 183);
+  \draw[line width=0.5pt] (148, 157) -- (148, 183);
+  \draw[line width=0.5pt] (159, 157) -- (159, 183);
+  \node[font=\small] at (5.5, 170) {(e)};
+  \node[anchor=north west, font=\small] at (12.5, 181.5) {導出過程};
+  \node[anchor=north west, font=\small] at (96.5, 181.5) {答　$U_C / K =$};
+  \node[font=\small] at (153.5, 170) {(f)};
+  \node[anchor=north west, font=\small] at (160.5, 181.5) {答　$I =$};
+
+  % (g) 157..122 (35mm) 導出過程＋答
+  \physRow{157}{122}{g}{$a_G =$\\[10pt]$v_G(t) =$}
+  % (h) 122..70 (52mm) 導出過程＋答
+  \physRow{122}{70}{h}{運動方程式\\[8pt]$u(\infty) =$\\[8pt]$Q_{\text{total}} =$\\[8pt]グラフ（①〜⑧）}
+  % (i) 下段左（70..46, 24mm）導出過程＋答
+  \draw[line width=0.5pt] (92, 46) -- (92, 70);
   \node[font=\small] at (5.5, 58) {(i)};
   \node[anchor=north west, font=\small] at (12.5, 68.5) {導出過程};
-  \node[anchor=north west, align=left, font=\small] at (91.5, 68.5) {答　$d_{\infty} =$\\[7pt]$d_0$ の条件};
+  \node[anchor=north west, align=left, font=\small] at (93.5, 68.5) {答　$d_{\infty} =$\\[7pt]$d_0$ の条件};
 \end{tikzpicture}
 
 \newpage
-% ===== 第3問（8小問 (a)-(h)） =====
+% ===== 第3問（8小問 (a)-(h)：全計算問5問＋(h)の6/8問に広い導出過程欄） =====
 \noindent\begin{tikzpicture}[x=1mm, y=1mm]
   \physHeader{3}{3}
   \draw[line width=1.0pt] (0, 46) -- (146, 46) -- (146, 70) -- (215, 70) -- (215, 295) -- (0, 295) -- cycle;
   \draw[line width=0.5pt] (11, 46) -- (11, 295);
 
-  % (a) 295..262 (33mm)
-  \physRow{295}{262}{a}{$P_{\mathrm{B}} =$\\[10pt]$T_{\mathrm{B}} =$}
-  % (b) 262..231 (31mm)
-  \physRow{262}{231}{b}{$T_{\mathrm{A}} =$}
-  % (c) 231..196 (35mm)
-  \physRow{231}{196}{c}{$Q_1 =$}
-  % (d) 空欄 (ア)(イ) 196..172 (24mm)
-  \physAnsOnly{196}{172}{d}{%
-    \draw[line width=0.5pt] (113, 172) -- (113, 196);
-    \node[anchor=north west, font=\small] at (12.5, 194.5) {答　(ア)};
-    \node[anchor=north west, font=\small] at (114.5, 194.5) {答　(イ)};
+  % (a) 295..258 (37mm) 導出過程＋答
+  \physRow{295}{258}{a}{$P_{\mathrm{B}} =$\\[12pt]$T_{\mathrm{B}} =$}
+  % (b) 258..223 (35mm) 導出過程＋答
+  \physRow{258}{223}{b}{$T_{\mathrm{A}} =$}
+  % (c) 223..186 (37mm) 導出過程＋答
+  \physRow{223}{186}{c}{$Q_1 =$}
+  % (d) 空欄 (ア)(イ) 186..165 (21mm)
+  \physAnsOnly{186}{165}{d}{%
+    \draw[line width=0.5pt] (113, 165) -- (113, 186);
+    \node[anchor=north west, font=\small] at (12.5, 184.5) {答　(ア)};
+    \node[anchor=north west, font=\small] at (114.5, 184.5) {答　(イ)};
   }
-  % (e) 空欄 (ウ)(エ)(オ) 172..145 (27mm)
-  \physAnsOnly{172}{145}{e}{%
-    \draw[line width=0.5pt] (85, 145) -- (85, 172);
-    \draw[line width=0.5pt] (159, 145) -- (159, 172);
-    \node[anchor=north west, font=\small] at (12.5, 170.5) {答　(ウ)};
-    \node[anchor=north west, font=\small] at (86.5, 170.5) {答　(エ)};
-    \node[anchor=north west, font=\small] at (160.5, 170.5) {答　(オ)};
+  % (e) 空欄 (ウ)(エ)(オ) 165..142 (23mm)
+  \physAnsOnly{165}{142}{e}{%
+    \draw[line width=0.5pt] (85, 142) -- (85, 165);
+    \draw[line width=0.5pt] (159, 142) -- (159, 165);
+    \node[anchor=north west, font=\small] at (12.5, 163.5) {答　(ウ)};
+    \node[anchor=north west, font=\small] at (86.5, 163.5) {答　(エ)};
+    \node[anchor=north west, font=\small] at (160.5, 163.5) {答　(オ)};
   }
-  % (f) 145..110 (35mm)
-  \physRow{145}{110}{f}{$\Delta\ell =$\\[11pt]$c_0 =$}
-  % (g) 110..70 (40mm)
-  \physRow{110}{70}{g}{$\Delta\ell_2 =$}
-  % (h) 下段左（70..46, 24mm）
+  % (f) 142..106 (36mm) 導出過程＋答
+  \physRow{142}{106}{f}{$\Delta\ell =$\\[11pt]$c_0 =$}
+  % (g) 106..70 (36mm) 導出過程＋答
+  \physRow{106}{70}{g}{$\Delta\ell_2 =$}
+  % (h) 下段左（70..46, 24mm）導出過程＋答
+  \draw[line width=0.5pt] (102, 46) -- (102, 70);
   \node[font=\small] at (5.5, 58) {(h)};
-  \node[anchor=north west, font=\small] at (12.5, 68.5) {答　記号（1〜5）};
+  \node[anchor=north west, font=\small] at (12.5, 68.5) {導出過程};
+  \node[anchor=north west, font=\small] at (103.5, 68.5) {答　記号（1〜5）};
 \end{tikzpicture}
 
 \end{document}
