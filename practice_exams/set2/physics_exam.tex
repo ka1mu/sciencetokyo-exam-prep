@@ -97,8 +97,8 @@
         \node[left] at (-0.06,0) {\small $\mathrm{O}$};
         \draw[densely dashed, line width=0.45pt] (0,1.45) -- (4.8,1.45);
         \node[left] at (-0.06,1.45) {\small $mg$};
-        \ifnum\idx=1 \draw[very thick, domain=0:4.6, samples=80] plot (\x, {1.45 + 0.72*cos(165*\x)}); \fi % starts at max, stays >0 (CORRECT)
-        \ifnum\idx=2 \draw[very thick, domain=0:4.6, samples=80] plot (\x, {1.45 - 0.72*cos(165*\x)}); \fi % starts at min
+        \ifnum\idx=1 \draw[very thick, domain=0:4.6, samples=80] plot (\x, {1.45 + 0.72*cos(165*\x)}); \fi % starts at max
+        \ifnum\idx=2 \draw[very thick, domain=0:4.6, samples=80] plot (\x, {1.45 - 0.72*cos(165*\x)}); \fi % starts at min (mg/2), stays >0 (CORRECT)
         \ifnum\idx=3 \draw[very thick, domain=0:4.6, samples=80] plot (\x, {1.10 + 1.10*cos(165*\x)}); \fi % touches 0
         \ifnum\idx=4 \draw[very thick, domain=0:4.6, samples=80] plot (\x, {1.45 + 0.72*sin(165*\x)}); \fi % starts at mid going up
         \ifnum\idx=5 \draw[very thick, domain=0:4.6, samples=80] plot (\x, {1.45 - 0.72*sin(165*\x)}); \fi % starts at mid going down
@@ -188,7 +188,7 @@
 \newpage
 \begin{enumerate}[label=(\alph*), start=6, leftmargin=3.4em, labelsep=1.1em, itemsep=14pt, topsep=9pt]
   \item (e) の運動において，静止座標系から見た粒子の $y$ 座標の最大値 $y_{\max}$，およびそのときの粒子の速さ $v_{\max}$ を $m,\ q,\ E,\ B$ を用いて表せ。
-  \item (e) の粒子が検出板（$x = L$）に到達せず，$y$ 軸（$x = 0$）より右側で周期的に跳ね返る運動を繰り返すためには，$x = L$ ではなく $y = D$ の位置に水平な導体板を置いた場合，粒子が導体板に衝突しないための $D$ の条件を求めよ。
+  \item (e) の運動において，$x = L$ の検出板を取り除き，代わりに $y = D$（$D > 0$）の位置に $x$ 軸と平行な水平な導体板を置いた場合，粒子が導体板に衝突しないための $D$ の条件を求めよ。
   \item (d) の速度 $v_s$ で入射する粒子群に対し，$x = L$ のスリット $(L, 0, 0)$ を通過させた後，領域 $x > L$ には電場をかけず磁場 $B$ のみをかけた。質量 $m_1,\ m_2$（$m_2 > m_1$），同じ電気量 $q$ の2種類のイオンが $x = L$ に戻ってきたときの到達点どうしの間隔 $\Delta y$ を求めよ。
 \end{enumerate}
 
@@ -261,7 +261,7 @@
   \[
     f_{\mathrm{w}} = \physblank{ア}\, f_0, \qquad f_3 = \physblank{イ}\, f_0
   \]
-  \item (f) の反射音が音源 $\mathrm{S}$ と観測者 $\mathrm{O}$ の間を通過する際，直接音と重なり合って生じるうなりの振動数 $\Delta f$ は $\Delta f = \physblank{ウ}\, f_0$ と書ける。さらに $v_w \ll V$ の場合を考える。実数 $y$ について，$|y| \ll 1$ のときに $\dfrac{1}{1-y} \fallingdotseq 1 + y$ とする近似を適用すると，$\Delta f \fallingdotseq \physblank{エ}\, f_0$ と表される。空欄 \physblank{ウ}，\physblank{エ} に当てはまる数式を $V,\ v_w$ を用いて求めよ。
+  \item (f) の反射音が音源 $\mathrm{S}$ と観測者 $\mathrm{O}$ の間を通過する際，直接音と重なり合って生じるうなりの振動数 $\Delta f$ は $\Delta f = \physblank{ウ}\, f_0$ と書ける。さらに $v_w \ll V$ の場合を考える。実数 $y$ について，$|y| \ll 1$ のときに $\dfrac{1}{1-y} \fallingdotseq 1 + y$ とする近似を用い，$\dfrac{v_w}{V}$ の $1$ 次まで残して $2$ 次以上の微小量を無視すると，$\Delta f \fallingdotseq \physblank{エ}\, f_0$ と表される。空欄 \physblank{ウ}，\physblank{エ} に当てはまる数式を $V,\ v_w$ を用いて求めよ。
   \item 今度は音源 $\mathrm{S}$ が右向きに速さ $v_s$，反射板 $\mathrm{W}$ が左向きに速さ $v_w$ で同時に動いたとする。観測者 $\mathrm{O}$ が聞く直接音と反射音の振動数が一致しない（うなりが生じる）ことを確認した上で，反射音の振動数 $f_4$ を $f_0,\ V,\ v_s,\ v_w$ を用いて表せ。
 \end{enumerate}
 
