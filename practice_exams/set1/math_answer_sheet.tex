@@ -1,24 +1,27 @@
-\documentclass[9.5pt]{article}
-\usepackage{isct_common}
-\geometry{top=18mm, bottom=18mm, left=19mm, right=19mm}
-\pagestyle{empty}
+\documentclass[10pt]{article}
+\usepackage{isct_ans_b4}
 
-\newcommand{\mathanspage}[2]{%
-  \anssheetheader{数\quad 学}{第#1問　#2}
-  \noindent\fbox{\parbox[c][1.15em][c]{1.15em}{\centering\bfseries #1}}\quad 解答欄
-  \par\vspace{5pt}
-  \noindent\fbox{\parbox[t][174mm][t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\mbox{}}}
-  \anssheetfooter{数学 #1/5}
+\newcommand{\mathAnsPage}[1]{%
+  \noindent\begin{tikzpicture}[x=1mm, y=1mm]
+    \path (0,-4) rectangle (215,334);
+    % 左上タイトル＋注意
+    \node[anchor=west, font=\sffamily\bfseries\fontsize{13.5}{16}\selectfont] at (0, 319) {数\hspace{0.9em}学\hspace{0.9em}解\hspace{0.9em}答\hspace{0.9em}用\hspace{0.9em}紙};
+    \node[anchor=west, font=\small] at (3, 307) {解答は枠内に明瞭に記入し，裏面は使用しないこと。};
+    % 右上受験番号枠
+    \bFourExamineeBox{令和9年度前期日程・第1回対策予想問題}
+    % 大枠（全面記述欄）
+    \draw[line width=1.0pt] (0, 45) rectangle (215, 302);
+    % 枠内左上に太枠大問番号
+    \bFourProbBox{3.5}{291.5}{#1}
+    % 下部：下2桁枠＋採点欄＋ページ番号
+    \bFourBottomFooter{採点欄 #1}{0}{#1}
+  \end{tikzpicture}%
 }
 
 \begin{document}
-\mathanspage{1}{1枚目 / 全5枚}
-\newpage
-\mathanspage{2}{2枚目 / 全5枚}
-\newpage
-\mathanspage{3}{3枚目 / 全5枚}
-\newpage
-\mathanspage{4}{4枚目 / 全5枚}
-\newpage
-\mathanspage{5}{5枚目 / 全5枚}
+\mathAnsPage{1}\newpage
+\mathAnsPage{2}\newpage
+\mathAnsPage{3}\newpage
+\mathAnsPage{4}\newpage
+\mathAnsPage{5}
 \end{document}

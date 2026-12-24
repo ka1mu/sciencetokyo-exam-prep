@@ -1,78 +1,154 @@
-\documentclass[9.5pt]{article}
-\usepackage{isct_common}
-\geometry{top=18mm, bottom=18mm, left=19mm, right=19mm}
-\pagestyle{empty}
+\documentclass[10pt]{article}
+\usepackage{isct_ans_b4}
 
-\newcommand{\physansbox}[3]{%
-  \noindent
-  \begin{tabular}{|>{\centering\arraybackslash}p{12mm}|p{\dimexpr\textwidth-12mm-4\tabcolsep-3\arrayrulewidth\relax}|}
-    \hline
-    \small\textbf{#1} & \rule{0pt}{#2} \\
-    \hline
-  \end{tabular}%
-  \vspace{#3}\par
+% 物理：ページ共通フレーム（#1=大問番号, #2=ページ番号）
+\newcommand{\physHeader}[2]{%
+  \path (0,-4) rectangle (215,334);
+  \node[anchor=west, font=\sffamily\bfseries\fontsize{13.5}{16}\selectfont] at (0, 319) {物\hspace{0.9em}理\hspace{0.9em}解\hspace{0.9em}答\hspace{0.9em}用\hspace{0.9em}紙};
+  \bFourExamineeBox{令和9年度前期日程・第1回対策予想問題}
+  \bFourProbBox{0}{299}{#1}
+  \node[anchor=west, font=\small] at (9, 302.6) {の解答（所定の枠内に記入すること）};
+  % 右下切り欠き内の採点欄
+  \draw[line width=1.0pt] (150, 46) rectangle (215, 67);
+  \draw[line width=0.5pt] (177, 46) -- (177, 67);
+  \node[font=\small] at (163.5, 56.5) {採点欄 (#1)};
+  % 下段フッター
+  \bFourBottomFooter{採点欄 (#1)}{1}{#2}
 }
 
-\newcommand{\physderivebox}[2]{%
-  \noindent
-  \begin{tabular}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}
-    \hline
-    \scriptsize\textbf{#1} \\
-    \rule{0pt}{#2} \\
-    \hline
-  \end{tabular}%
-  \vspace{2pt}\par
+% 物理：標準1行（導出過程＋答、yTop=#1, yBot=#2, ラベル=#3, 答内容=#4）
+\newcommand{\physRow}[4]{%
+  \draw[line width=0.5pt] (0, #2) -- (215, #2);
+  \draw[line width=0.5pt] (146, #2) -- (146, #1);
+  \node[font=\small] at (5.5, {(#1+#2)/2}) {(#3)};
+  \node[anchor=north west, font=\small] at (12.5, #1-1.5) {導出過程};
+  \node[anchor=north west, font=\small] at (147.5, #1-1.5) {答};
+  \node[anchor=north west, align=left, font=\small] at (148, #1-8) {#4};
+}
+
+% 物理：答のみ1行（全幅、yTop=#1, yBot=#2, ラベル=#3, 内容=#4）
+\newcommand{\physAnsOnly}[4]{%
+  \draw[line width=0.5pt] (0, #2) -- (215, #2);
+  \node[font=\small] at (5.5, {(#1+#2)/2}) {(#3)};
+  #4
 }
 
 \begin{document}
 
-% ===== 第1問 解答用紙 =====
-\anssheetheader{物\quad 理}{第1問　1枚目 / 全3枚}
-\noindent\fbox{\parbox[c][1.05em][c]{1.05em}{\centering\bfseries 1}}\quad \textbf{〔A〕〜〔C〕}（答および導出過程）\par\vspace{3pt}
-\physansbox{(a) 答}{7.5mm}{1.5pt}
-\physansbox{(b) 答}{7.5mm}{1.5pt}
-\physansbox{(c) 答}{8mm}{1.5pt}
-\physansbox{(d) 答}{7.5mm}{1.5pt}
-\physansbox{(e) 答}{8mm}{1.5pt}
-\physderivebox{(e) 導出過程}{15mm}
-\physansbox{(f) 答}{8mm}{1.5pt}
-\physansbox{(g) 答}{8mm}{1.5pt}
-\physansbox{(h) 答}{7.5mm}{1.5pt}
-\physansbox{(i) 答}{7.5mm}{1.5pt}
-\physderivebox{(h)・(i) 導出過程}{16mm}
-\anssheetfooter{物理 1/3}
+% ===== 第1問（9小問 (a)-(i)） =====
+\noindent\begin{tikzpicture}[x=1mm, y=1mm]
+  \physHeader{1}{1}
+  % 外枠（右下採点欄用の切り欠き付き）
+  \draw[line width=1.0pt] (0, 46) -- (146, 46) -- (146, 70) -- (215, 70) -- (215, 295) -- (0, 295) -- cycle;
+  \draw[line width=0.5pt] (11, 46) -- (11, 295);
+
+  % (a) 答のみ 295..275 (20mm)
+  \physAnsOnly{295}{275}{a}{%
+    \node[anchor=north west, font=\small] at (12.5, 293.5) {答（$v_0$ の条件）};
+  }
+  % (b) 275..248 (27mm)
+  \physRow{275}{248}{b}{$h_1 =$\\[8pt]$N_1 =$}
+  % (c) 248..218 (30mm)
+  \physRow{248}{218}{c}{$V_1 =$\\[9pt]$h_2 =$}
+  % (d) 答のみ 218..198 (20mm)
+  \physAnsOnly{218}{198}{d}{%
+    \node[anchor=north west, font=\small] at (12.5, 216.5) {答};
+    \node[anchor=west, font=\small] at (16, 206) {$v_{\max} =$};
+  }
+  % (e) 198..167 (31mm)
+  \physRow{198}{167}{e}{$V_2 =$\\[10pt]$v_2 =$}
+  % (f) 167..137 (30mm)
+  \physRow{167}{137}{f}{$v_{\mathrm{A}}' =$\\[9pt]$v_{\mathrm{B}}' =$}
+  % (g) 137..106 (31mm)
+  \physRow{137}{106}{g}{$d_{\max} =$\\[10pt]$\tau =$}
+  % (h) 106..70 (36mm)
+  \physRow{106}{70}{h}{記号（1〜4）}
+  % (i) 下段左（切り欠き横）70..46 (24mm, 幅146mm)
+  \draw[line width=0.5pt] (100, 46) -- (100, 70);
+  \node[font=\small] at (5.5, 58) {(i)};
+  \node[anchor=north west, font=\small] at (12.5, 68.5) {導出過程};
+  \node[anchor=north west, font=\small] at (101.5, 68.5) {答（$e$ の条件）};
+\end{tikzpicture}
 
 \newpage
-% ===== 第2問 解答用紙 =====
-\anssheetheader{物\quad 理}{第2問　2枚目 / 全3枚}
-\noindent\fbox{\parbox[c][1.05em][c]{1.05em}{\centering\bfseries 2}}\quad \textbf{〔A〕〜〔D〕}（答および導出過程）\par\vspace{3pt}
-\physansbox{(a) 答}{7.5mm}{1.5pt}
-\physansbox{(b) 答}{7.5mm}{1.5pt}
-\physansbox{(c) 答}{7.5mm}{1.5pt}
-\physansbox{(d) 答}{8mm}{1.5pt}
-\physderivebox{(d) 導出過程}{15mm}
-\physansbox{(e) 答}{7.5mm}{1.5pt}
-\physansbox{(f) 答}{7.5mm}{1.5pt}
-\physansbox{(g) 答}{8mm}{1.5pt}
-\physansbox{(h) 答}{8mm}{1.5pt}
-\physansbox{(i) 答}{8mm}{1.5pt}
-\physderivebox{(h)・(i) 導出過程}{16mm}
-\anssheetfooter{物理 2/3}
+% ===== 第2問（9小問 (a)-(i)） =====
+\noindent\begin{tikzpicture}[x=1mm, y=1mm]
+  \physHeader{2}{2}
+  \draw[line width=1.0pt] (0, 46) -- (146, 46) -- (146, 70) -- (215, 70) -- (215, 295) -- (0, 295) -- cycle;
+  \draw[line width=0.5pt] (11, 46) -- (11, 295);
+
+  % (a) 295..272 (23mm) 答のみ3分割
+  \physAnsOnly{295}{272}{a}{%
+    \draw[line width=0.5pt] (80, 272) -- (80, 295);
+    \draw[line width=0.5pt] (146, 272) -- (146, 295);
+    \node[anchor=north west, font=\small] at (12.5, 293.5) {答　$E =$};
+    \node[anchor=north west, font=\small] at (81.5, 293.5) {向き（奥向き／手前向き）};
+    \node[anchor=north west, font=\small] at (147.5, 293.5) {答　$I =$};
+  }
+  % (b) 272..244 (28mm)
+  \physRow{272}{244}{b}{電磁力（斜面方向）\\[8pt]$v_{\infty} =$}
+  % (c) 答のみ 244..225 (19mm)
+  \physAnsOnly{244}{225}{c}{%
+    \node[anchor=north west, font=\small] at (12.5, 242.5) {答};
+    \node[anchor=west, font=\small] at (16, 232.5) {$Q =$};
+  }
+  % (d) 225..195 (30mm)
+  \physRow{225}{195}{d}{$I =$\\[9pt]$a =$}
+  % (e) 答のみ 195..176 (19mm)
+  \physAnsOnly{195}{176}{e}{%
+    \node[anchor=north west, font=\small] at (12.5, 193.5) {答};
+    \node[anchor=west, font=\small] at (16, 183.5) {$U_C / K =$};
+  }
+  % (f) 答のみ 176..156 (20mm)
+  \physAnsOnly{176}{156}{f}{%
+    \node[anchor=north west, font=\small] at (12.5, 174.5) {答};
+    \node[anchor=west, font=\small] at (16, 164) {$I =$};
+  }
+  % (g) 156..128 (28mm)
+  \physRow{156}{128}{g}{$a_G =$\\[8pt]$v_G(t) =$}
+  % (h) 128..70 (58mm)
+  \physRow{128}{70}{h}{運動方程式\\[10pt]$u(\infty) =$\\[8pt]$Q_{\text{total}} =$\\[8pt]グラフ（①〜⑧）}
+  % (i) 下段左（70..46, 24mm）
+  \draw[line width=0.5pt] (90, 46) -- (90, 70);
+  \node[font=\small] at (5.5, 58) {(i)};
+  \node[anchor=north west, font=\small] at (12.5, 68.5) {導出過程};
+  \node[anchor=north west, align=left, font=\small] at (91.5, 68.5) {答　$d_{\infty} =$\\[7pt]$d_0$ の条件};
+\end{tikzpicture}
 
 \newpage
-% ===== 第3問 解答用紙 =====
-\anssheetheader{物\quad 理}{第3問　3枚目 / 全3枚}
-\noindent\fbox{\parbox[c][1.05em][c]{1.05em}{\centering\bfseries 3}}\quad \textbf{〔A〕〜〔C〕}（答および導出過程）\par\vspace{3pt}
-\physansbox{(a) 答}{9mm}{2pt}
-\physansbox{(b) 答}{8.5mm}{2pt}
-\physansbox{(c) 答}{9mm}{2pt}
-\physderivebox{(c) 導出過程}{21mm}
-\physansbox{(d) (ア)(イ)}{9mm}{2pt}
-\physansbox{(e) (ウ)〜(オ)}{9.5mm}{2pt}
-\physderivebox{(e) 導出過程}{21mm}
-\physansbox{(f) 答}{9mm}{2pt}
-\physansbox{(g) 答}{9mm}{2pt}
-\physansbox{(h) 答}{9mm}{2pt}
-\anssheetfooter{物理 3/3}
+% ===== 第3問（8小問 (a)-(h)） =====
+\noindent\begin{tikzpicture}[x=1mm, y=1mm]
+  \physHeader{3}{3}
+  \draw[line width=1.0pt] (0, 46) -- (146, 46) -- (146, 70) -- (215, 70) -- (215, 295) -- (0, 295) -- cycle;
+  \draw[line width=0.5pt] (11, 46) -- (11, 295);
+
+  % (a) 295..262 (33mm)
+  \physRow{295}{262}{a}{$P_{\mathrm{B}} =$\\[10pt]$T_{\mathrm{B}} =$}
+  % (b) 262..231 (31mm)
+  \physRow{262}{231}{b}{$T_{\mathrm{A}} =$}
+  % (c) 231..196 (35mm)
+  \physRow{231}{196}{c}{$Q_1 =$}
+  % (d) 空欄 (ア)(イ) 196..172 (24mm)
+  \physAnsOnly{196}{172}{d}{%
+    \draw[line width=0.5pt] (113, 172) -- (113, 196);
+    \node[anchor=north west, font=\small] at (12.5, 194.5) {答　(ア)};
+    \node[anchor=north west, font=\small] at (114.5, 194.5) {答　(イ)};
+  }
+  % (e) 空欄 (ウ)(エ)(オ) 172..145 (27mm)
+  \physAnsOnly{172}{145}{e}{%
+    \draw[line width=0.5pt] (85, 145) -- (85, 172);
+    \draw[line width=0.5pt] (159, 145) -- (159, 172);
+    \node[anchor=north west, font=\small] at (12.5, 170.5) {答　(ウ)};
+    \node[anchor=north west, font=\small] at (86.5, 170.5) {答　(エ)};
+    \node[anchor=north west, font=\small] at (160.5, 170.5) {答　(オ)};
+  }
+  % (f) 145..110 (35mm)
+  \physRow{145}{110}{f}{$\Delta\ell =$\\[11pt]$c_0 =$}
+  % (g) 110..70 (40mm)
+  \physRow{110}{70}{g}{$\Delta\ell_2 =$}
+  % (h) 下段左（70..46, 24mm）
+  \node[font=\small] at (5.5, 58) {(h)};
+  \node[anchor=north west, font=\small] at (12.5, 68.5) {答　記号（1〜5）};
+\end{tikzpicture}
 
 \end{document}

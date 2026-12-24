@@ -1,0 +1,174 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{isct_ans_b4}[2026/12/24 Science Tokyo Official B4 Monochrome Answer Sheet Format]
+
+\RequirePackage{luatexja}
+\RequirePackage[hiragino-pron, scale=1.02]{luatexja-preset}
+\RequirePackage[paperwidth=257mm, paperheight=364mm, top=12mm, bottom=11mm, left=21mm, right=21mm]{geometry}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{tikz}
+\usetikzlibrary{calc}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% 共通パーツ（TikZ座標系 x=1mm, y=1mm, 原点=左下 (0,0), 右上=(215,334)）
+
+% 右上の年度表記＋受験番号枠（全科目共通）
+\newcommand{\bFourExamineeBox}[1]{%
+  \node[anchor=east, font=\small] at (210, 329) {（#1）};
+  \draw[line width=1.0pt] (148, 313) rectangle (215, 324);
+  \draw[line width=0.5pt] (166, 313) -- (166, 324);
+  \node[font=\small] at (157, 318.5) {受験番号};
+}
+
+% 上段左の下2桁枠（化学・英語用）＋水平区切り線
+\newcommand{\bFourTopDigits}{%
+  \node[anchor=west, align=left, font=\footnotesize] at (8, 297.5) {受験番号の下2桁の数字を\\[1.5pt]右の$\square$の中に記入せよ。};
+  \node[font=\footnotesize] at (64.5, 308) {10の位};
+  \node[font=\footnotesize] at (88.5, 308) {1の位};
+  \draw[line width=0.9pt] (58, 290) rectangle (71, 305);
+  \draw[line width=0.9pt] (82, 290) rectangle (95, 305);
+  \draw[line width=0.9pt] (0, 282) -- (215, 282);
+}
+
+% 下段の下2桁枠＋採点欄（数学・物理用）
+% #1: 採点欄ラベル（例: 採点欄 1, 採点欄 (1)）
+% #2: 指示文の配置タイプ（below=数学, left=物理）
+% #3: ページ番号
+\newcommand{\bFourBottomFooter}[3]{%
+  \draw[line width=0.8pt] (0, 41) -- (215, 41);
+  \ifnum#2=0
+    % 数学タイプ：説明が上、10の位/1の位が下
+    \node[anchor=west, align=left, font=\scriptsize] at (83, 35) {受験番号の下2桁の数字を下\\[1pt]の$\square$の中に記入せよ。};
+    \node[font=\footnotesize] at (90, 27.5) {10の位};
+    \node[font=\footnotesize] at (116, 27.5) {1の位};
+    \draw[line width=0.9pt] (84, 10) rectangle (96, 25);
+    \draw[line width=0.9pt] (110, 10) rectangle (122, 25);
+  \else
+    % 物理タイプ：説明が左、10の位/1の位が右
+    \node[anchor=west, align=left, font=\scriptsize] at (30, 18) {受験番号の下2桁の数字を\\[1pt]右の$\square$の中に記入せよ。};
+    \node[font=\footnotesize] at (91, 28) {10の位};
+    \node[font=\footnotesize] at (115, 28) {1の位};
+    \draw[line width=0.9pt] (85, 10) rectangle (97, 25);
+    \draw[line width=0.9pt] (109, 10) rectangle (121, 25);
+  \fi
+  % 採点欄
+  \draw[line width=1.0pt] (146, 10) rectangle (215, 29);
+  \draw[line width=0.5pt] (175, 10) -- (175, 29);
+  \node[font=\small] at (160.5, 19.5) {#1};
+  % ページ番号＋コピーライト
+  \node[font=\small] at (107.5, 4.5) {---\;#3\;---};
+  \node[font=\scriptsize] at (107.5, -1.5) {\copyright\ 2026 Kazusa Kondo — Science Tokyo Exam Prep（東京科学大学 対策予想問題 解答用紙）};
+}
+
+% 化学・英語用のフッター（#1: ページ番号、空なら省略）
+\newcommand{\bFourSimpleFooter}[1]{%
+  \def\tmp{#1}%
+  \ifx\tmp\empty\else
+    \node[font=\small] at (107.5, 4.5) {---\;#1\;---};
+  \fi
+  \node[font=\scriptsize] at (107.5, -1.5) {\copyright\ 2026 Kazusa Kondo — Science Tokyo Exam Prep（東京科学大学 対策予想問題 解答用紙）};
+}
+
+% 太枠正方形大問番号（TikZ内座標 #1=x左下, #2=y左下, #3=番号）
+\newcommand{\bFourProbBox}[3]{%
+  \draw[line width=1.25pt] (#1, #2) rectangle (#1+7.2, #2+7.2);
+  \node[font=\sffamily\bfseries\large] at (#1+3.6, #2+3.6) {#3};
+}
+
+% 化学用：2連空枠（1つまたは2つの正答／2桁数値、中心=(#1,#2)、幅25mm×高13mm）
+\newcommand{\chemAnsPair}[2]{%
+  \draw[line width=1.0pt] (#1-12.5, #2-6.5) rectangle (#1+12.5, #2+6.5);
+  \draw[line width=0.5pt] (#1, #2-6.5) -- (#1, #2+6.5);
+}
+% 化学用：1桁空枠（幅12.5mm×高13mm、左下=(#1,#2)）
+\newcommand{\chemAnsSingle}[2]{%
+  \draw[line width=1.0pt] (#1, #2) rectangle (#1+12.5, #2+13);
+}
+% 化学用：小数点付き2桁空枠（左下=(#1,#2)、幅27.5mm×高13mm）
+\newcommand{\chemAnsDec}[2]{%
+  \draw[line width=1.0pt] (#1, #2) rectangle (#1+12.5, #2+13);
+  \fill (#1+13.75, #2+1.2) circle (0.55);
+  \draw[line width=1.0pt] (#1+15.0, #2) rectangle (#1+27.5, #2+13);
+}
+% 化学用：2連横並び空枠（左下=(#1,#2)、幅25mm×高13mm）
+\newcommand{\chemAnsTwo}[2]{%
+  \draw[line width=1.0pt] (#1, #2) rectangle (#1+25, #2+13);
+  \draw[line width=0.5pt] (#1+12.5, #2) -- (#1+12.5, #2+13);
+}
+% 化学用：枝分かれ番号ヘッダー（#1=問題番号, #2=左x, #3=右x, #4=基準y）
+\newcommand{\chemAnsBranch}[4]{%
+  \pgfmathsetmacro{\midx}{(#2+#3)/2}
+  \draw[line width=0.5pt] (#2, #4) -- (#2, #4+4.5) -- (\midx-4.5, #4+4.5);
+  \draw[line width=0.5pt] (\midx+4.5, #4+4.5) -- (#3, #4+4.5) -- (#3, #4);
+  \node[font=\sffamily\bfseries\large] at (\midx, #4+4.5) {#1};
+  \node[font=\rmfamily\small] at (#2, #4-2.2) {i};
+  \node[font=\rmfamily\small] at (#3, #4-2.2) {ii};
+  \draw[line width=0.45pt] (#2, #4-4.2) -- (#2, #4-7.0);
+  \draw[line width=0.45pt] (#3, #4-4.2) -- (#3, #4-7.0);
+}
+% 化学用：*何も記入しないこと 採点欄（左下=(#1,#2)）
+\newcommand{\chemAnsScoreBox}[2]{%
+  \draw[line width=1.0pt] (#1, #2) rectangle (#1+24, #2+13);
+  \draw[line width=0.5pt] (#1+12, #2) -- (#1+12, #2+13);
+  \node[anchor=north west, font=\scriptsize] at (#1+0.5, #2+12.5) {*};
+  \node[anchor=north west, font=\scriptsize] at (#1+12.5, #2+12.5) {*};
+  \node[anchor=west, align=left, font=\scriptsize] at (#1+25.5, #2+6.5) {*何も記入\\[-1pt]\;\,しないこと};
+}
+
+% 英語用：本番完全準拠 L字型20列点線原稿用紙マス目
+% #1=左上x, #2=左上y, #3=満行数(例:3), #4=最終行マス数(例:10、0なら満行のみ)
+% 1マス = 9.0mm × 9.0mm（20列 = 180mm幅）
+\newcommand{\engAnsGrid}[4]{%
+  \pgfmathsetmacro{\cw}{9.0}%
+  \pgfmathsetmacro{\ch}{9.0}%
+  \pgfmathsetmacro{\fullw}{20*\cw}%
+  \pgfmathsetmacro{\fullh}{#3*\ch}%
+  % 内部点線（満行分）
+  \foreach \c in {1,...,19} {
+    \draw[densely dotted, line width=0.5pt] (#1+\c*\cw, #2) -- (#1+\c*\cw, #2-\fullh);
+  }
+  \ifnum#3>1
+    \pgfmathtruncatemacro{\rmax}{#3-1}
+    \foreach \r in {1,...,\rmax} {
+      \draw[densely dotted, line width=0.5pt] (#1, #2-\r*\ch) -- (#1+\fullw, #2-\r*\ch);
+    }
+  \fi
+  \ifnum#4>0
+    \pgfmathsetmacro{\remw}{#4*\cw}%
+    \pgfmathsetmacro{\toth}{(#3+1)*\ch}%
+    % 満行と最終行の境界線（左部分は点線）
+    \draw[densely dotted, line width=0.5pt] (#1, #2-\fullh) -- (#1+\remw, #2-\fullh);
+    % 最終行の縦点線
+    \pgfmathtruncatemacro{\cmax}{#4-1}
+    \ifnum\cmax>0
+      \foreach \c in {1,...,\cmax} {
+        \draw[densely dotted, line width=0.5pt] (#1+\c*\cw, #2-\fullh) -- (#1+\c*\cw, #2-\toth);
+      }
+    \fi
+    % 外枠（L字型太線 1.0pt）
+    \draw[line width=1.0pt] (#1, #2) -- (#1+\fullw, #2) -- (#1+\fullw, #2-\fullh)
+      -- (#1+\remw, #2-\fullh) -- (#1+\remw, #2-\toth) -- (#1, #2-\toth) -- cycle;
+  \else
+    \draw[line width=1.0pt] (#1, #2) rectangle (#1+\fullw, #2-\fullh);
+  \fi
+}
+
+% 英語用：右端の縦型 * 採点枠（左下=(#1,#2)、ラベル=#3）
+\newcommand{\engAnsScoreBox}[3]{%
+  \draw[line width=1.0pt] (#1, #2) rectangle (#1+18, #2+25);
+  \draw[line width=0.5pt] (#1, #2+19) -- (#1+18, #2+19);
+  \node[font=\rmfamily\small] at (#1+9, #2+22) {#3};
+  \node[anchor=north west, font=\small] at (#1+1, #2+18.5) {*};
+}
+
+% 英語用：記述3本罫線ブロック（yTop=#1, 設問番号ドットなし=#2, 下線部番号=#3）
+\newcommand{\engAnsLines}[3]{%
+  \node[anchor=west, font=\rmfamily\normalsize] at (0, #1) {#2.};
+  \node[anchor=west, font=\rmfamily\footnotesize] at (3, #1-6) {(#3)};
+  \draw[line width=0.5pt] (3, #1-9) -- (182, #1-9);
+  \draw[line width=0.5pt] (3, #1-19.5) -- (182, #1-19.5);
+  \draw[line width=0.5pt] (3, #1-30) -- (182, #1-30);
+  \engAnsScoreBox{193}{#1-30}{#2}
+}

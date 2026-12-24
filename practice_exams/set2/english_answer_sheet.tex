@@ -1,87 +1,88 @@
-\documentclass[9.5pt]{article}
-\usepackage{isct_common}
-\geometry{top=18mm, bottom=18mm, left=19mm, right=19mm}
-\pagestyle{empty}
-
-\newcommand{\ruledbox}[3]{%
-  \noindent\textbf{#1}\quad{\small #2}\par\vspace{2pt}
-  \noindent
-  \begin{tikzpicture}
-    \draw[line width=0.8pt] (0,0) rectangle (\textwidth, #3);
-    \pgfmathsetmacro{\step}{0.74}
-    \pgfmathsetmacro{\nlines}{int(floor(#3/\step)-1)}
-    \foreach \i in {1,...,\nlines} {
-      \draw[line width=0.35pt, gray!70] (0.12, \i*\step) -- (\textwidth-0.12, \i*\step);
-    }
-  \end{tikzpicture}\par\vspace{4pt}
-}
+\documentclass[10pt]{article}
+\usepackage{isct_ans_b4}
 
 \begin{document}
 
-% ===== 大問 I 解答用紙 =====
-\anssheetheader{英\quad 語（第2回）}{大問 I　1枚目 / 全2枚}
+% ===== Page 1：大問 I =====
+\noindent\begin{tikzpicture}[x=1mm, y=1mm]
+  \path (0,-4) rectangle (215,334);
+  \node[anchor=west, font=\rmfamily\small] at (0, 330) {Page 1};
+  \node[font=\sffamily\bfseries\fontsize{13.5}{16}\selectfont] at (107.5, 323) {解\hspace{0.9em}答\hspace{0.9em}用\hspace{0.9em}紙（英\hspace{0.9em}語）};
+  \bFourExamineeBox{令和9年度前期日程・第2回対策予想問題}
+  \bFourTopDigits
 
-\noindent\textbf{I-1}（70字以内の日本語・句読点も1字）\par\vspace{2pt}
-\noindent\genkoyoshi{14}{5}
-\par\vspace{5pt}
+  \node[anchor=west, align=left, font=\scriptsize] at (189, 274) {*のついた枠内に\\[-1pt]記入してはならない。};
 
-\ruledbox{I-2}{（下線部 (2) の和訳）}{2.35}
-\ruledbox{I-3}{（下線部 (3) の英訳）}{2.30}
-\ruledbox{I-4}{（下線部 (4) の和訳）}{2.35}
+  % I-1（70字：20列×3行＋10マス＝70マス L字型点線原稿用紙）
+  \node[anchor=west, font=\rmfamily\normalsize] at (0, 276) {I\,-\,1.};
+  \engAnsGrid{0}{271}{3}{10}
+  \engAnsScoreBox{193}{238}{I\,-\,1}
 
-\noindent
-\begin{tabular}{|c|c|c|c|c|c|}
-  \hline
-  \textbf{I-5} & A & B & C & D & E \\
-  \hline
-  番号 & \rule{0pt}{11pt}\hspace{7mm} & \hspace{7mm} & \hspace{7mm} & \hspace{7mm} & \hspace{7mm} \\
-  \hline
-\end{tabular}
-\par\vspace{4pt}
-\noindent
-\begin{tabular}{|c|c|c|}
-  \hline
-  \textbf{I-6} & ① & ② \\
-  \hline
-  番号 & \rule{0pt}{11pt}\hspace{9mm} & \hspace{9mm} \\
-  \hline
-\end{tabular}
-\qquad
-\begin{tabular}{|c|p{11mm}|p{11mm}|p{11mm}|}
-  \hline
-  \textbf{I-7}（3つ） & \rule{0pt}{11pt} & & \\
-  \hline
-\end{tabular}
+  \engAnsLines{224}{I\,-\,2}{2}
+  \engAnsLines{184}{I\,-\,3}{3}
+  \engAnsLines{144}{I\,-\,4}{4}
 
-\anssheetfooter{英語・第2回 1/2}
+  % I-5（A〜E 5空所）
+  \node[anchor=west, font=\rmfamily\normalsize] at (0, 102) {I\,-\,5.};
+  \draw[line width=1.0pt] (3, 74) rectangle (98, 97);
+  \draw[line width=0.5pt] (3, 90) -- (98, 90);
+  \foreach \i/\lbl in {0/A, 1/B, 2/C, 3/D, 4/E} {
+    \ifnum\i>0 \draw[line width=0.5pt] ({3+19*\i}, 74) -- ({3+19*\i}, 97); \fi
+    \node[font=\rmfamily\normalsize] at ({3+19*\i+9.5}, 93.5) {\lbl};
+  }
+
+  % I-6（① ②）
+  \node[anchor=west, font=\rmfamily\normalsize] at (0, 65) {I\,-\,6.};
+  \draw[line width=1.0pt] (3, 38) rectangle (41, 60);
+  \draw[line width=0.5pt] (3, 53) -- (41, 53);
+  \draw[line width=0.5pt] (22, 38) -- (22, 60);
+  \node[font=\small] at (12.5, 56.5) {\textcircled{\scriptsize 1}};
+  \node[font=\small] at (31.5, 56.5) {\textcircled{\scriptsize 2}};
+
+  % I-7（3つ選択・無地3連枠）
+  \node[anchor=west, font=\rmfamily\normalsize] at (0, 30) {I\,-\,7.};
+  \draw[line width=1.0pt] (3, 9) rectangle (60, 26);
+  \draw[line width=0.5pt] (22, 9) -- (22, 26);
+  \draw[line width=0.5pt] (41, 9) -- (41, 26);
+
+  \bFourSimpleFooter{1}
+\end{tikzpicture}
 
 \newpage
-% ===== 大問 II 解答用紙 =====
-\anssheetheader{英\quad 語（第2回）}{大問 II　2枚目 / 全2枚}
+% ===== Page 2：大問 II =====
+\noindent\begin{tikzpicture}[x=1mm, y=1mm]
+  \path (0,-4) rectangle (215,334);
+  \node[anchor=west, font=\rmfamily\small] at (0, 330) {Page 2};
+  \node[font=\sffamily\bfseries\fontsize{13.5}{16}\selectfont] at (107.5, 323) {解\hspace{0.9em}答\hspace{0.9em}用\hspace{0.9em}紙（英\hspace{0.9em}語）};
+  \bFourExamineeBox{令和9年度前期日程・第2回対策予想問題}
+  \bFourTopDigits
 
-\noindent\textbf{II-1}（50字以内の日本語・句読点も1字）\par\vspace{2pt}
-\noindent\genkoyoshi{10}{5}
-\par\vspace{6pt}
+  \node[anchor=west, align=left, font=\scriptsize] at (189, 274) {*のついた枠内に\\[-1pt]記入してはならない。};
 
-\ruledbox{II-2}{（下線部 (2) の和訳）}{2.45}
-\ruledbox{II-3}{（下線部 (3) の英訳）}{2.25}
-\ruledbox{II-4}{（下線部 (4) の和訳）}{2.45}
+  % II-1（50字：20列×2行＋10マス＝50マス L字型点線原稿用紙）
+  \node[anchor=west, font=\rmfamily\normalsize] at (0, 276) {II\,-\,1.};
+  \engAnsGrid{0}{271}{2}{10}
+  \engAnsScoreBox{193}{244}{II\,-\,1}
 
-\noindent
-\begin{tabular}{|c|c|c|c|c|c|}
-  \hline
-  \textbf{II-5} & A & B & C & D & E \\
-  \hline
-  番号 & \rule{0pt}{11pt}\hspace{7mm} & \hspace{7mm} & \hspace{7mm} & \hspace{7mm} & \hspace{7mm} \\
-  \hline
-\end{tabular}
-\qquad
-\begin{tabular}{|c|p{12mm}|p{12mm}|}
-  \hline
-  \textbf{II-6}（2つ） & \rule{0pt}{11pt} & \\
-  \hline
-\end{tabular}
+  \engAnsLines{232}{II\,-\,2}{2}
+  \engAnsLines{191}{II\,-\,3}{3}
+  \engAnsLines{150}{II\,-\,4}{4}
 
-\anssheetfooter{英語・第2回 2/2}
+  % II-5（A〜E 5空所）
+  \node[anchor=west, font=\rmfamily\normalsize] at (0, 105) {II\,-\,5.};
+  \draw[line width=1.0pt] (3, 77) rectangle (98, 100);
+  \draw[line width=0.5pt] (3, 93) -- (98, 93);
+  \foreach \i/\lbl in {0/A, 1/B, 2/C, 3/D, 4/E} {
+    \ifnum\i>0 \draw[line width=0.5pt] ({3+19*\i}, 77) -- ({3+19*\i}, 100); \fi
+    \node[font=\rmfamily\normalsize] at ({3+19*\i+9.5}, 96.5) {\lbl};
+  }
+
+  % II-6（2つ選択・無地2連枠）
+  \node[anchor=west, font=\rmfamily\normalsize] at (0, 62) {II\,-\,6.};
+  \draw[line width=1.0pt] (3, 38) rectangle (41, 57);
+  \draw[line width=0.5pt] (22, 38) -- (22, 57);
+
+  \bFourSimpleFooter{2}
+\end{tikzpicture}
 
 \end{document}

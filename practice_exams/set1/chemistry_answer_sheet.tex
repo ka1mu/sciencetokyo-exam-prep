@@ -1,80 +1,107 @@
-\documentclass[9.5pt]{article}
-\usepackage{isct_common}
-\geometry{top=18mm, bottom=18mm, left=19mm, right=19mm}
-\pagestyle{empty}
-
-\newcommand{\ansbox}{%
-  \begin{tikzpicture}[baseline=0mm]
-    \draw[line width=0.85pt] (0,0) rectangle (7.5mm, 7.5mm);
-  \end{tikzpicture}%
-}
-\newcommand{\anstwobox}{%
-  \begin{tikzpicture}[baseline=0mm]
-    \draw[line width=0.45pt] (7.5mm,0) -- (7.5mm,7.5mm);
-    \draw[line width=0.85pt] (0,0) rectangle (15.0mm, 7.5mm);
-  \end{tikzpicture}%
-}
-\newcommand{\ansdecbox}{\ansbox\hspace{0.5mm}\textbf{.}\hspace{0.5mm}\ansbox}
-\newcommand{\choicebox}[1]{%
-  \begin{tabular}{|c|p{8.5mm}|p{8.5mm}|}
-    \hline
-    \small{\sffamily\bfseries 問題 #1} & \rule{0pt}{12pt} & \\
-    \hline
-  \end{tabular}%
-}
+\documentclass[10pt]{article}
+\usepackage{isct_ans_b4}
 
 \begin{document}
-\anssheetheader{化\quad 学}{1枚目 / 全1枚}
+\noindent\begin{tikzpicture}[x=1mm, y=1mm]
+  \path (0,-4) rectangle (215,334);
+  % 中央タイトル＋右上受験番号枠＋左上段下2桁枠
+  \node[font=\sffamily\bfseries\fontsize{13.5}{16}\selectfont] at (107.5, 326) {化\hspace{0.9em}学\hspace{0.9em}解\hspace{0.9em}答\hspace{0.9em}用\hspace{0.9em}紙};
+  \bFourExamineeBox{令和9年度前期日程・第1回対策予想問題}
+  \bFourTopDigits
 
-\noindent{\sffamily\bfseries 第\,}{\rmfamily\bfseries I}{\sffamily\bfseries \,問}（50点満点）
-\par\vspace{4pt}
-\noindent
-\choicebox{1}\quad\choicebox{2}\quad\choicebox{5}
-\par\vspace{6pt}
-\noindent
-{\sffamily\bfseries 問題 3：}\; {\sffamily\bfseries 問}{\rmfamily\bfseries i}\;\ansdecbox\;$\times 10\;\mathrm{g}$ \qquad {\sffamily\bfseries 問}{\rmfamily\bfseries ii}\;\anstwobox\;$\%$
-\par\vspace{6pt}
-\noindent
-{\sffamily\bfseries 問題 4：}\; {\sffamily\bfseries 問}{\rmfamily\bfseries i}\;$[\mathrm{Cl^-}] = \;$\ansdecbox\;$\times 10^{-5}\;\mathrm{mol/L}$ \quad {\sffamily\bfseries 問}{\rmfamily\bfseries ii}\;\ansdecbox\;$\times 10^{2}\;\mathrm{mg}$
+  % ==================== 第I問 ====================
+  \node[anchor=west, font=\sffamily\bfseries\large] at (0, 274) {第\,{\rmfamily\bfseries I}\,問};
 
-\vspace{7pt}\hrule\vspace{7pt}
+  % 1, 2 (6-7択 2連空枠)
+  \node[font=\sffamily\bfseries\large] at (28, 266) {1};
+  \chemAnsPair{28}{254}
 
-\noindent{\sffamily\bfseries 第\,}{\rmfamily\bfseries II}{\sffamily\bfseries \,問}（50点満点）
-\par\vspace{4pt}
-\noindent
-\choicebox{6}\quad\choicebox{7}
-\par\vspace{6pt}
-\noindent
-{\sffamily\bfseries 問題 8：}\; {\sffamily\bfseries 問}{\rmfamily\bfseries i}\;$m=$\ansbox,\,$n=$\ansbox \quad {\sffamily\bfseries 問}{\rmfamily\bfseries ii}\;\ansdecbox\;$\times 10^{-2}\;\mathrm{mol/(L\cdot s)}$
-\par\vspace{6pt}
-\noindent
-{\sffamily\bfseries 問題 9：}\; {\sffamily\bfseries 問}{\rmfamily\bfseries i}\;\ansdecbox\;$\times 10^{5}\;\mathrm{Pa}$ \qquad {\sffamily\bfseries 問}{\rmfamily\bfseries ii}\;$0.$\;\anstwobox
-\par\vspace{6pt}
-\noindent
-\begin{tabular}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}
-  \hline
-  \small{\sffamily\bfseries 問題 10}（全圧 $P\;[\mathrm{Pa}]$ の文字式） \\
-  \rule{0pt}{16mm} \\
-  \hline
-\end{tabular}
+  \node[font=\sffamily\bfseries\large] at (68, 266) {2};
+  \chemAnsPair{68}{254}
 
-\vspace{7pt}\hrule\vspace{7pt}
+  % 3 (枝分かれ i: □.□ ×10 g, ii: □□ %)
+  \chemAnsBranch{3}{118}{169}{267}
+  \chemAnsDec{99}{247.5}
+  \node[anchor=west, font=\normalsize] at (127.5, 250) {$\times\;10\;\mathrm{g}$};
+  \chemAnsTwo{156.5}{247.5}
+  \node[anchor=west, font=\normalsize] at (182.5, 250) {$\%$};
 
-\noindent{\sffamily\bfseries 第\,}{\rmfamily\bfseries III}{\sffamily\bfseries \,問}（50点満点）
-\par\vspace{4pt}
-\noindent
-{\sffamily\bfseries 問題 11：}\; $\mathrm{C}$\,\anstwobox\quad $\mathrm{H}$\,\anstwobox\quad $\mathrm{N}$\,\ansbox\quad $\mathrm{O}$\,\ansbox
-\par\vspace{6pt}
-\noindent
-\choicebox{12}\quad\choicebox{13}\quad\choicebox{14}
-\par\vspace{6pt}
-\noindent
-\begin{tabular}{|p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}
-  \hline
-  \small{\sffamily\bfseries 問題 15}（化合物 $\mathrm{X}$ の構造式） \\
-  \rule{0pt}{24mm} \\
-  \hline
-\end{tabular}
+  % 4 (枝分かれ i: [Cl-] = □.□ ×10^-5 mol/L, ii: □.□ ×10^2 mg)
+  \chemAnsBranch{4}{44}{116}{235}
+  \node[anchor=east, font=\normalsize] at (29, 219) {$[\mathrm{Cl^-}] =$};
+  \chemAnsDec{30}{215.5}
+  \node[anchor=west, font=\normalsize] at (58.5, 218.5) {$\times\;10^{-5}\;\mathrm{mol/L}$};
+  \chemAnsDec{102}{215.5}
+  \node[anchor=west, font=\normalsize] at (130.5, 218.5) {$\times\;10^{2}\;\mathrm{mg}$};
 
-\anssheetfooter{化学 1/1}
+  % 5 (6択 2連空枠)
+  \node[font=\sffamily\bfseries\large] at (172, 234) {5};
+  \chemAnsPair{172}{222}
+
+  % ==================== 第II問 ====================
+  \node[anchor=west, font=\sffamily\bfseries\large] at (0, 203) {第\,{\rmfamily\bfseries II}\,問};
+
+  % 6, 7 (6-7択)
+  \node[font=\sffamily\bfseries\large] at (16, 194) {6};
+  \chemAnsPair{16}{182}
+
+  \node[font=\sffamily\bfseries\large] at (51, 194) {7};
+  \chemAnsPair{51}{182}
+
+  % 8 (枝分かれ i: m=□, n=□, ii: □.□ ×10^-2 mol/(L・s))
+  \chemAnsBranch{8}{104}{168}{195}
+  \node[anchor=east, font=\normalsize] at (85, 181.5) {$m =$};
+  \chemAnsSingle{86}{175.5}
+  \node[anchor=east, font=\normalsize] at (114, 181.5) {$n =$};
+  \chemAnsSingle{115}{175.5}
+  \chemAnsDec{146}{175.5}
+  \node[anchor=west, font=\small] at (174.5, 178.5) {$\times 10^{-2}\,\mathrm{mol/(L\cdot s)}$};
+
+  % 9 (枝分かれ i: □.□ ×10^5 Pa, ii: 0.□□)
+  \chemAnsBranch{9}{28}{92}{164}
+  \chemAnsDec{14}{144.5}
+  \node[anchor=west, font=\normalsize] at (42.5, 147.5) {$\times\;10^{5}\;\mathrm{Pa}$};
+  \node[anchor=east, font=\Large] at (79, 146.5) {$0.$};
+  \chemAnsTwo{80}{144.5}
+
+  % 10 (文字式 大きな横長空枠 + *採点欄)
+  \node[font=\sffamily\bfseries\large] at (120, 163) {10};
+  \node[anchor=east, font=\normalsize] at (133, 151) {$P =$};
+  \draw[line width=1.0pt] (134, 140) rectangle (210, 162);
+  \chemAnsScoreBox{168}{122}
+
+  % ==================== 第III問 ====================
+  \node[anchor=west, font=\sffamily\bfseries\large] at (0, 128) {第\,{\rmfamily\bfseries III}\,問};
+
+  % 11 (2025本番準拠 分子式決定枠 C□□ H□□ N□ O□)
+  \node[font=\sffamily\bfseries\large] at (60, 121) {11};
+  \draw[line width=0.5pt] (5, 117) -- (5, 121) -- (54, 121);
+  \draw[line width=0.5pt] (66, 121) -- (115, 121) -- (115, 117);
+  \node[anchor=east, font=\large] at (11, 105.5) {$\mathrm{C}$};
+  \chemAnsTwo{12}{99}
+  \node[anchor=east, font=\large] at (46, 105.5) {$\mathrm{H}$};
+  \chemAnsTwo{47}{99}
+  \node[anchor=east, font=\large] at (80, 105.5) {$\mathrm{N}$};
+  \chemAnsSingle{81}{99}
+  \node[anchor=east, font=\large] at (101, 105.5) {$\mathrm{O}$};
+  \chemAnsSingle{102}{99}
+
+  % 12, 13, 14 (6択)
+  \node[font=\sffamily\bfseries\large] at (136, 117) {12};
+  \chemAnsPair{136}{105.5}
+
+  \node[font=\sffamily\bfseries\large] at (167, 117) {13};
+  \chemAnsPair{167}{105.5}
+
+  \node[font=\sffamily\bfseries\large] at (198, 117) {14};
+  \chemAnsPair{198}{105.5}
+
+  % 15 (特大構造式記述枠 + *採点欄)
+  \node[font=\sffamily\bfseries\large] at (5, 86) {15};
+  \draw[line width=1.0pt] (13, 10) rectangle (152, 89);
+  \chemAnsScoreBox{160}{44}
+
+  % フッター
+  \bFourSimpleFooter{}
+\end{tikzpicture}
 \end{document}
