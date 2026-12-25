@@ -1,0 +1,186 @@
+\documentclass[10pt]{article}
+\usepackage{isct_ans_b4}
+
+\newcommand{\physHeader}[2]{%
+  \path (0,-4) rectangle (215,334);
+  \node[anchor=west, font=\sffamily\bfseries\fontsize{13.5}{16}\selectfont] at (0, 319) {物\hspace{0.9em}理\hspace{0.9em}解\hspace{0.9em}答\hspace{0.9em}用\hspace{0.9em}紙};
+  \bFourExamineeBox{令和9年度前期日程・第3回対策予想問題}
+  \bFourProbBox{0}{299}{#1}
+  \node[anchor=west, font=\small] at (9, 302.6) {の解答（所定の枠内に記入すること）};
+  \draw[line width=1.0pt] (150, 46) rectangle (215, 67);
+  \draw[line width=0.5pt] (177, 46) -- (177, 67);
+  \node[font=\small] at (163.5, 56.5) {採点欄 (#1)};
+  \bFourBottomFooter{採点欄 (#1)}{1}{#2}
+}
+
+\newcommand{\physRow}[4]{%
+  \draw[line width=0.5pt] (0, #2) -- (215, #2);
+  \draw[line width=0.5pt] (146, #2) -- (146, #1);
+  \node[font=\small] at (5.5, {(#1+#2)/2}) {(#3)};
+  \node[anchor=north west, font=\small] at (12.5, #1-1.5) {導出過程};
+  \node[anchor=north west, font=\small] at (147.5, #1-1.5) {答};
+  \node[anchor=north west, align=left, font=\small] at (148, #1-8) {#4};
+}
+
+\newcommand{\physFinalLRow}[3]{%
+  \draw[line width=0.5pt] (146, 70) -- (146, #1);
+  \node[font=\small] at (5.5, {(#1+46)/2}) {(#2)};
+  \node[anchor=north west, font=\small] at (12.5, #1-1.5) {導出過程};
+  \node[anchor=north west, font=\small] at (147.5, #1-1.5) {答};
+  \node[anchor=north west, align=left, font=\small] at (148, #1-8) {#3};
+}
+
+\newcommand{\physAnsOnly}[4]{%
+  \draw[line width=0.5pt] (0, #2) -- (215, #2);
+  \node[font=\small] at (5.5, {(#1+#2)/2}) {(#3)};
+  #4
+}
+
+\begin{document}
+
+% ===== 第1問（全導出過程欄 35〜47mm高・幅107〜135mm・L字型最終行採用） =====
+\noindent\begin{tikzpicture}[x=1mm, y=1mm]
+  \physHeader{1}{1}
+  \draw[line width=1.0pt] (0, 46) -- (146, 46) -- (146, 70) -- (215, 70) -- (215, 295) -- (0, 295) -- cycle;
+  \draw[line width=0.5pt] (11, 46) -- (11, 295);
+
+  % (a)導出＋答 + (b)答（横並び集約：295..257, 38mm高）
+  \draw[line width=0.5pt] (0, 257) -- (215, 257);
+  \draw[line width=0.5pt] (118, 257) -- (118, 295);
+  \draw[line width=0.5pt] (162, 257) -- (162, 295);
+  \draw[line width=0.5pt] (173, 257) -- (173, 295);
+  \node[font=\small] at (5.5, 276) {(a)};
+  \node[anchor=north west, font=\small] at (12.5, 293.5) {導出過程};
+  \node[anchor=north west, font=\small] at (119.5, 293.5) {答};
+  \node[anchor=north west, align=left, font=\small] at (120, 286) {$\omega_c =$\\[10pt]$\cos\theta_0 =$};
+  \node[font=\small] at (167.5, 276) {(b)};
+  \node[anchor=north west, font=\small] at (174.5, 293.5) {答};
+  \node[anchor=north west, align=left, font=\small] at (175, 286) {$N_0 =$\\[10pt]向き：};
+
+  % (c) 257..222 (35mm高×135mm幅)
+  \physRow{257}{222}{c}{$\Omega_1 =$}
+
+  % (d)導出＋答 + (e)答（横並び集約：222..183, 39mm高）
+  \draw[line width=0.5pt] (0, 183) -- (215, 183);
+  \draw[line width=0.5pt] (118, 183) -- (118, 222);
+  \draw[line width=0.5pt] (166, 183) -- (166, 222);
+  \draw[line width=0.5pt] (177, 183) -- (177, 222);
+  \node[font=\small] at (5.5, 202.5) {(d)};
+  \node[anchor=north west, font=\small] at (12.5, 220.5) {導出過程};
+  \node[anchor=north west, font=\small] at (119.5, 220.5) {答};
+  \node[anchor=north west, font=\small] at (120, 212) {$\Omega_2 =$};
+  \node[font=\small] at (171.5, 202.5) {(e)};
+  \node[anchor=north west, font=\small] at (178.5, 220.5) {答};
+  \node[anchor=north west, font=\small] at (179, 212) {記号（①〜⑧）};
+
+  % (f) 183..148 (35mm高×135mm幅)
+  \physRow{183}{148}{f}{$v =$\\[10pt]$v_{\mathrm{B}} =$}
+
+  % (g) 148..113 (35mm高×135mm幅)
+  \physRow{148}{113}{g}{$N_r =$\\[10pt]$v_1 =$}
+
+  % (h) 113..93 (20mm高) 答のみ3列横並び
+  \physAnsOnly{113}{93}{h}{%
+    \draw[line width=0.5pt] (79, 93) -- (79, 113);
+    \draw[line width=0.5pt] (146, 93) -- (146, 113);
+    \node[anchor=north west, font=\small] at (12.5, 111.5) {答　$v_{\mathrm{col}} =$};
+    \node[anchor=north west, font=\small] at (80.5, 111.5) {答　$v_{\mathrm{P}}' =$};
+    \node[anchor=north west, font=\small] at (147.5, 111.5) {答　$v_{\mathrm{Q}}' =$};
+  }
+
+  % (i) L字型最終行（左導出過程 93..46 = 47mm高×135mm幅、右答 93..70 = 23mm高×69mm幅）
+  \physFinalLRow{93}{i}{$\cos\theta_{\max} =$\\[6pt]$\cos\theta_{\min} =$}
+\end{tikzpicture}
+
+\newpage
+% ===== 第2問（全導出過程欄 33〜52mm高・幅107〜135mm・L字型最終行採用） =====
+\noindent\begin{tikzpicture}[x=1mm, y=1mm]
+  \physHeader{2}{2}
+  \draw[line width=1.0pt] (0, 46) -- (146, 46) -- (146, 70) -- (215, 70) -- (215, 295) -- (0, 295) -- cycle;
+  \draw[line width=0.5pt] (11, 46) -- (11, 295);
+
+  % (a)導出＋答 + (b)答（横並び集約：295..259, 36mm高）
+  \draw[line width=0.5pt] (0, 259) -- (215, 259);
+  \draw[line width=0.5pt] (118, 259) -- (118, 295);
+  \draw[line width=0.5pt] (162, 259) -- (162, 295);
+  \draw[line width=0.5pt] (173, 259) -- (173, 295);
+  \node[font=\small] at (5.5, 277) {(a)};
+  \node[anchor=north west, font=\small] at (12.5, 293.5) {導出過程};
+  \node[anchor=north west, font=\small] at (119.5, 293.5) {答};
+  \node[anchor=north west, align=left, font=\small] at (120, 286) {$I_{\max} =$\\[9pt]$t_1 =$};
+  \node[font=\small] at (167.5, 277) {(b)};
+  \node[anchor=north west, font=\small] at (174.5, 293.5) {答};
+  \node[anchor=north west, align=left, font=\small] at (175, 286) {$V_1 =$\\[9pt]$W_1 = U_1 =$};
+
+  % (c) 空欄 (ア)(イ)(ウ) 259..239 (20mm高) 3列横並び
+  \physAnsOnly{259}{239}{c}{%
+    \draw[line width=0.5pt] (79, 239) -- (79, 259);
+    \draw[line width=0.5pt] (146, 239) -- (146, 259);
+    \node[anchor=north west, font=\small] at (12.5, 257.5) {答　(ア)};
+    \node[anchor=north west, font=\small] at (80.5, 257.5) {答　(イ)};
+    \node[anchor=north west, font=\small] at (147.5, 257.5) {答　(ウ)};
+  }
+
+  % (d) 239..197 (42mm高×135mm幅)
+  \physRow{239}{197}{d}{$V_n =$\\[7pt]$V_\infty =$\\[7pt]$W_{\mathrm{tot}} =$\\[7pt]$Q_{\mathrm{tot}} =$}
+
+  % (e) 197..164 (33mm高×135mm幅)
+  \physRow{197}{164}{e}{$V_1 =$\\[8pt]{\scriptsize （2回目以降の変化は左欄へ）}}
+
+  % (f) 164..131 (33mm高×135mm幅)
+  \physRow{164}{131}{f}{$t_2 =$\\[6pt]$u_1 =$\\[6pt]$V_1 =$}
+
+  % (g) 131..98 (33mm高×135mm幅)
+  \physRow{131}{98}{g}{$u_2 =$\\[10pt]$V_2 =$}
+
+  % (h) L字型最終行（左導出過程 98..46 = 52mm高×135mm幅、右答 98..70 = 28mm高×69mm幅）
+  \physFinalLRow{98}{h}{$u_{\mathrm{final}} =$\\[4pt]$V_{\mathrm{final}} =$\\[4pt]$W_{\mathrm{LC}} =$}
+\end{tikzpicture}
+
+\newpage
+% ===== 第3問（全導出過程欄 34〜52mm高・幅135mm・L字型最終行採用） =====
+\noindent\begin{tikzpicture}[x=1mm, y=1mm]
+  \physHeader{3}{3}
+  \draw[line width=1.0pt] (0, 46) -- (146, 46) -- (146, 70) -- (215, 70) -- (215, 295) -- (0, 295) -- cycle;
+  \draw[line width=0.5pt] (11, 46) -- (11, 295);
+
+  % (a) 295..275 (20mm高) 答のみ2列
+  \physAnsOnly{295}{275}{a}{%
+    \draw[line width=0.5pt] (113, 275) -- (113, 295);
+    \node[anchor=north west, font=\small] at (12.5, 293.5) {答　$v_x' =$};
+    \node[anchor=north west, font=\small] at (114.5, 293.5) {答　$\Delta K_1 =$};
+  }
+
+  % (b) 空欄 (ア)(イ)(ウ) 275..255 (20mm高) 3列
+  \physAnsOnly{275}{255}{b}{%
+    \draw[line width=0.5pt] (79, 255) -- (79, 275);
+    \draw[line width=0.5pt] (146, 255) -- (146, 275);
+    \node[anchor=north west, font=\small] at (12.5, 273.5) {答　(ア)};
+    \node[anchor=north west, font=\small] at (80.5, 273.5) {答　(イ)};
+    \node[anchor=north west, font=\small] at (147.5, 273.5) {答　(ウ)};
+  }
+
+  % (c) 255..236 (19mm高) 答のみ2列
+  \physAnsOnly{255}{236}{c}{%
+    \draw[line width=0.5pt] (113, 236) -- (113, 255);
+    \node[anchor=north west, font=\small] at (12.5, 253.5) {答　$V_c =$};
+    \node[anchor=north west, font=\small] at (114.5, 253.5) {答　$p_c =$};
+  }
+
+  % (d) 236..201 (35mm高×135mm幅)
+  \physRow{236}{201}{d}{$n_\ell =$\\[6pt]$p_1 =$\\[6pt]$W_{\mathrm{in}} =$}
+
+  % (e) 201..166 (35mm高×135mm幅)
+  \physRow{201}{166}{e}{$Q_{\mathrm{out}} =$\\[9pt]{\scriptsize （$\Delta u_{\mathrm{vap}}$ の証明は左欄へ）}}
+
+  % (f) 166..132 (34mm高×135mm幅)
+  \physRow{166}{132}{f}{$\Delta n_{BC} =$\\[6pt]$W_{BC} =$\\[6pt]$Q_{BC} =$}
+
+  % (g) 132..98 (34mm高×135mm幅)
+  \physRow{132}{98}{g}{$Q_{AB} =$\\[10pt]$W_{\mathrm{net}} =$}
+
+  % (h) L字型最終行（左導出過程 98..46 = 52mm高×135mm幅、右答 98..70 = 28mm高×69mm幅）
+  \physFinalLRow{98}{h}{$e =$\\[4pt]$e_{\mathrm{app}} =$\\[4pt]{\scriptsize 大きい方（理由は左欄）：}}
+\end{tikzpicture}
+
+\end{document}

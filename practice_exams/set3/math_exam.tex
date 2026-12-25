@@ -1,0 +1,103 @@
+\documentclass[10pt]{article}
+\usepackage{isct_common}
+\renewcommand{\isctitemfour}{解答はすべて各解答用紙の所定欄（表面）に明瞭に記入すること。裏面は採点の対象としない。}
+\renewcommand{\isctroundheader}{令和9年度前期日程・第3回対策予想問題}
+
+\begin{document}
+
+% p.1 表紙 ＋ p.2 中扉
+\isctcover{数\hspace{3.5em}学}{180\quad 分}{10}{5}{}
+
+% ===== 第1問 (p.1) =====
+\probbox{1}{60点}
+
+次の問いに答えよ。
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=14pt, topsep=8pt]
+  \item 正の整数 $n$ に対して，$3^n - 2^n$ が $n$ で割り切れるような $n$ は $n = 1$ のみであることを示せ。
+  \item 任意の正の整数 $k$ に対して，$3^{5^k} + 2^{5^k}$ は $5^{k+1}$ で割り切れるが，$5^{k+2}$ では割り切れないことを示せ。
+\end{enumerate}
+
+% p.2 下書き用紙
+\isctdraftpage
+
+% ===== 第2問 (p.3) =====
+\probbox{2}{60点}
+
+座標空間において，連立不等式
+\[
+  x^2 + y^2 \le 1,\qquad y^2 + z^2 \le 1,\qquad z^2 + x^2 \le 1
+\]
+が表す立体を $K$ とする。次の問いに答えよ。
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=14pt, topsep=8pt]
+  \item $0 \le \theta \le \dfrac{\pi}{2}$ とするとき，立体 $K$ と平面 $z = \sin\theta$ の共通部分の面積 $S(\theta)$ を求めよ。
+  \item 立体 $K$ 全体の体積 $V$，および立体 $K$ のうち $z \ge \dfrac{1}{2}$ を満たす部分の体積 $V_1$ をそれぞれ求めよ。
+\end{enumerate}
+
+% p.4 下書き用紙
+\isctdraftpage
+
+% ===== 第3問 (p.5) =====
+\probbox{3}{60点}
+
+自然数 $n$ に対して，定積分 $I_n,\ J_n$ をそれぞれ
+\[
+  I_n = \int_0^1 \frac{1}{(1 + x^n)^2}\,dx,\qquad J_n = \int_0^1 \frac{1}{1 + x^n}\,dx
+\]
+と定める。次の問いに答えよ。
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=14pt, topsep=8pt]
+  \item すべての自然数 $n$ に対して，不等式
+  \[
+    \log 2 + \frac{1}{2} - \frac{2}{n + 1} < n(1 - I_n) < \log 2 + \frac{1}{2}
+  \]
+  が成り立つことを示し，極限 $\displaystyle\lim_{n\to\infty} n(1 - I_n)$ を求めよ。
+  \item 極限 $\displaystyle\lim_{n\to\infty} n\left\{n(J_n - I_n) - \frac{1}{2}\right\}$ を求めよ。
+\end{enumerate}
+
+% p.6 下書き用紙
+\isctdraftpage
+
+% ===== 第4問 (p.7) =====
+\probbox{4}{60点}
+
+$n$ を自然数とし，複素数 $\alpha_k\ (k = 0,\ 1,\ \dots,\ n - 1)$ を
+\[
+  \alpha_k = \cos\frac{2k\pi}{n} + i\sin\frac{2k\pi}{n}
+\]
+と定める。$|z| \neq 1$ を満たす複素数 $z$ に対して，
+\[
+  S_n(z) = \sum_{k=0}^{n-1} \frac{1}{|z - \alpha_k|^2}
+\]
+とおく。次の問いに答えよ。
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=12pt, topsep=8pt]
+  \item $S_n(z)$ を $z$ と $n$ を用いて表せ。
+  \item 実数 $r > 1$ に対して，複素数平面上の点 $z$ が円 $|z| = r$ 上を動くときの $S_n(z)$ の最大値 $M_n(r)$ および最小値 $m_n(r)$ を求めよ。
+  \item 極限 $\displaystyle\lim_{n\to\infty} \frac{1}{n^2}\,M_n\!\left(1 + \frac{1}{n}\right)$ を求めよ。さらに，定数 $r > 1$ に対して，定積分
+  \[
+    \int_0^{2\pi} \frac{1}{r^2 - 2r\cos\theta + 1}\,d\theta
+  \]
+  の値を求めよ。
+\end{enumerate}
+
+% p.8 下書き用紙
+\isctdraftpage
+
+% ===== 第5問 (p.9) =====
+\probbox{5}{60点}
+
+立方体 $\mathrm{ABCD\text{-}EFGH}$（底面が正方形 $\mathrm{ABCD}$，上面が正方形 $\mathrm{EFGH}$ で，$\mathrm{AE}$，$\mathrm{BF}$，$\mathrm{CG}$，$\mathrm{DH}$ が辺であるもの）の頂点上を動く $2$ 点 $\mathrm{P},\ \mathrm{Q}$ がある。時刻 $0$ において，点 $\mathrm{P}$ は頂点 $\mathrm{A}$ に，点 $\mathrm{Q}$ は頂点 $\mathrm{G}$ にある。
+
+$1$ 秒ごとに，点 $\mathrm{P},\ \mathrm{Q}$ はそれぞれ独立に，確率 $\dfrac{1}{4}$ で現在ある頂点にとどまり，残りの確率 $\dfrac{3}{4}$ で現在ある頂点と辺で結ばれた $3$ つの頂点のいずれかへ等確率（各 $\dfrac{1}{4}$）で移動する。自然数 $n$ に対して，次の問いに答えよ。
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=14pt, topsep=8pt]
+  \item 時刻 $n$ に $2$ 点 $\mathrm{P},\ \mathrm{Q}$ が同じ頂点にある確率 $p_n$ を求めよ。
+  \item 時刻 $n$ に初めて $2$ 点 $\mathrm{P},\ \mathrm{Q}$ が同じ頂点にある確率 $f_n$ を求め，さらに無限級数 $\displaystyle\sum_{n=1}^{\infty} n f_n$ の和を求めよ。
+\end{enumerate}
+
+% p.10 下書き用紙（最終ページ）
+\isctdraftpagelast
+
+\end{document}

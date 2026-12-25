@@ -1,0 +1,104 @@
+\documentclass[10pt]{article}
+\usepackage{isct_ans_b4}
+
+\begin{document}
+\noindent\begin{tikzpicture}[x=1mm, y=1mm]
+  \path (0,-4) rectangle (215,334);
+  \node[font=\sffamily\bfseries\fontsize{13.5}{16}\selectfont] at (107.5, 326) {化\hspace{0.9em}学\hspace{0.9em}解\hspace{0.9em}答\hspace{0.9em}用\hspace{0.9em}紙};
+  \bFourExamineeBox{令和9年度前期日程・第3回対策予想問題}
+  \bFourTopDigits
+
+  % ==================== 第I問 ====================
+  \node[anchor=west, font=\sffamily\bfseries\large] at (0, 274) {第\,{\rmfamily\bfseries I}\,問};
+
+  % 1, 2 (6-7択 2連空枠)
+  \node[font=\chemnumfont\large] at (26, 266) {1};
+  \chemAnsPair{26}{254}
+
+  \node[font=\chemnumfont\large] at (64, 266) {2};
+  \chemAnsPair{64}{254}
+
+  % 3 (i: 0.□□ mol/L [x=102, 中心=114.5], ii: □□ g [x=158, 中心=170.5], 上端y=260.5 -> 基準y=269.5)
+  \chemAnsBranch{3}{114.5}{170.5}{269.5}
+  \node[anchor=east, font=\Large] at (101, 249.5) {$0.$};
+  \chemAnsTwo{102}{247.5}
+  \node[anchor=west, font=\normalsize] at (128, 250) {$\mathrm{mol/L}$};
+  \chemAnsTwo{158}{247.5}
+  \node[anchor=west, font=\normalsize] at (184, 250) {$\mathrm{g}$};
+
+  % 4 (i: pH = □.□ [x=27, 小数点=40.75], ii: [Zn2+] = □.□ ×10^-7 mol/L [x=96, 小数点=109.75], 上端y=228.5 -> 基準y=237.5)
+  \chemAnsBranch{4}{40.75}{109.75}{237.5}
+  \node[anchor=east, font=\normalsize] at (26, 219) {$\mathrm{pH} =$};
+  \chemAnsDec{27}{215.5}
+  \node[anchor=east, font=\normalsize] at (95, 219) {$[\mathrm{Zn^{2+}}] =$};
+  \chemAnsDec{96}{215.5}
+  \node[anchor=west, font=\normalsize] at (124.5, 218.5) {$\times\;10^{-7}\;\mathrm{mol/L}$};
+
+  % 5 (6択 2連空枠)
+  \node[font=\chemnumfont\large] at (184, 234) {5};
+  \chemAnsPair{184}{222}
+
+  % ==================== 第II問 ====================
+  \node[anchor=west, font=\sffamily\bfseries\large] at (0, 203) {第\,{\rmfamily\bfseries II}\,問};
+
+  % 6, 7 (6-7択)
+  \node[font=\chemnumfont\large] at (18, 194) {6};
+  \chemAnsPair{18}{182}
+
+  \node[font=\chemnumfont\large] at (54, 194) {7};
+  \chemAnsPair{54}{182}
+
+  % 8 (i: □.□ ×10^4 Pa [x=88, 小数点=101.75], ii: □.□ L [x=153, 小数点=166.75], 上端y=188.5 -> 基準y=197.5)
+  \chemAnsBranch{8}{101.75}{166.75}{197.5}
+  \chemAnsDec{88}{175.5}
+  \node[anchor=west, font=\normalsize] at (116.5, 178.5) {$\times\;10^{4}\;\mathrm{Pa}$};
+  \chemAnsDec{153}{175.5}
+  \node[anchor=west, font=\normalsize] at (181.5, 178.5) {$\mathrm{L}$};
+
+  % 9 (i: □.□ ×10^5 Pa [x=12, 小数点=25.75], ii: □.□ g [x=69, 小数点=82.75], 上端y=157.5 -> 基準y=166.5)
+  \chemAnsBranch{9}{25.75}{82.75}{166.5}
+  \chemAnsDec{12}{144.5}
+  \node[anchor=west, font=\normalsize] at (40.5, 147.5) {$\times\;10^{5}\;\mathrm{Pa}$};
+  \chemAnsDec{69}{144.5}
+  \node[anchor=west, font=\normalsize] at (97.5, 147.5) {$\mathrm{g}$};
+
+  % 10 (文字式 大きな横長空枠 + *採点欄)
+  \node[font=\chemnumfont\large] at (120, 163) {10};
+  \node[anchor=east, font=\normalsize] at (133, 151) {$n =$};
+  \draw[line width=1.0pt] (134, 140) rectangle (210, 162);
+  \chemAnsScoreBox{168}{122}
+
+  % ==================== 第III問 ====================
+  \node[anchor=west, font=\sffamily\bfseries\large] at (0, 128) {第\,{\rmfamily\bfseries III}\,問};
+
+  % 11 (2025本番準拠 分子式決定枠 C□□ H□□ N□ O□)
+  \node[font=\chemnumfont\large] at (60, 121) {11};
+  \draw[line width=0.5pt] (5, 117) -- (5, 121) -- (54, 121);
+  \draw[line width=0.5pt] (66, 121) -- (115, 121) -- (115, 117);
+  \node[anchor=east, font=\large] at (11, 105.5) {$\mathrm{C}$};
+  \chemAnsTwo{12}{99}
+  \node[anchor=east, font=\large] at (46, 105.5) {$\mathrm{H}$};
+  \chemAnsTwo{47}{99}
+  \node[anchor=east, font=\large] at (80, 105.5) {$\mathrm{N}$};
+  \chemAnsSingle{81}{99}
+  \node[anchor=east, font=\large] at (101, 105.5) {$\mathrm{O}$};
+  \chemAnsSingle{102}{99}
+
+  % 12, 13, 14 (6択)
+  \node[font=\chemnumfont\large] at (136, 117) {12};
+  \chemAnsPair{136}{105.5}
+
+  \node[font=\chemnumfont\large] at (167, 117) {13};
+  \chemAnsPair{167}{105.5}
+
+  \node[font=\chemnumfont\large] at (198, 117) {14};
+  \chemAnsPair{198}{105.5}
+
+  % 15 (特大構造式記述枠 + *採点欄)
+  \node[font=\chemnumfont\large] at (5, 86) {15};
+  \draw[line width=1.0pt] (13, 10) rectangle (152, 89);
+  \chemAnsScoreBox{160}{44}
+
+  \bFourSimpleFooter{}
+\end{tikzpicture}
+\end{document}

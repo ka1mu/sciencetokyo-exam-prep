@@ -1,0 +1,270 @@
+\documentclass[9.5pt]{article}
+\usepackage{isct_common}
+\fancyfoot[R]{\scriptsize \copyright\ 2026 Kazusa Kondo}
+
+\begin{document}
+\begin{center}
+  {\large\bfseries 東京科学大学（理工学系）第3回対策予想問題　解答・解説}\\[3pt]
+  {\normalsize 数\hspace{2em}学（300点満点）}
+\end{center}
+\vspace{3pt}\hrule\vspace{8pt}
+
+% ===== 第1問 =====
+\probbox{1}{60点}
+\noindent\textbf{(1)}
+$n = 1$ のとき $3^1 - 2^1 = 1$ は $1$ で割り切れるので条件を満たす。
+
+以下，$n \ge 2$ で $3^n - 2^n$ が $n$ で割り切れるような整数 $n$ が存在すると仮定して矛盾を導く。$n$ の素因数のうち最小のものを $p$ とする。$3^n - 2^n$ は奇数（奇数 $-$ 偶数）なので $n$ も奇数であり，$p \neq 2$。また $p = 3$ とすると $3^n - 2^n \equiv -2^n \not\equiv 0 \pmod{3}$ となり不合理であるから $p \ge 5$，特に $p$ は $2$ および $3$ と互いに素である。
+
+ここで，$3^m \equiv 2^m \pmod{p}$ を満たす正の整数 $m$ の集合を考える。$m = n$ はこの条件を満たすのでこの集合は空でなく，その最小の要素 $d$ が存在する。
+
+任意の正の整数 $M$ が $3^M \equiv 2^M \pmod{p}$ を満たすならば，$M$ は $d$ で割り切れることを示す。$M = dq + r\ (q \ge 0,\ 0 \le r < d)$ とおくと，$3^d \equiv 2^d \pmod{p}$ より $3^{dq} \equiv 2^{dq} \pmod{p}$ であるから，
+\[
+  3^{dq} \cdot 3^r = 3^M \equiv 2^M = 2^{dq} \cdot 2^r \equiv 3^{dq} \cdot 2^r \pmod{p}
+\]
+$3$ と $p$ は互いに素なので両辺を $3^{dq}$ で割ることができ，$3^r \equiv 2^r \pmod{p}$ を得る。もし $1 \le r < d$ ならば $d$ の最小性に反するので $r = 0$，すなわち $d$ は $M$ を割り切る。
+
+これよりまず $d$ は $n$ を割り切る。またフェルマーの小定理より $3^{p-1} \equiv 1 \equiv 2^{p-1} \pmod{p}$ であるから，$d$ は $p - 1$ も割り切る。もし $d \ge 2$ とすると，$d$ はある素因数 $q$ をもつ。すると $q$ は $n$ の素因数であり，かつ $q \mid (p - 1)$ より $q \le p - 1 < p$ となるが，これは $p$ が $n$ の最小の素因数であることに反する。
+
+ゆえに $d = 1$ でなければならない。このとき $3^1 \equiv 2^1 \pmod{p}$，すなわち $1 \equiv 0 \pmod{p}$ となり矛盾する。したがって，条件を満たす正の整数 $n$ は $\mathbf{n = 1}$ のみである。
+
+\vspace{4pt}
+\noindent\textbf{(2)}
+非負整数 $k$ に対して $a_k = 3^{5^k},\ b_k = 2^{5^k}$ とおき，すべての $k \ge 0$ に対して「$a_k + b_k$ は $5^{k+1}$ で割り切れるが，$5^{k+2}$ では割り切れない」ことを数学的帰納法で示す。
+
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item $k = 0$ のとき：$a_0 + b_0 = 3 + 2 = 5$ は $5^1$ で割り切れるが，$5^2 = 25$ では割り切れないので成り立つ。
+  \item ある非負整数 $k$ で命題が成り立つと仮定する。すなわち $S = a_k + b_k = 5^{k+1} m$（$m$ は $5$ で割り切れない正の整数）とおける。$a_{k+1} = a_k^5,\ b_{k+1} = b_k^5$ ゆえ
+  \[
+    a_{k+1} + b_{k+1} = a_k^5 + b_k^5 = (a_k + b_k)\bigl(a_k^4 - a_k^3 b_k + a_k^2 b_k^2 - a_k b_k^3 + b_k^4\bigr)
+  \]
+  ここで $a_k = S - b_k$ を第 $2$ 因子に代入して展開すると，
+  \begin{align*}
+    &a_k^4 - a_k^3 b_k + a_k^2 b_k^2 - a_k b_k^3 + b_k^4 \\
+    &= (S - b_k)^4 - (S - b_k)^3 b_k + (S - b_k)^2 b_k^2 - (S - b_k)b_k^3 + b_k^4 \\
+    &= (b_k^4 - 4Sb_k^3 + 6S^2 b_k^2 - 4S^3 b_k + S^4) + (b_k^4 - 3Sb_k^3 + 3S^2 b_k^2 - S^3 b_k) \\
+    &\quad + (b_k^4 - 2Sb_k^3 + S^2 b_k^2) + (b_k^4 - Sb_k^3) + b_k^4 \\
+    &= 5 b_k^4 - 10 S b_k^3 + 10 S^2 b_k^2 - 5 S^3 b_k + S^4
+  \end{align*}
+  $S = 5^{k+1} m$ は $5$ の倍数なので，$-10Sb_k^3,\ 10S^2 b_k^2,\ -5S^3 b_k,\ S^4$ はいずれも $25$ の倍数である。一方，$b_k = 2^{5^k}$ は $5$ と互いに素ゆえ $b_k^4$ は $5$ で割り切れず，$5b_k^4$ は $5$ の倍数であるが $25$ の倍数ではない。したがって第 $2$ 因子は $5$ で割り切れるが $25$ では割り切れない。
+
+  これと帰納法の仮定（$a_k + b_k$ が $5^{k+1}$ で割り切れ $5^{k+2}$ で割り切れないこと）より，積 $a_{k+1} + b_{k+1}$ は $5^{k+2}$ で割り切れるが $5^{k+3}$ では割り切れない。
+\end{itemize}
+以上より，数学的帰納法によってすべての非負整数 $k$，特に任意の正の整数 $k$ に対して命題が成り立つ。
+
+\vspace{6pt}
+% ===== 第2問 =====
+\probbox{2}{60点}
+\noindent\textbf{(1)}
+$z = \sin\theta\ \left(0 \le \theta \le \dfrac{\pi}{2}\right)$ を立体 $K$ の不等式に代入すると，$\cos\theta \ge 0$ かつ $1 - \sin^2\theta = \cos^2\theta$ より，平面 $z = \sin\theta$ による切り口 $D(\theta)$ は $xy$ 平面上で
+\[
+  x^2 + y^2 \le 1,\qquad |x| \le \cos\theta,\qquad |y| \le \cos\theta
+\]
+が表す領域，すなわち単位円板 $x^2 + y^2 \le 1$ と正方形 $|x| \le \cos\theta,\ |y| \le \cos\theta$ の共通部分である。この正方形の $4$ 頂点 $(\pm\cos\theta,\ \pm\cos\theta)$ と原点との距離は $\sqrt{2}\cos\theta$ だから，$\sqrt{2}\cos\theta$ と $1$ の大小（$\theta = \dfrac{\pi}{4}$）で場合分けする。
+
+\begin{itemize}[leftmargin=1.8em, itemsep=3pt]
+  \item $\dfrac{\pi}{4} \le \theta \le \dfrac{\pi}{2}$ のとき：$\sqrt{2}\cos\theta \le 1$ より正方形全体が単位円板に含まれる。よって $D(\theta)$ は $1$ 辺 $2\cos\theta$ の正方形であり，
+  \[
+    S(\theta) = (2\cos\theta)^2 = 4\cos^2\theta
+  \]
+  \item $0 \le \theta < \dfrac{\pi}{4}$ のとき：$\cos\theta \le 1 < \sqrt{2}\cos\theta$ より正方形の各辺は円周 $x^2 + y^2 = 1$ と $2$ 点で交わる。第 $1$ 象限の交点は $(\cos\theta,\ \sin\theta)$（偏角 $\theta$）と $(\sin\theta,\ \cos\theta)$（偏角 $\dfrac{\pi}{2} - \theta$）である。
+  したがって第 $1$ 象限の切り口は，$2$ つの直角三角形（面積は各 $\dfrac{1}{2}\cos\theta\sin\theta$）と，半径 $1$・中心角 $\dfrac{\pi}{2} - 2\theta$ の扇形（面積 $\dfrac{1}{2}\left(\dfrac{\pi}{2} - 2\theta\right)$）に分割される。対称性より $4$ 倍して，
+  \[
+    S(\theta) = 4\left(\sin\theta\cos\theta + \frac{\pi}{4} - \theta\right) = 4\sin\theta\cos\theta + \pi - 4\theta
+  \]
+\end{itemize}
+まとめると（$\theta = \dfrac{\pi}{4}$ で両式はともに $2$ に一致する），
+\[
+  \mathbf{S(\theta) = \begin{cases} 4\sin\theta\cos\theta + \pi - 4\theta & \left(0 \le \theta \le \dfrac{\pi}{4}\right) \\[6pt] 4\cos^2\theta & \left(\dfrac{\pi}{4} \le \theta \le \dfrac{\pi}{2}\right) \end{cases}}
+\]
+
+\noindent\textbf{(2)}
+立体 $K$ は $xy$ 平面（$z = 0$）に関して対称である。$z = \sin\theta$ と置換すると $dz = \cos\theta\,d\theta$ であり，$z = 0,\ \dfrac{1}{2},\ 1$ はそれぞれ $\theta = 0,\ \dfrac{\pi}{6},\ \dfrac{\pi}{2}$ に対応する。
+
+まず $0 \le \alpha \le \dfrac{\pi}{4}$ に対して $F(\alpha) = \displaystyle\int_\alpha^{\pi/4} S(\theta)\cos\theta\,d\theta$ を計算する。
+\begin{align*}
+  F(\alpha) &= \int_\alpha^{\pi/4} \bigl(4\sin\theta\cos^2\theta + (\pi - 4\theta)\cos\theta\bigr)\,d\theta \\
+  &= \left[-\frac{4}{3}\cos^3\theta\right]_\alpha^{\pi/4} + \Bigl[(\pi - 4\theta)\sin\theta\Bigr]_\alpha^{\pi/4} + 4\int_\alpha^{\pi/4} \sin\theta\,d\theta \\
+  &= \left(-\frac{\sqrt{2}}{3} + \frac{4}{3}\cos^3\alpha\right) - (\pi - 4\alpha)\sin\alpha + \Bigl[-4\cos\theta\Bigr]_\alpha^{\pi/4} \\
+  &= \frac{4}{3}\cos^3\alpha + 4\cos\alpha - (\pi - 4\alpha)\sin\alpha - \frac{7\sqrt{2}}{3}
+\end{align*}
+また後半の積分 $G = \displaystyle\int_{\pi/4}^{\pi/2} 4\cos^3\theta\,d\theta$ は $u = \sin\theta$ とおいて
+\[
+  G = 4\int_{1/\sqrt{2}}^1 (1 - u^2)\,du = 4\left[u - \frac{u^3}{3}\right]_{1/\sqrt{2}}^1 = \frac{8}{3} - 4\left(\frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{12}\right) = \frac{8}{3} - \frac{5\sqrt{2}}{3}
+\]
+よって $K$ 全体の体積 $V$ は $\alpha = 0$ を用いて
+\[
+  V = 2\bigl(F(0) + G\bigr) = 2\left\{\left(\frac{4}{3} + 4 - \frac{7\sqrt{2}}{3}\right) + \left(\frac{8}{3} - \frac{5\sqrt{2}}{3}\right)\right\} = 2(8 - 4\sqrt{2}) = \mathbf{16 - 8\sqrt{2}}
+\]
+また $z \ge \dfrac{1}{2}$ の部分の体積 $V_1$ は $\alpha = \dfrac{\pi}{6}$ を用いて（$\cos\dfrac{\pi}{6} = \dfrac{\sqrt{3}}{2},\ \sin\dfrac{\pi}{6} = \dfrac{1}{2},\ \pi - 4\cdot\dfrac{\pi}{6} = \dfrac{\pi}{3}$）：
+\[
+  F\!\left(\frac{\pi}{6}\right) = \frac{4}{3}\cdot\frac{3\sqrt{3}}{8} + 4\cdot\frac{\sqrt{3}}{2} - \frac{\pi}{3}\cdot\frac{1}{2} - \frac{7\sqrt{2}}{3} = \frac{5\sqrt{3}}{2} - \frac{\pi}{6} - \frac{7\sqrt{2}}{3}
+\]
+ゆえに
+\[
+  V_1 = F\!\left(\frac{\pi}{6}\right) + G = \mathbf{\frac{8}{3} + \frac{5\sqrt{3}}{2} - 4\sqrt{2} - \frac{\pi}{6}}
+\]
+
+\vspace{6pt}
+% ===== 第3問 =====
+\probbox{3}{60点}
+\noindent\textbf{(1)}
+$1 - I_n = \displaystyle\int_0^1 \left(1 - \frac{1}{(1 + x^n)^2}\right)dx = \int_0^1 \frac{2 + x^n}{(1 + x^n)^2}\,x^n\,dx$ である。ここで $t = x^n$ と置換すると，$x = t^{1/n}$ より $x^n\,dx = t \cdot \dfrac{1}{n} t^{\frac{1}{n}-1}\,dt = \dfrac{1}{n} t^{1/n}\,dt$ であり，積分区間は $t: 0 \to 1$（被積分関数は $[0,\ 1]$ 上連続）となるから，
+\[
+  n(1 - I_n) = \int_0^1 \frac{2 + t}{(1 + t)^2}\,t^{1/n}\,dt
+\]
+一方，$\dfrac{2 + t}{(1 + t)^2} = \dfrac{1}{1 + t} + \dfrac{1}{(1 + t)^2}$ より
+\[
+  \int_0^1 \frac{2 + t}{(1 + t)^2}\,dt = \left[\log(1 + t) - \frac{1}{1 + t}\right]_0^1 = \log 2 + \frac{1}{2}
+\]
+したがって，
+\[
+  \left(\log 2 + \frac{1}{2}\right) - n(1 - I_n) = \int_0^1 \frac{2 + t}{(1 + t)^2}\left(1 - t^{1/n}\right)dt
+\]
+$0 < t < 1$ の範囲で $1 - t^{1/n} > 0$，かつ $\dfrac{2 + t}{(1 + t)^2} = \dfrac{1}{1 + t} + \dfrac{1}{(1 + t)^2}$ は狭義単調減少で $t = 0$ のとき $2$ をとるから，
+\[
+  0 < \frac{2 + t}{(1 + t)^2}\left(1 - t^{1/n}\right) < 2\left(1 - t^{1/n}\right) \qquad (0 < t < 1)
+\]
+両辺を $[0,\ 1]$ で積分すると，
+\[
+  0 < \left(\log 2 + \frac{1}{2}\right) - n(1 - I_n) < 2\int_0^1 \left(1 - t^{1/n}\right)dt = 2\left[t - \frac{n}{n + 1}t^{1 + \frac{1}{n}}\right]_0^1 = \frac{2}{n + 1}
+\]
+整理して，すべての自然数 $n$ に対して
+\[
+  \log 2 + \frac{1}{2} - \frac{2}{n + 1} < n(1 - I_n) < \log 2 + \frac{1}{2}
+\]
+が成り立つ。$n \to \infty$ のとき $\dfrac{2}{n + 1} \to 0$ ゆえ，はさみうちの原理より
+\[
+  \mathbf{\lim_{n\to\infty} n(1 - I_n) = \log 2 + \frac{1}{2}}
+\]
+
+\vspace{4pt}
+\noindent\textbf{(2)}
+$J_n$ を部分積分すると，
+\begin{align*}
+  J_n &= \int_0^1 (x)' \cdot \frac{1}{1 + x^n}\,dx = \left[\frac{x}{1 + x^n}\right]_0^1 + \int_0^1 \frac{n x^n}{(1 + x^n)^2}\,dx \\
+  &= \frac{1}{2} + n\int_0^1 \left(\frac{1}{1 + x^n} - \frac{1}{(1 + x^n)^2}\right)dx = \frac{1}{2} + n(J_n - I_n)
+\end{align*}
+ゆえに $n(J_n - I_n) - \dfrac{1}{2} = J_n - 1 = -(1 - J_n)$ となり，
+\[
+  n\left\{n(J_n - I_n) - \frac{1}{2}\right\} = -n(1 - J_n)
+\]
+ここで $1 - J_n = \displaystyle\int_0^1 \frac{x^n}{1 + x^n}\,dx$ に (1) と同じく $t = x^n$（$x^n\,dx = \dfrac{1}{n} t^{1/n}\,dt$）と置換すると，
+\[
+  n(1 - J_n) = \int_0^1 \frac{t^{1/n}}{1 + t}\,dt
+\]
+$\displaystyle\int_0^1 \frac{1}{1 + t}\,dt = \log 2$ であり，$0 < t < 1$ で $0 < \dfrac{1}{1 + t} < 1$ かつ $1 - t^{1/n} > 0$ なので，
+\[
+  0 < \log 2 - n(1 - J_n) = \int_0^1 \frac{1 - t^{1/n}}{1 + t}\,dt < \int_0^1 \left(1 - t^{1/n}\right)dt = \frac{1}{n + 1}
+\]
+はさみうちの原理より $\displaystyle\lim_{n\to\infty} n(1 - J_n) = \log 2$。したがって求める極限は $\mathbf{-\log 2}$。
+
+\vspace{6pt}
+% ===== 第4問 =====
+\probbox{4}{60点}
+\noindent\textbf{(1)}
+$|\alpha_k| = 1$ より $\overline{\alpha_k} = \dfrac{1}{\alpha_k}$ であるから，
+\[
+  \frac{1}{|z - \alpha_k|^2} = \frac{1}{(z - \alpha_k)(\overline{z} - \overline{\alpha_k})} = \frac{\alpha_k}{(z - \alpha_k)(\overline{z}\alpha_k - 1)}
+\]
+ここで $|z| \neq 1$ ゆえ $|z|^2 - 1 \neq 0$ であり，部分分数分解すると（分子は $z(\overline{z}\alpha_k - 1) + (z - \alpha_k) = (|z|^2 - 1)\alpha_k$）
+\[
+  \frac{1}{|z - \alpha_k|^2} = \frac{1}{|z|^2 - 1}\left(\frac{z}{z - \alpha_k} + \frac{1}{\overline{z}\alpha_k - 1}\right)
+\]
+まず $\displaystyle\sum_{k=0}^{n-1} \frac{z}{z - \alpha_k}$ を求める。$\alpha_k^n = 1$ かつ $|z| \neq 1$ より $z^n \neq 1,\ z \neq \alpha_k$ であるから，
+\[
+  \frac{z^n - 1}{z - \alpha_k} = \frac{z^n - \alpha_k^n}{z - \alpha_k} = \sum_{j=0}^{n-1} z^j \alpha_k^{n-1-j}
+\]
+$\omega = \cos\dfrac{2\pi}{n} + i\sin\dfrac{2\pi}{n}$ とおくと $\alpha_k = \omega^k$。$0 \le m \le n - 1$ に対して $\displaystyle\sum_{k=0}^{n-1} \alpha_k^m = \sum_{k=0}^{n-1} (\omega^m)^k$ は，$m = 0$ のとき $n$，$1 \le m \le n - 1$ のとき $\omega^m \neq 1$ ゆえ $\dfrac{1 - \omega^{mn}}{1 - \omega^m} = 0$ である。よって $k = 0,\ 1,\ \dots,\ n - 1$ で和をとると $j = n - 1$ の項のみが残り，
+\[
+  \sum_{k=0}^{n-1} \frac{z^n - 1}{z - \alpha_k} = n z^{n-1} \implies \sum_{k=0}^{n-1} \frac{z}{z - \alpha_k} = \frac{n z^n}{z^n - 1}
+\]
+次に $w = \overline{z}$ とおくと $|w| \neq 1$ より $w^n \neq 1,\ 1 - w\alpha_k \neq 0$。同様に $\alpha_k^n = 1$ より
+\[
+  \frac{1 - w^n}{1 - w\alpha_k} = \frac{1 - (w\alpha_k)^n}{1 - w\alpha_k} = \sum_{j=0}^{n-1} w^j \alpha_k^j
+\]
+$k = 0,\ 1,\ \dots,\ n - 1$ で和をとると $j = 0$ の項のみが残って $n$ となるから，
+\[
+  \sum_{k=0}^{n-1} \frac{1}{\overline{z}\alpha_k - 1} = -\sum_{k=0}^{n-1} \frac{1}{1 - w\alpha_k} = -\frac{n}{1 - \overline{z}^n} = \frac{n}{\overline{z}^n - 1}
+\]
+以上を足し合わせて，
+\begin{align*}
+  S_n(z) &= \frac{n}{|z|^2 - 1}\left(\frac{z^n}{z^n - 1} + \frac{1}{\overline{z}^n - 1}\right) \\
+  &= \frac{n}{|z|^2 - 1} \cdot \frac{z^n(\overline{z}^n - 1) + (z^n - 1)}{(z^n - 1)(\overline{z}^n - 1)} = \mathbf{\frac{n\bigl(|z|^{2n} - 1\bigr)}{\bigl(|z|^2 - 1\bigr)|z^n - 1|^2}}
+\end{align*}
+
+\noindent\textbf{(2)}
+$|z| = r > 1$ のとき，(1) より $S_n(z) = \dfrac{n(r^{2n} - 1)}{(r^2 - 1)|z^n - 1|^2}$ である。$z = r(\cos\varphi + i\sin\varphi)$ が円 $|z| = r$ 上を動くとき，$z^n = r^n(\cos n\varphi + i\sin n\varphi)$ は原点中心・半径 $r^n$ の円周上をすべて動く。よって点 $z^n$ と点 $1$ の距離 $|z^n - 1|$ の最小値は $r^n - 1$（$z = r$ 等で実現），最大値は $r^n + 1$（$z = r\left(\cos\dfrac{\pi}{n} + i\sin\dfrac{\pi}{n}\right)$ 等で実現）である。$r^{2n} - 1 = (r^n - 1)(r^n + 1)$ より，
+\[
+  \mathbf{M_n(r) = \frac{n(r^n + 1)}{(r^2 - 1)(r^n - 1)},\qquad m_n(r) = \frac{n(r^n - 1)}{(r^2 - 1)(r^n + 1)}}
+\]
+
+\noindent\textbf{(3)}
+前半：$r = 1 + \dfrac{1}{n}$ を代入すると $r^2 - 1 = \dfrac{2}{n} + \dfrac{1}{n^2}$ だから，
+\[
+  \frac{1}{n^2}\,M_n\!\left(1 + \frac{1}{n}\right) = \frac{1}{2 + \dfrac{1}{n}} \cdot \frac{\left(1 + \dfrac{1}{n}\right)^n + 1}{\left(1 + \dfrac{1}{n}\right)^n - 1} \xrightarrow{n\to\infty} \mathbf{\frac{e + 1}{2(e - 1)}}
+\]
+後半：定数 $r > 1$ に対して $z = r$ とおくと $|r - \alpha_k|^2 = \left(r - \cos\dfrac{2k\pi}{n}\right)^2 + \sin^2\dfrac{2k\pi}{n} = r^2 - 2r\cos\dfrac{2k\pi}{n} + 1$ であり，$S_n(r) = M_n(r)$ である。よって区分求積法（$\theta = 2\pi x$ と置換）より，
+\begin{align*}
+  \int_0^{2\pi} \frac{1}{r^2 - 2r\cos\theta + 1}\,d\theta &= 2\pi\int_0^1 \frac{1}{r^2 - 2r\cos(2\pi x) + 1}\,dx = \lim_{n\to\infty} \frac{2\pi}{n} S_n(r) \\
+  &= \lim_{n\to\infty} \frac{2\pi}{r^2 - 1}\cdot\frac{1 + r^{-n}}{1 - r^{-n}} = \mathbf{\frac{2\pi}{r^2 - 1}}
+\end{align*}
+
+\vspace{6pt}
+% ===== 第5問 =====
+\probbox{5}{60点}
+\noindent\textbf{(1)}
+立方体の $2$ 頂点間を辺に沿って移動するときに必要な最小の辺の本数を「距離」と呼ぶと，距離 $d$ は $0,\ 1,\ 2,\ 3$ の $4$ 通りの値をとり，立方体の対称性から $1$ 秒後の距離の推移確率は現在の距離 $d$ のみに依存する。
+
+$1$ 秒ごとの $\mathrm{P},\ \mathrm{Q}$ の動きは各 $4$ 通り（静止 $1$ 通り，隣接 $3$ 頂点へ各 $1$ 通り）の計 $16$ 通りが等確率（各 $\dfrac{1}{16}$）である。頂点に座標 $\{0, 1\}^3$ を割り当て（例：$\mathrm{A}(0,0,0),\ \mathrm{G}(1,1,1)$），$2$ 点の異なる座標の個数 $d$ の変化を数えると，次の推移確率を得る（静止を $0$，各座標軸方向の移動を $x, y, z$ で表す）：
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item $d = 0$（例：$(0,0,0)$ と $(0,0,0)$）：同じ選択 $4$ 通りで $d = 0$（$\frac{4}{16}=\frac{1}{4}$），一方のみ静止 $6$ 通りで $d = 1$（$\frac{3}{8}$），異なる軸方向へ移動 $6$ 通りで $d = 2$（$\frac{3}{8}$），$d = 3$ は $0$。
+  \item $d = 1$（例：$(0,0,0)$ と $(1,0,0)$）：一方が $x$ 方向・他方が静止の $2$ 通りで $d = 0$（$\frac{1}{8}$），$(y,z)$ の異なる組合せ $2$ 通りで $d = 3$（$\frac{1}{8}$），同じ選択 $4$ 通りと $(x,y)$ 等のうち $d=1$ に戻る $4$ 通りで計 $8$ 通りが $d = 1$（$\frac{1}{2}$），残り $4$ 通りが $d = 2$（$\frac{1}{4}$）。
+  \item $d = 2$（例：$(0,0,0)$ と $(1,1,0)$）：$d = 1$ との反転対称性（一方の点を対角頂点に置き換える対応）により，$d = 0$ へ $\frac{1}{8}$，$d = 1$ へ $\frac{1}{4}$，$d = 2$ へ $\frac{1}{2}$，$d = 3$ へ $\frac{1}{8}$。
+  \item $d = 3$（例：$(0,0,0)$ と $(1,1,1)$）：$d = 0$ との反転対称性より，$d = 0$ へ $0$，$d = 1$ へ $\frac{3}{8}$，$d = 2$ へ $\frac{3}{8}$，$d = 3$ へ $\frac{1}{4}$。
+\end{itemize}
+
+時刻 $n$ に距離が $0,\ 1,\ 2,\ 3$ である確率をそれぞれ $p_n,\ q_n,\ r_n,\ s_n$ とおき（$p_0 = q_0 = r_0 = 0,\ s_0 = 1$），さらに $w_n = q_n + r_n$ とおく。上の推移確率より，任意の $n \ge 0$ で
+\[
+  w_{n+1} = \left(\frac{3}{8} + \frac{3}{8}\right)(p_n + s_n) + \left(\frac{1}{2} + \frac{1}{4}\right)(q_n + r_n) = \frac{3}{4}(p_n + s_n + w_n) = \frac{3}{4}
+\]
+したがって，すべての自然数 $n$ に対して $w_n = \dfrac{3}{4}$ である。また $p_{n+1} = \dfrac{1}{4}p_n + \dfrac{1}{8}w_n$ より，
+\[
+  p_1 = 0,\qquad p_{n+1} = \frac{1}{4}p_n + \frac{3}{32}\quad (n \ge 1)
+\]
+よって $p_{n+1} - \dfrac{1}{8} = \dfrac{1}{4}\left(p_n - \dfrac{1}{8}\right)$ だから，$n \ge 1$ に対して
+\[
+  p_n = \frac{1}{8} + \left(p_1 - \frac{1}{8}\right)\left(\frac{1}{4}\right)^{n-1} = \mathbf{\frac{1}{8} - \frac{1}{2}\left(\frac{1}{4}\right)^n}
+\]
+
+\noindent\textbf{(2)}
+時刻 $n$ までに一度も $d = 0$ とならずに時刻 $n$ に $d \in \{1, 2\}$ である確率を $w'_n$，$d = 3$ である確率を $s'_n$ とおく（$w'_0 = 0,\ s'_0 = 1$）。
+(1) の推移確率より，$d = 1$ と $d = 2$ のどちらから出発しても，$1$ 秒後に $d \in \{1, 2\}$ にある確率は $\dfrac{1}{2} + \dfrac{1}{4} = \dfrac{3}{4}$，$d = 3$ にある確率は $\dfrac{1}{8}$，$d = 0$ になる確率は $\dfrac{1}{8}$ と等しい。したがって $w'_n,\ s'_n$ は次の連立漸化式を満たす：
+\[
+  w'_{n+1} = \frac{3}{4}w'_n + \frac{3}{4}s'_n,\qquad s'_{n+1} = \frac{1}{8}w'_n + \frac{1}{4}s'_n \qquad (n \ge 0)
+\]
+また $d = 3$ から $1$ 秒で $d = 0$ になる確率は $0$ なので，任意の自然数 $n$ に対して $f_n = \dfrac{1}{8}w'_{n-1}$（$f_1 = 0$ も含む）である。
+第 $1$ 式より $\dfrac{3}{4}s'_n = w'_{n+1} - \dfrac{3}{4}w'_n$ を第 $2$ 式の $\dfrac{3}{4}$ 倍に代入すると，
+\[
+  w'_{n+2} - \frac{3}{4}w'_{n+1} = \frac{3}{32}w'_n + \frac{1}{4}\left(w'_{n+1} - \frac{3}{4}w'_n\right) \iff w'_{n+2} - w'_{n+1} + \frac{3}{32}w'_n = 0
+\]
+特性方程式 $t^2 - t + \dfrac{3}{32} = 0$ の $2$ 解を $\alpha = \dfrac{4 + \sqrt{10}}{8},\ \beta = \dfrac{4 - \sqrt{10}}{8}$ とおくと，$\alpha + \beta = 1,\ \alpha\beta = \dfrac{3}{32},\ \alpha - \beta = \dfrac{\sqrt{10}}{4}$。
+$w'_0 = 0,\ w'_1 = \dfrac{3}{4}$ より $w'_{n+1} - \alpha w'_n = \beta^n \cdot \dfrac{3}{4}$，$w'_{n+1} - \beta w'_n = \alpha^n \cdot \dfrac{3}{4}$ を辺々引いて
+\[
+  w'_n = \frac{3}{4(\alpha - \beta)}(\alpha^n - \beta^n) = \frac{3\sqrt{10}}{10}(\alpha^n - \beta^n)
+\]
+ゆえに，すべての自然数 $n$ に対して
+\[
+  \mathbf{f_n = \frac{1}{8}w'_{n-1} = \frac{3\sqrt{10}}{80}\left\{\left(\frac{4 + \sqrt{10}}{8}\right)^{n-1} - \left(\frac{4 - \sqrt{10}}{8}\right)^{n-1}\right\}}
+\]
+次に無限級数 $\displaystyle\sum_{n=1}^{\infty} n f_n$ を求める。$3 < \sqrt{10} < 4$ より $0 < \beta < \alpha < 1$ である。$|r| < 1$ に対して部分和 $T_N(r) = \displaystyle\sum_{n=1}^{N} n r^{n-1}$ は
+\[
+  (1 - r)T_N(r) = \sum_{n=1}^{N} r^{n-1} - N r^N = \frac{1 - r^N}{1 - r} - N r^N \xrightarrow{N\to\infty} \frac{1}{1 - r}
+\]
+（$|r| < 1$ より $N r^N \to 0$）となるから，$\displaystyle\sum_{n=1}^{\infty} n r^{n-1} = \frac{1}{(1 - r)^2}$ である。また $\alpha + \beta = 1$ より $1 - \alpha = \beta,\ 1 - \beta = \alpha$ であるから，
+\begin{align*}
+  \sum_{n=1}^{\infty} n f_n &= \frac{3}{32(\alpha - \beta)}\left\{\frac{1}{(1 - \alpha)^2} - \frac{1}{(1 - \beta)^2}\right\} = \frac{3}{32(\alpha - \beta)}\left(\frac{1}{\beta^2} - \frac{1}{\alpha^2}\right) \\
+  &= \frac{3}{32(\alpha - \beta)}\cdot\frac{(\alpha - \beta)(\alpha + \beta)}{(\alpha\beta)^2} = \frac{3}{32}\cdot\frac{1}{(3/32)^2} = \mathbf{\frac{32}{3}}
+\end{align*}
+
+\end{document}

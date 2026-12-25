@@ -1,0 +1,165 @@
+\documentclass[9.5pt]{article}
+\usepackage{isct_common}
+\usepackage{bm}
+\fancyfoot[R]{\scriptsize \copyright\ 2026 Kazusa Kondo}
+
+\begin{document}
+\begin{center}
+  {\large\bfseries 東京科学大学（理工学系）第3回対策予想問題　解答・解説}\\[3pt]
+  {\normalsize 物\hspace{2em}理（150点満点）}
+\end{center}
+\vspace{3pt}\hrule\vspace{8pt}
+
+\probbox{1}{50点}
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=4pt]
+  \item 回転座標系でリング $\mathrm{P}$ に働く力は，鉛直下向きの重力 $mg$，回転軸から水平外向き（距離 $r = R\sin\theta$）の遠心力 $mR\omega^2\sin\theta$，および円環からの垂直抗力である。円環の接線方向（$\theta$ 増加向き）のつり合いより
+  \[
+    mR\omega^2\sin\theta\cos\theta - mg\sin\theta = 0.
+  \]
+  $0 < \theta < \pi$ では $\sin\theta \ne 0$ より $\cos\theta_0 = \dfrac{g}{R\omega^2}$。これが $0 < \cos\theta_0 < 1$ を満たす条件は $R\omega^2 > g$ すなわち $\omega > \sqrt{\dfrac{g}{R}}$。よって $\bm{\omega_c = \sqrt{\dfrac{g}{R}}}$，$\bm{\cos\theta_0 = \dfrac{g}{R\omega^2}}$。
+
+  \item つり合い位置 $\theta = \theta_0$ における円環の法線（動径）方向のつり合いを考える。中心 $\mathrm{O}$ に向かう向きを正として垂直抗力を $N_0$ とすると，重力と遠心力の外向き成分とのつり合いより
+  \[
+    N_0 = mg\cos\theta_0 + mR\omega^2\sin^2\theta_0 = mg\cdot\frac{g}{R\omega^2} + mR\omega^2\left(1 - \frac{g^2}{R^2\omega^4}\right) = mR\omega^2 > 0.
+  \]
+  よって $\bm{N_0 = mR\omega^2}$，向きは\textbf{中心 $\mathrm{O}$ に向かう向き}。（$\theta_0$ によらず $mR\omega^2$ となる点は特筆すべき結果である。）
+
+  \item 円環に沿う弧長変位 $s = R\theta$ に対する接線加速度を $a_s$ とすると，接線方向の運動方程式は $ma_s = (mR\omega^2\cos\theta - mg)\sin\theta$。$|\theta| \ll 1$ のとき $\sin\theta \fallingdotseq \theta = \dfrac{s}{R},\ \cos\theta \fallingdotseq 1$ より
+  \[
+    ma_s = -m\left(\frac{g}{R} - \omega^2\right)s.
+  \]
+  $\omega < \omega_c$ では $\dfrac{g}{R} - \omega^2 > 0$ より単振動となり，$\bm{\Omega_1 = \sqrt{\dfrac{g}{R} - \omega^2}}$。
+
+  \item $\theta = \theta_0 + \varphi$（$|\varphi| \ll 1$）とし，$\cos\theta_0 = \dfrac{g}{R\omega^2}$ と加法定理の近似 $\cos(\theta_0+\varphi) \fallingdotseq \cos\theta_0 - \varphi\sin\theta_0$ を用いると，
+  \[
+    R\omega^2\cos(\theta_0 + \varphi) - g \fallingdotseq -R\omega^2\varphi\sin\theta_0.
+  \]
+  したがって接線方向の復元力は $\varphi$ の1次近似で $F_s \fallingdotseq m(\sin\theta_0)(-R\omega^2\varphi\sin\theta_0) = -m(\omega^2\sin^2\theta_0)\,(R\varphi)$。弧長変位 $\Delta s = R\varphi$ の運動方程式より
+  \[
+    \bm{\Omega_2 = \omega\sin\theta_0 = \sqrt{\omega^2 - \dfrac{g^2}{R^2\omega^2}}}.
+  \]
+
+  \item $0 \leqq \omega \leqq \omega_c$ では $\Omega = \sqrt{\omega_c^2 - \omega^2}$ より原点中心・半径 $\omega_c$ の四分円（$\omega \to \omega_c - 0$ で傾き $-\infty$）。$\omega > \omega_c$ では $\Omega = \sqrt{\omega^2 - \omega_c^4/\omega^2}$ となり，$\omega \to \omega_c + 0$ で垂直に急立ち上がりした後，$\omega \gg \omega_c$ で破線 $\Omega = \omega$ に下側から漸近する。よって \textbf{⑤}。
+
+  \item 回転座標系における力学的エネルギー保存則より
+  \[
+    \frac{1}{2}mv^2 + mgR(1-\cos\theta) - \frac{1}{2}m\omega^2 R^2\sin^2\theta = \frac{1}{2}mv_0^2.
+  \]
+  $\omega^2 = \dfrac{2g}{R}$ および $\sin^2\theta = 1 - \cos^2\theta$ を代入すると，$mgR(1-\cos\theta) - mgR(1-\cos^2\theta) = mgR\cos\theta(\cos\theta - 1)$ より
+  \[
+    \bm{v = \sqrt{v_0^2 + 2gR\cos\theta(1 - \cos\theta)}}.
+  \]
+  有効位置エネルギー $U_{\mathrm{eff}}(\theta) = mgR(\cos^2\theta - \cos\theta)$ は $0 \leqq \theta \leqq \pi$ で $\cos\theta = -1$（最上点 $\mathrm{B}$）のとき最大値 $2mgR$ をとる。最上点に到達する条件 $v(\pi) \geqq 0$ より $v_0^2 - 4gR \geqq 0 \implies \bm{v_{\mathrm{B}} = 2\sqrt{gR}}$。
+
+  \item 円環面内の中心 $\mathrm{O}$ 向きの運動方程式は $m\dfrac{v^2}{R} = N_r - mg\cos\theta - mR\omega^2\sin^2\theta$。$v^2$ と $\omega^2 = \dfrac{2g}{R}$ を代入して整理すると
+  \[
+    \bm{N_r = \dfrac{mv_0^2}{R} + mg(2 + 3\cos\theta - 4\cos^2\theta)}.
+  \]
+  $c = \cos\theta$（$-1 \leqq c \leqq 1$）とおくと $f(c) = -4c^2 + 3c + 2$ は上に凸の放物線なので，最小値は端点 $c = -1$（$\theta = \pi$）での $f(-1) = -5$（$c = 1$ では $+1$）。よってすべての $\theta$ で $N_r \geqq 0$ となる条件は $\dfrac{mv_0^2}{R} - 5mg \geqq 0 \implies \bm{v_1 = \sqrt{5gR}}$。
+
+  \item $v_0 \to 0$ で $\theta = \theta_0$（$\cos\theta_0 = \dfrac{1}{2}$）に到達したときの速さは (f) より $\bm{v_{\mathrm{col}} = \sqrt{2gR\cdot\dfrac{1}{2}\left(1 - \dfrac{1}{2}\right)} = \sqrt{\dfrac{gR}{2}}}$。質量 $m$ と $2m$ の1次元弾性衝突（運動量保存 $mv_{\mathrm{col}} = mv_{\mathrm{P}}' + 2mv_{\mathrm{Q}}'$，はねかえり係数 $v_{\mathrm{Q}}' - v_{\mathrm{P}}' = v_{\mathrm{col}}$）を解くと
+  \[
+    \bm{v_{\mathrm{P}}' = -\dfrac{1}{3}\sqrt{\dfrac{gR}{2}} = -\dfrac{\sqrt{2gR}}{6}}, \qquad \bm{v_{\mathrm{Q}}' = \dfrac{2}{3}\sqrt{\dfrac{gR}{2}} = \dfrac{\sqrt{2gR}}{3}}.
+  \]
+
+  \item 単位質量あたりの有効位置エネルギーは $u(\theta) = gR(\cos^2\theta - \cos\theta)$ であり，$u(\theta_0) = -\dfrac{1}{4}gR$。
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=2pt]
+    \item リング $\mathrm{Q}$ の最高点：$\cos^2\theta_{\max} - \cos\theta_{\max} = -\dfrac{1}{4} + \dfrac{(v_{\mathrm{Q}}')^2}{2gR} = -\dfrac{1}{4} + \dfrac{1}{9} = -\dfrac{5}{36}$。整理して $(6\cos\theta_{\max} - 1)(6\cos\theta_{\max} - 5) = 0$。$\theta_{\max} > \theta_0$（$\cos\theta_{\max} < \dfrac{1}{2}$）より $\bm{\cos\theta_{\max} = \dfrac{1}{6}}$。
+    \item リング $\mathrm{P}$ の最下点：$\cos^2\theta_{\min} - \cos\theta_{\min} = -\dfrac{1}{4} + \dfrac{(v_{\mathrm{P}}')^2}{2gR} = -\dfrac{1}{4} + \dfrac{1}{36} = -\dfrac{2}{9}$。整理して $(3\cos\theta_{\min} - 1)(3\cos\theta_{\min} - 2) = 0$。$\theta_{\min} < \theta_0$（$\cos\theta_{\min} > \dfrac{1}{2}$）より $\bm{\cos\theta_{\min} = \dfrac{2}{3}}$。
+  \end{itemize}
+\end{enumerate}
+
+\vspace{6pt}
+\probbox{2}{50点}
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=4pt]
+  \item $I > 0$ のとき，コンデンサー $C_1$ の上極板電荷を $q$ とするとキルヒホッフの法則より $E - L\dfrac{\Delta I}{\Delta t} - \dfrac{q}{C_1} = 0$。これは $q_0 = C_1 E$ を中心とする角振動数 $\omega_0 = \dfrac{1}{\sqrt{LC_1}}$ の電気振動（単振動）であり，初期条件 $q(0)=0,\ I(0)=0$ より
+  \[
+    q(t) = C_1 E(1 - \cos\omega_0 t), \qquad I(t) = E\sqrt{\frac{C_1}{L}}\sin\omega_0 t.
+  \]
+  $0 < t < \pi\sqrt{LC_1}$ で $I(t) > 0$（順方向）であり，$t = \pi\sqrt{LC_1}$ で初めて $I = 0$ となる。その後は $q = 2C_1 E$（電圧 $2E > E$）のため逆向きに電流が流れようとするが，ダイオード $\mathrm{D}$ が遮断する。よって $\bm{I_{\max} = E\sqrt{\dfrac{C_1}{L}}}$，$\bm{t_1 = \pi\sqrt{LC_1}}$。
+
+  \item $t = t_1$ で $q(t_1) = 2C_1 E$ より $\bm{V_1 = 2E}$。この間に電池を通った電荷は $2C_1 E$ なので，電池がした仕事は $\bm{W_1 = (2C_1 E)E = 2C_1 E^2}$。一方，コンデンサーの静電エネルギーは $\bm{U_1 = \dfrac{1}{2}C_1 (2E)^2 = 2C_1 E^2}$ であり，$W_1 = U_1$（無損失昇圧）が確かめられる。
+
+  \item 操作1（接点 $\mathrm{a}$）では $V_{n-1} < E$ よりダイオード $\mathrm{D}_1$ が導通し，$C_1$ の電圧は $E$ を中心に $V_{n-1}$ と対称な値まで振動して遮断されるため $u_n' = 2E - V_{n-1}$。続く操作2（接点 $\mathrm{b}$）では $u_n' > E > V_{n-1}$ より $\mathrm{D}_2$ が導通し，抵抗 $R$ を経て電荷保存 $C_1 u_n' + C_2 V_{n-1} = (C_1 + C_2)V_n$ が成り立つ。よって
+  \[
+    V_n = \frac{C_1(2E - V_{n-1}) + C_2 V_{n-1}}{C_1 + C_2} = \frac{2C_1}{C_1 + C_2}E + \frac{C_2 - C_1}{C_1 + C_2}V_{n-1}.
+  \]
+  したがって \textbf{(ア) $2E - V_{n-1}$，(イ) $\dfrac{2C_1}{C_1 + C_2}$，(ウ) $\dfrac{C_2 - C_1}{C_1 + C_2}$}。
+
+  \item $r = \dfrac{C_2 - C_1}{C_1 + C_2}$（$C_1 < C_2$ より $0 < r < 1$）とおくと，漸化式は $V_n - E = r(V_{n-1} - E)$ と変形できる。$V_0 = 0$ より $V_n - E = -E r^n$，すなわち
+  \[
+    \bm{V_n = E\left\{1 - \left(\dfrac{C_2 - C_1}{C_1 + C_2}\right)^n\right\}}.
+  \]
+  $0 < r < 1$ より $n \to \infty$ で $\bm{V_\infty = E}$。第 $n$ 回目の操作1で電池を通過する電荷は $\Delta q_n = C_1(u_n' - V_{n-1}) = 2C_1(E - V_{n-1}) = 2C_1 E r^{n-1}$ なので，電池がした全仕事は
+  \[
+    \bm{W_{\mathrm{tot}}} = \sum_{n=1}^{\infty} E\Delta q_n = \frac{2C_1 E^2}{1 - r} = \bm{(C_1 + C_2)E^2}.
+  \]
+  極限状態の全静電エネルギーは $U_\infty = \dfrac{1}{2}(C_1 + C_2)E^2$ なので，抵抗 $R$ で発生した全ジュール熱は $\bm{Q_{\mathrm{tot}} = W_{\mathrm{tot}} - U_\infty = \dfrac{1}{2}(C_1 + C_2)E^2}$。（各回のジュール熱 $Q_n = \frac{1}{2}\frac{C_1 C_2}{C_1+C_2}(u_n' - V_{n-1})^2 = \frac{2C_1 C_2}{C_1+C_2}E^2 r^{2n-2}$ の無限和でも厳密に一致する。）
+
+  \item 1回目終了後の共通電圧は $C_1(2E) = (C_1 + C_2)V_1$ より $\bm{V_1 = \dfrac{2C_1}{C_1 + C_2}E}$。$C_1 > C_2$ のとき $V_1 > E$ となるため，2回目の操作1でスイッチを $\mathrm{a}$ に倒しても $C_1$ の電圧が $E$ より高く，\textbf{ダイオード $\mathrm{D}_1$ に逆方向電圧がかかって電流が流れない}。続く操作2でも両コンデンサーの電圧はともに $V_1$ で電位差が $0$ のため電流は流れない。よって\textbf{2回目以降，$C_2$ の電圧は $V_1$ のまま変化しない}。
+
+  \item 操作2（接点 $\mathrm{b}$）では $C_1 = C$ と $C_2 = 2C$ がコイル $L$ を介して直列ループを作り，合成容量は $C_s = \dfrac{C\cdot 2C}{C + 2C} = \dfrac{2}{3}C$。$C_1$ から $C_2$ へ移動する電荷 $\Delta q(t)$ は角振動数 $\omega_s = \dfrac{1}{\sqrt{LC_s}}$ の単振動を行い，半周期 $\bm{t_2 = \pi\sqrt{LC_s} = \pi\sqrt{\dfrac{2}{3}LC}}$ 後に初めて電流が $0$ になって $\mathrm{D}_2$ が遮断される。この間の総移動電荷は $\Delta q_1 = 2C_s(u_1' - 0) = \dfrac{4}{3}C(2E) = \dfrac{8}{3}CE$ なので，
+  \[
+    \bm{u_1 = 2E - \dfrac{\Delta q_1}{C} = -\dfrac{2}{3}E}, \qquad \bm{V_1 = \dfrac{\Delta q_1}{2C} = \dfrac{4}{3}E}.
+  \]
+
+  \item 2回目の操作1では $u_1 = -\dfrac{2}{3}E < E$ のため $\mathrm{D}_1$ が導通し，$u_2' = 2E - u_1 = \dfrac{8}{3}E$ まで昇圧される。続く操作2では $u_2' = \dfrac{8}{3}E > V_1 = \dfrac{4}{3}E$ のため $\mathrm{D}_2$ が導通し，移動電荷は $\Delta q_2 = 2C_s(u_2' - V_1) = \dfrac{4}{3}C\cdot\dfrac{4}{3}E = \dfrac{16}{9}CE$。よって
+  \[
+    \bm{u_2 = \dfrac{8}{3}E - \dfrac{16}{9}E = \dfrac{8}{9}E}, \qquad \bm{V_2 = \dfrac{4}{3}E + \dfrac{8}{9}E = \dfrac{20}{9}E}.
+  \]
+
+  \item 3回目の操作1では $u_2 = \dfrac{8}{9}E < E$ より $\mathrm{D}_1$ が導通し，$u_3' = 2E - \dfrac{8}{9}E = \dfrac{10}{9}E$ となる。ところが続く3回目の操作2では $u_3' = \dfrac{10}{9}E < V_2 = \dfrac{20}{9}E$ となるため\textbf{$\mathrm{D}_2$ が遮断}し，電流は流れない（$u_3 = \dfrac{10}{9}E,\ V_3 = \dfrac{20}{9}E$）。さらに4回目の操作1でも $u_3 = \dfrac{10}{9}E > E$ のため\textbf{$\mathrm{D}_1$ が遮断}し，以後すべての操作で電流は流れず動作が停止する。よって $\bm{u_{\mathrm{final}} = \dfrac{10}{9}E}$，$\bm{V_{\mathrm{final}} = \dfrac{20}{9}E}$。
+  電池がした全仕事は，1〜3回目の操作1で電池を通過した電荷の和に $E$ を掛けて
+  \[
+    \bm{W_{\mathrm{LC}}} = E\cdot C\left\{(2E - 0) + \left(\frac{8}{3}E + \frac{2}{3}E\right) + \left(\frac{10}{9}E - \frac{8}{9}E\right)\right\} = C E^2\left(2 + \frac{10}{3} + \frac{2}{9}\right) = \bm{\dfrac{50}{9}CE^2}.
+  \]
+  最終状態の全静電エネルギーは $U_{\mathrm{final}} = \dfrac{1}{2}C\left(\dfrac{10}{9}E\right)^2 + \dfrac{1}{2}(2C)\left(\dfrac{20}{9}E\right)^2 = \dfrac{50 + 400}{81}CE^2 = \dfrac{50}{9}CE^2$ となり，厳密に一致する。
+\end{enumerate}
+
+\vspace{6pt}
+\probbox{3}{50点}
+\begin{enumerate}[label=(\alph*), leftmargin=2.2em, itemsep=4pt]
+  \item $-x$ 向きに速さ $u$ で動くピストンから見た分子の衝突前の相対速度は $v_x - (-u) = v_x + u$。弾性衝突で相対速度が反転して $-(v_x + u)$ になるため，静止系での衝突後の速度成分は $\bm{v_x' = -(v_x + u) - u = -v_x - 2u}$。1回の衝突による運動エネルギーの増加量は $\Delta K_1 = \dfrac{1}{2}m(v_x + 2u)^2 - \dfrac{1}{2}m v_x^2 = 2muv_x + 2mu^2$ より，$u^2$ を無視して $\bm{\Delta K_1 = 2muv_x}$。
+
+  \item 分子がピストン間を1往復する距離は $2L$ なので，時間 $\Delta t$ の間の平均衝突回数は $\dfrac{|v_x|\Delta t}{2L}$（$v_x > 0$ の表記で $\dfrac{v_x\Delta t}{2L}$）。1個の分子が時間 $\Delta t$ に得る平均エネルギー増加は $2mu|v_x|\cdot\dfrac{|v_x|\Delta t}{2L} = \dfrac{mv_x^2 u\Delta t}{L}$。全 $N$ 個で和をとり $\overline{v_x^2} = \dfrac{1}{3}\overline{v^2}$ および $\dfrac{u\Delta t}{L} = -\dfrac{\Delta V}{V}$ を用いると，
+  \[
+    \Delta U = \frac{Nm\overline{v^2}}{3}\left(-\frac{\Delta V}{V}\right) = -\frac{2}{3}U\frac{\Delta V}{V} \implies \frac{\Delta U}{U} = -\frac{2}{3}\frac{\Delta V}{V}.
+  \]
+  $TV^{2/3} = \text{一定}$ と状態方程式 $pV \propto T$ より $pV^{5/3} = \text{一定}$。よって \textbf{(ア) $\dfrac{v_x\Delta t}{2L}$，(イ) $-\dfrac{2}{3}$，(ウ) $\dfrac{5}{3}$}。
+
+  \item 水蒸気が飽和に達した瞬間に凝結が始まるため，$p_{s1}V_c = n_w R T_1 \implies \bm{V_c = \dfrac{n_w R T_1}{p_{s1}}}$。このときのヘリウムの分圧は $\dfrac{n_0 R T_1}{V_c} = \dfrac{n_0}{n_w}p_{s1}$ なので，全圧は $\bm{p_c = \left(1 + \dfrac{n_0}{n_w}\right)p_{s1}}$。
+
+  \item 体積 $\dfrac{1}{2}V_c$ では水蒸気の分圧は $p_{s1}$ のまま保たれるので，気体の水蒸気量は $\dfrac{p_{s1}(V_c/2)}{R T_1} = \dfrac{1}{2}n_w$。よって凝結した液体は $\bm{n_\ell = \dfrac{1}{2}n_w}$。ヘリウムの分圧は2倍になるため，全圧は $\bm{p_1 = \left(1 + \dfrac{2n_0}{n_w}\right)p_{s1}}$。体積 $V$ での全圧は $p(V) = \dfrac{n_0 R T_1}{V} + p_{s1}$ なので，圧縮でピストンが気体にした仕事は
+  \[
+    \bm{W_{\mathrm{in}}} = \int_{V_c/2}^{V_c} \left(\frac{n_0 R T_1}{V} + p_{s1}\right)dV = n_0 R T_1\log_e 2 + \frac{1}{2}p_{s1}V_c = \bm{\left(n_0\log_e 2 + \dfrac{1}{2}n_w\right)R T_1}.
+  \]
+
+  \item 温度 $T_1$・圧力 $p_{s1}$ で液体の水 $1\;\mathrm{mol}$ が蒸発すると，体積は $0$ から $V_g = \dfrac{R T_1}{p_{s1}}$ に増加するため，外部にする仕事は $p_{s1}V_g = R T_1$。熱力学第一法則 $q_v = \Delta u_{\mathrm{vap}} + p_{s1}V_g$ より $\Delta u_{\mathrm{vap}} = q_v - R T_1$ が示される。
+  圧縮過程（$V_c \to \frac{1}{2}V_c$）では温度一定なのでヘリウムおよび残存水蒸気の内部エネルギー変化は $0$ であり，系全体の内部エネルギー変化は凝結分のみ：$\Delta U = -n_\ell\Delta u_{\mathrm{vap}} = -\dfrac{1}{2}n_w(q_v - R T_1)$。熱力学第一法則 $\Delta U = -Q_{\mathrm{out}} + W_{\mathrm{in}}$ より
+  \[
+    \bm{Q_{\mathrm{out}}} = W_{\mathrm{in}} - \Delta U = n_0 R T_1\log_e 2 + \frac{1}{2}n_w R T_1 + \frac{1}{2}n_w(q_v - R T_1) = \bm{n_0 R T_1\log_e 2 + \dfrac{1}{2}n_w q_v}.
+  \]
+
+  \item 過程 $\mathrm{B}\to\mathrm{C}$ は温度 $T_2$・圧力 $p_{s2}$ 一定の膨張なので，新たに蒸発した物質量は $\bm{\Delta n_{BC} = \dfrac{p_{s2}(V_2 - V_1)}{R T_2}}$，気体が外部にした仕事は $\bm{W_{BC} = p_{s2}(V_2 - V_1)}$。内部エネルギー変化 $\Delta U_{BC} = \Delta n_{BC}(q_v - R T_2)$ と熱力学第一法則より
+  \[
+    \bm{Q_{BC}} = \Delta U_{BC} + W_{BC} = \Delta n_{BC}q_v = \bm{\dfrac{p_{s2}(V_2 - V_1)}{R T_2}q_v}.
+  \]
+
+  \item 過程 $\mathrm{A}\to\mathrm{B}$ は定積変化（$W_{AB} = 0$）であり，状態 $\mathrm{A},\ \mathrm{B}$ の水蒸気量はそれぞれ $n_{gA} = \dfrac{p_{s1}V_1}{R T_1}$， $n_{gB} = \dfrac{p_{s2}V_1}{R T_2}$。よって $Q_{AB} = U_B - U_A$ より
+  \[
+    \bm{Q_{AB} = n C_\ell(T_2 - T_1) + V_1\left\{\dfrac{p_{s2}}{R T_2}(q_v - R T_2) - \dfrac{p_{s1}}{R T_1}(q_v - R T_1)\right\}}.
+  \]
+  1サイクルの正味の仕事は図3の長方形の面積より $\bm{W_{\mathrm{net}} = (p_{s2} - p_{s1})(V_2 - V_1)}$。
+
+  \item 吸熱過程は $\mathrm{A}\to\mathrm{B}$ と $\mathrm{B}\to\mathrm{C}$ なので，全吸熱量は $Q_{\mathrm{in}} = Q_{AB} + Q_{BC}$。よって熱効率は
+  \[
+    \bm{e = \dfrac{(p_{s2} - p_{s1})(V_2 - V_1)}{n C_\ell(T_2 - T_1) + \dfrac{p_{s2}V_2}{R T_2}q_v - \dfrac{p_{s1}V_1}{R T_1}q_v - (p_{s2} - p_{s1})V_1}}.
+  \]
+  $V_1 \ll V_2$ かつ $n C_\ell(T_2 - T_1) \ll Q_{BC}$ の極限では $W_{\mathrm{net}} \fallingdotseq (p_{s2} - p_{s1})V_2$，$Q_{\mathrm{in}} \fallingdotseq \dfrac{p_{s2}V_2}{R T_2}q_v$ となるため
+  \[
+    \bm{e_{\mathrm{app}} = \left(1 - \dfrac{p_{s1}}{p_{s2}}\right)\dfrac{R T_2}{q_v}}.
+  \]
+  一方，同じ長方形サイクルを単原子分子理想気体のみで行うと，$Q_{\mathrm{in,id}} = \dfrac{3}{2}(p_{s2}-p_{s1})V_1 + \dfrac{5}{2}p_{s2}(V_2 - V_1) \fallingdotseq \dfrac{5}{2}p_{s2}V_2$（$V_1 \ll V_2$）より $e_{\mathrm{id}} \fallingdotseq \dfrac{2}{5}\left(1 - \dfrac{p_{s1}}{p_{s2}}\right)$。$q_v \gg R T_2$ では $\dfrac{R T_2}{q_v} \ll \dfrac{2}{5}$ なので，\textbf{単原子分子理想気体のみのサイクル（$e_{\mathrm{id}}$）の方が大きい}。（理由：気液共存サイクルでは，同じ体積膨張による仕事を得るために，液体を蒸発させる大きな蒸発潜熱 $q_v$ を吸収する必要があるため。）
+\end{enumerate}
+
+\end{document}
